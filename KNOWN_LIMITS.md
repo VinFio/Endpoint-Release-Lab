@@ -1,19 +1,18 @@
-# Known limits and review scope
+# Known Limits and Review Scope
 
-## Current limitations
+## Current Limitations
 
-- A6.5 | Human comprehension test — **PENDING REVIEW**. No independent human session has taken place yet; the four-question review protocol is in `verification/comprehension_review.md`.
-- A8.2 | Real VM validation — **DEFERRED — NOT EXECUTED**. Device, network, clock and fleet remain simulated.
-- Clean-environment installation, Linux and macOS remain unverified.
-- Hostile internal tampering is outside acceptance scope. Existing integrity regressions remain in place.
-- Signed pilot wording follows a canonical template. An equivalent paraphrase can trigger HOLD until reviewed.
-- The original Windows process responsible for the Sprint 3C `WinError 32` cleanup lock remains unknown.
-- The A4 print view (`print_summary.html`) requires JavaScript and provides a static fallback link to `static_summary.html` when scripts are disabled. `Escape` exits the tour inside the interactive dashboard; use the browser's Back command to return from a separate static or print document.
-- The installed Starlette `TestClient` emits a benign `httpx` deprecation warning with zero functional impact.
-- The workbook assumptions title still references Sprint 3A.2.
-- Archived links retain their original relative paths. Detailed audit working folders and temporary logs are excluded from the public repository.
+- **Simulation only:** Endpoint behavior, installers, authenticated proxy HTTP 407 responses, clocks, organizations, and the 10,000-device fleet are synthetic. No fleet-wide failure rate can be inferred.
+- **A8.2 | Real VM validation — DEFERRED — NOT EXECUTED.** Future VM work is outlined in [`verification/vm-validation-plan.md`](verification/vm-validation-plan.md).
+- **A6.5 | Human comprehension test — PENDING REVIEW.** No independent human session has taken place yet; the four-question review protocol is in [`verification/comprehension_review.md`](verification/comprehension_review.md).
+- **Environment coverage:** Clean-environment installation, Linux, and macOS remain unverified. The full regression suite requires Windows PowerShell and desktop Microsoft Excel 16.0 COM automation.
+- **Offline navigation & print:** `print_summary.html` requires JavaScript and offers a manual link to `static_summary.html` (no automatic redirect) when scripts are disabled. `Escape` exits guided routes inside the interactive dashboard; use the browser's Back button to return from separate documents.
+- **Automated accessibility boundary:** Offline Chromium checks cannot certify full WCAG conformance, screen-reader behavior, 400% zoom/reflow, or OS forced-colors modes.
+- **Minor technical notes:** Signed pilot wording follows a canonical template (equivalent paraphrases may hold until reviewed). Starlette `TestClient` emits a benign `httpx` deprecation warning. The workbook `Assumptions` title retains its historical Sprint 3A.2 label so the verified workbook hash remains unchanged. The external Windows process responsible for the historical Sprint 3C `WinError 32` cleanup lock remains unknown. Hostile internal tampering is outside acceptance scope, though existing integrity regressions remain active.
+- **Excluded private records:** Detailed sprint audit folders, earlier archived runs, and temporary logs are excluded from this public repository.
 
-## Resolved findings and historical review summary
+<details>
+<summary>Resolved findings and historical review summary (from private development history)</summary>
 
 *The summaries below come from the private development history; raw sprint audit folders and logs are not included in this public repository.*
 
@@ -58,3 +57,5 @@ Doctor, verify and both seed-42 demos exited 0. Regenerated assessments, metrics
 - S3A.2-BUG-005 passed. The `D13` override to `999` fails reconciliation before refresh. All seven targets remain unchanged. Independent row totals matched the auditor in 11 workbook scenarios.
 
 One isolated run on 24 December 2026 passed doctor, verify, **109/109 unit tests (`466.103 s`)** and both seed-42 demos. Standard RC2 changed from `HOLD` to `CONDITIONAL GO` after review; expired RC2 stayed on `HOLD`. The installed Starlette `TestClient` emitted the same `httpx` deprecation warning, and no dependencies were changed.
+
+</details>

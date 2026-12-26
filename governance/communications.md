@@ -1,6 +1,6 @@
-# Release Communications Pack (Local Drafts — None Sent)
+# Release Communications Pack (Fictional Local Drafts — None Sent)
 
-**Document ID:** `GOV-COMMS-001` · *All messages are fictional local drafts linked to lab evidence or explicit planning assumptions.*
+**Document ID:** `GOV-COMMS-001` · *All messages and sign-offs below are hypothetical local drafts for a simulated exercise. None were sent, and none authorize a real pilot or deployment.*
 
 ## 1. Kick-off Message
 - **Audience:** Squad A, Squad B, Engineering Lead, Release Owner · **Owner:** QA Lead · **Next Checkpoint:** Day 1 16:00 CET
@@ -32,7 +32,7 @@
 - **Audience:** Executive Sponsor & Release Owner · **Owner:** QA Lead · **Next Checkpoint:** Post-pilot 60-minute review
 - **Body:**
   - **Before risk acceptance:** `2.1.0-rc2` is **HOLD** (`assessment_before_review.json`).
-  - **After signed `EXC-BUG004-RC2`:** `2.1.0-rc2` is **CONDITIONAL GO** (`assessment_after_review.json`) for a **limited 1% (100-device) 60-minute monitored pilot only**. Wider rollout requires a separate review. Real VM validation remains **planned, not executed** (Phase 8).
+  - **After simulated signed `EXC-BUG004-RC2` (standard scenario only):** `2.1.0-rc2` is **CONDITIONAL GO** (`assessment_after_review.json`) for a **proposed, not-started 1% (100-device) 60-minute monitored pilot only**. Once the exception expires, the recommendation returns to **HOLD**. Wider rollout requires a separate review. Real VM validation remains **proposed only, not authorized or executed**.
 
 ## 7. Retrospective Summary
 - **Audience:** QA, Engineering, Operations · **Owner:** QA Lead · **Next Checkpoint:** Next release planning

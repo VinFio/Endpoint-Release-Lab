@@ -29,6 +29,8 @@ The original development environment used Windows 11, 64-bit Python `3.13.5`, Wi
 ## 4. Governance & Evaluation Limitations
 - **Independent comprehension testing (`A6.5`):** **`PENDING REVIEW`**. No independent human session has taken place yet. `verification/comprehension_review.md` defines the pending four-question review protocol; any response, elapsed time, feedback, and resulting change will be recorded privately.
 - **No real approvals or deployments:** All roles, risk acceptances (`EXC-BUG004-RC2`), and pilot proposals are fictional local artifacts.
+- **Print and offline navigation:** `print_summary.html` requires JavaScript and offers a manual link to `static_summary.html` (no automatic redirect) when scripts are disabled. `Escape` exits guided routes inside the interactive dashboard; use the browser's Back button to return from separate static or print pages.
+- **Public presentation vs formal records:** Reader-facing views (`README.md`, dashboards, static and print summaries, and screenshots) state limitations in plain language without internal acceptance IDs. Formal acceptance statuses (`A6.5 PENDING REVIEW`, `A8.2 DEFERRED — NOT EXECUTED`) remain tracked in [`acceptance.md`](acceptance.md), [`comprehension_review.md`](comprehension_review.md), and [`vm-validation-plan.md`](vm-validation-plan.md).
 - **Candidate verifier report path:** `python -B -m lab verify` checks active runs, both browser views, traceability, privacy boundaries, and workbook binding, writing its output to `verification/verification_report.json`. Historical sprint matrices and candidate verification outputs are tracked separately.
 
 ## 5. AI Assistance Disclosure

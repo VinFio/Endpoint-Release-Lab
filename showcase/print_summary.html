@@ -28,9 +28,10 @@
     th, td { text-align: left; padding: 4px 7px; border-bottom: 1px solid #e1e5df; }
     th { background: #eef0ea; color: #455f69; font-size: 9.5px; text-transform: uppercase; letter-spacing: .3px; }
     .delta-note { margin: 3px 0 5px; font-size: 10.6px; color: #244450; }
-    .foot { border-top: 1px solid #c9d3ce; margin-top: 10px; padding-top: 6px; font-size: 9.6px; color: #48616b; line-height: 1.35; }
+    .metric-legend { border: 1px solid #d4dcd8; border-left: 4px solid #1d465d; border-radius: 6px; background: #f8faf9; padding: 7px 11px; margin: 0 0 11px; font-size: 10.3px; color: #274452; line-height: 1.4; break-inside: avoid; }
+    .foot { border-top: 1px solid #c9d3ce; margin-top: 12px; padding-top: 7px; font-size: 9.7px; color: #48616b; line-height: 1.38; }
     .noprint { margin-bottom: 12px; }
-    @media print { .noprint { display: none; } body { padding: 0; max-width: none; } }
+    @media print { .noprint { display: none; } body { padding: 4px 0 0; max-width: none; } }
   </style>
   <noscript><style>#print-btn, #content { display: none !important; }</style></noscript>
 </head>
@@ -80,16 +81,18 @@
       const staffLine = st.staffing_status
         ? `<p id="print-staffing" style="margin:5px 0 0;font-size:10.5px;"><strong>Operational staffing forecast (separate from lab gate):</strong> <span id="print-staffing-status">${esc(st.staffing_status)}</span> — Tech ${esc(st.technical_available_hours)}/${esc(st.technical_required_hours)} h (−${esc(st.technical_shortfall_hours)} h), ${esc(st.feasible_days_1_5_hours)} h feasible Days 1–5 + ${esc(st.deferred_days_6_8_hours)} h deferred + ${esc(uncov)} h uncovered (${esc(st.earliest_full_scope_date)}).</p>`
         : "";
+      const scenLabel = b.scenario_label === "expired_scenario" ? "Expired exception scenario" : "Standard scenario";
       const nextHoldCls = String(a2a.recommendation || "").toUpperCase() === "HOLD" || String(a2a.recommendation || "").toUpperCase() === "NO-GO" ? " is-hold" : "";
       c.innerHTML = `
         <div class="top">
           <div><h1>Endpoint Management Agent 2.1.0</h1><div><strong>One-page executive release readiness summary</strong></div></div>
-          <div style="text-align:right;font-size:10px;color:#48616b;">Fictional exercise · Simulated inputs<br>Ruleset: ${esc(b.ruleset_id)} · Scenario: ${esc(b.scenario_label || "standard_demo")}<br>Review UTC: ${esc(a2a.review_time_utc)}<br>A8.2 VM validation: DEFERRED — NOT EXECUTED</div>
+          <div style="text-align:right;font-size:10px;color:#48616b;">Fictional exercise · Simulated inputs<br>Ruleset: ${esc(b.ruleset_id)} · ${esc(scenLabel)}<br>Simulated review UTC: ${esc(a2a.review_time_utc)}<br>No real device or VM validation</div>
         </div>
         <div class="grid">
           <div class="card" id="print-rc1-card" style="margin-bottom:0;"><span class="badge ${bcls(a1.recommendation)}" id="print-rc1-badge">${esc(a1.recommendation)}</span> <strong>2.1.0-rc1</strong><p style="margin:5px 0 4px;"><span id="print-rc1-headline">${esc(a1.headline)}</span> <span id="print-rc1-summary">${esc(a1.plain_summary || "")}</span></p><small>Run: <span id="print-rc1-run">${esc(a1.run_id)}</span><br>Business + UI: ${esc(a1.metrics.completion.display)} · Pass rate: ${esc(a1.metrics.pass_rate.display)} · P0: ${esc(a1.metrics.p0_coverage.display)}</small></div>
           <div class="card" id="print-rc2-card" style="margin-bottom:0;"><span class="badge ${bcls(a2b.recommendation)}" id="print-rc2-before-badge">${esc(a2b.recommendation)}</span> → <span class="badge ${bcls(a2a.recommendation)}" id="print-rc2-after-badge">${esc(a2a.recommendation)}</span> <strong>2.1.0-rc2</strong><p style="margin:5px 0 4px;"><span id="print-rc2-headline">${esc(a2a.headline)}</span> <span id="print-rc2-summary">${esc(a2a.plain_summary || "")}</span></p><small>Run: <span id="print-rc2-run">${esc(a2a.run_id)}</span><br>Business + UI: ${esc(a2a.metrics.completion.display)} · Pass rate: ${esc(a2a.metrics.pass_rate.display)} · P0: ${esc(a2a.metrics.p0_coverage.display)} · Currency: ${esc(a2a.evidence_currency)}</small></div>
         </div>
+        <p class="metric-legend" id="print-metric-legend"><strong>How to read the counts:</strong> <em>Business + UI</em> (${esc(a1.metrics.completion.numerator)}/${esc(a1.metrics.completion.denominator)}) shows tests <strong>completed</strong> (executed), not passed. <em>Pass rate</em> shows tests <strong>passed</strong> (${esc(a1.metrics.pass_rate.numerator)}/${esc(a1.metrics.pass_rate.denominator)} on RC1; ${esc(a2a.metrics.pass_rate.numerator)}/${esc(a2a.metrics.pass_rate.denominator)} on RC2, where TC-024 remains failed). <em>P0</em> (${esc(a2a.metrics.p0_coverage.display)}) is Priority 0 execution coverage. Five supporting checks (3 rule unit checks + 2 compatibility fixtures) are reported separately. Simulated review timestamps are independent of your computer clock.</p>
         <div class="next-box${nextHoldCls}" id="print-next"><strong>Reviewed RC2 next action (${esc(a2a.next_owner)}):</strong> ${esc(a2a.next_action)}</div>
         <div class="tracks">
           <div class="track"><div class="track-k">Track 1 · Lab QA gate</div><span class="badge ${bcls(a2a.recommendation)}">${esc(a2a.recommendation)}</span><div style="margin-top:2px;">29-check business + UI gate. Excludes 3 unit checks &amp; 2 fixtures.</div></div>
@@ -98,7 +101,7 @@
         </div>
         <div class="card"><h2>Matched check comparison (RC1 vs RC2)</h2><p class="delta-note">${esc(deltaLine)}</p><table><thead><tr><th>Check</th><th>2.1.0-rc1</th><th>2.1.0-rc2</th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="card"><h2>Outstanding risk &amp; governance status</h2>${excSection}${staffLine}</div>
-        <div class="foot">Evidence modes: <code>local_integration</code>, <code>ui_automation</code> (separate support checks: <code>rule_unit_check</code>, <code>fixture_replay</code>). Simulated: device, clock, network, organization. Fleet size (10,000) is context only — no fleet-wide inference. A6.5 human comprehension test: PENDING REVIEW. AI-assisted local demonstration. Cannot authorize or start any deployment.</div>
+        <div class="foot">Evidence modes: <code>local_integration</code>, <code>ui_automation</code> (separate support checks: <code>rule_unit_check</code>, <code>fixture_replay</code>). Simulated: device, clock, network, organization. Fleet size (10,000) is context only — no fleet-wide inference. No real device or virtual machine validation has run; no independent human comprehension session has been recorded yet. AI-assisted local demonstration. Cannot authorize or start any deployment.</div>
       `;
     })();
   </script>

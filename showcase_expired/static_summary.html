@@ -14,6 +14,7 @@ p{margin:8px 0}
 .badge{display:inline-block;padding:3px 9px;border-radius:5px;font-weight:700;font-size:11.5px;letter-spacing:.5px}
 .nogo{background:#ffede5;color:#a23820}.hold{background:#fff1cf;color:#855302}.cond{background:#d8f1e7;color:#076354}.neutral{background:#e6ecef;color:#274452}
 .delta-callout{background:#edf3f1;border-left:4px solid #076354;padding:10px 14px;border-radius:6px;margin:10px 0 6px;font-size:14.5px}
+.legend{background:#f8faf9;border:1px solid #d5dad6;border-left:4px solid #1d465d;padding:10px 14px;border-radius:6px;font-size:13.5px;color:#274452;margin:12px 0}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e1e5df;font-size:14px}
 th{background:#eef0ea;color:#455f69;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
@@ -22,9 +23,10 @@ a{color:#076354;font-weight:600}
 @media(max-width:720px){body{padding:16px 14px}.track-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
-<p class="eyebrow">Fictional local QA demonstration · Simulated device/clock/network/organization · VM validation deferred (not executed) · AI-assisted implementation · Ruleset GATE-RULES-v1.5</p>
+<p class="eyebrow">Fictional local QA demonstration · Simulated device, clock, network, and organization · No real device or virtual machine validation · AI-assisted case study · Ruleset GATE-RULES-v1.5</p>
 <h1>Endpoint Management Agent 2.1.0 — Static Release Summary</h1>
-<p><strong>Can we safely start the rollout?</strong> This no-JavaScript accessible summary mirrors the exact immutable lab assessments (scenario label: <code>expired_scenario</code>).</p>
+<p><strong>Can we safely start the rollout?</strong> No general rollout is approved. This offline summary needs no JavaScript, Python, or Excel and reflects the <strong>Expired exception scenario</strong> (<code>expired_scenario</code>). Simulated review timestamps are independent of your computer clock.</p>
+<p class="legend"><strong>How to read the counts:</strong> <em>Business + UI completion</em> measures checks executed (29/29 (100.0%) on RC1; 29/29 (100.0%) on RC2), not passed. <em>Pass rate</em> measures checks passed (17/29 on RC1; 28/29 on RC2, where TC-024 remains failed). <em>P0 coverage</em> is mandatory execution coverage. Five supporting checks (3 rule unit checks + 2 compatibility fixtures) are reported separately outside the 29-check gate.</p>
 <div class="card" id="static-rc1-card"><span class="badge nogo">NO-GO</span> <strong>2.1.0-rc1</strong> (run <code>run-rc1-expired-s42-f5626343</code> · review <code>2026-12-26T10:00:00Z</code>)
 <p><strong>Pause the upgrade.</strong> The upgrade finished, but the team lost contact with a Windows device. Pause the rollout until remote access and recovery work again.</p>
 <p>Pause rollout, fix confirmed blockers, and retest. Keep all remaining gaps visible.</p>
@@ -52,6 +54,6 @@ a{color:#076354;font-weight:600}
 <div class="track"><div class="track-title">Operational staffing</div><p><span class="badge hold">HOLD (Staffing Shortfall)</span></p><p><small>Tech QA 114/184 h (−70 h). Source: capacity_plan.xlsx (13 sheets).</small></p></div>
 </div>
 </section>
-<p><a href="index.html">Open interactive dashboard</a> · <a href="print_summary.html">Open print-friendly 1-page summary</a></p>
-<p><small>A6.5 human comprehension test: PENDING REVIEW. A8.2 real VM validation: DEFERRED — NOT EXECUTED.</small></p>
+<p><a href="index.html">Open interactive dashboard</a> · <a href="print_summary.html">Open 1-page print summary (requires JavaScript)</a></p>
+<p><small>No real device or virtual machine validation has run, and no independent human comprehension session has been recorded yet. Read-only briefing — cannot authorize or start any deployment.</small></p>
 </body></html>

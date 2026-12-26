@@ -31,7 +31,9 @@ A silent management-plane disconnect during upgrade: the Windows installer repor
 
 Every verification record carries **two independent labels**:
 
-- **Execution mode:** `fixture_replay` | `local_integration` | `vm_execution`
+- **Check catalog:** `34` defined checks — `28` business acceptance checks and `1` UI automation check (`29` scored gate checks), plus `3` rule-engine unit checks and `2` legacy compatibility fixtures reported separately outside the gate.
+- **Execution mode (implemented):** `local_integration` | `ui_automation` | `rule_unit_check` | `fixture_replay`
+- **Proposed future mode (not executed):** `vm_execution` (see `verification/vm-validation-plan.md` — plan only, not authorized or executed)
 - **Simulated inputs:** any subset of `device`, `clock`, `network`, `organization`
 
 A real loopback FastAPI service receiving a simulated agent heartbeat is labeled `local_integration` with simulated `device`, `clock`, and `network` inputs. A browser screenshot proves UI rendering only and **cannot** establish endpoint OS behavior.
@@ -40,7 +42,7 @@ A real loopback FastAPI service receiving a simulated agent heartbeat is labeled
 
 - **Local simulation only:** Endpoint OS behavior, installer execution, proxy HTTP 407 responses, restarts, and virtual time are simulated inside an isolated loopback laboratory (`127.0.0.1`). No real services, registries, system proxies, package stores, or virtual machines are touched.
 - **No deployment capability:** The dashboard and CLI cannot approve, trigger, or publish a real rollout.
-- **Explicit exclusions (out of scope for Phases 0–7):** Real OS installer binaries, Active Directory/Kerberos proxy authentication, live WAN latency/packet loss, multi-tenant cloud backend load testing, security penetration testing, and live VM execution (deferred to Phase 8 plan only).
+- **Explicit exclusions (out of scope for Phases 0–7):** Real OS installer binaries, Active Directory/Kerberos proxy authentication, live WAN latency/packet loss, multi-tenant cloud backend load testing, security penetration testing, and live VM execution (proposed future plan only — not authorized or executed).
 - **No external data or claims:** All roles, device IDs, and organizations are synthetic. Nothing in this kit represents client employment, production validation, or measured commercial impact.
 - **AI assistance disclosure:** Specification scaffolding, simulation harness code, documentation, and the interactive dashboard design were produced with AI assistance under human-directed QA architecture and verified locally via reproducible commands.
 

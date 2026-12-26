@@ -1,4 +1,4 @@
-/* Endpoint Release Readiness & QA Leadership Kit — Sprint 3B Editorial Design System */
+/* Endpoint Release Readiness & QA Leadership Kit — Editorial Design System */
 :root {
   --ink: #112f40;
   --ink-soft: #1d465d;
@@ -150,8 +150,8 @@ code {
 
 /* Top stage bar */
 .stage-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 0 10px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0 8px; flex-wrap: wrap;
 }
 .stage-bar h1 {
   font: normal clamp(22px, 2.3vw, 28px)/1.16 Georgia, serif;
@@ -170,8 +170,8 @@ code {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
   box-shadow: 0 2px 8px rgba(17,47,64,0.04);
 }
 .brief-grid {
@@ -234,11 +234,11 @@ code {
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(17,47,64,0.04);
 }
-.hero-story { padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.hero-story { padding: 15px 20px; display: flex; flex-direction: column; justify-content: space-between; }
 .hero-graphic {
-  padding: 18px 22px;
+  padding: 15px 20px;
   background: var(--surface-tint);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
   border-left: 1px solid var(--line-soft);
 }
 .meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -292,19 +292,23 @@ code {
 .metric-val { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 2px; }
 .metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-/* Guided exploration routes */
+/* Guided exploration routes (compact strip near opening decision) */
 .tour-bar {
-  margin-top: 12px;
-  padding: 14px 18px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding: 8px 14px;
 }
 .tour-bar-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
-.tour-triggers { display: flex; gap: 8px; flex-wrap: wrap; }
+.tour-bar-label {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.tour-triggers { display: flex; gap: 6px; flex-wrap: wrap; }
 .tour-trigger {
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12.5px;
   font-weight: 650;
   color: var(--ink);
   background: #eef3f1;
@@ -313,6 +317,14 @@ code {
 }
 .tour-trigger:hover { background: #dfebe7; border-color: var(--teal); }
 .tour-trigger[aria-expanded="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+.scenario-timeline-note {
+  background: #edf3f1;
+  border-left: 4px solid var(--ink-soft);
+  font-size: 13.5px;
+  color: var(--ink);
+  padding: 12px 16px;
+}
 
 .tour-route {
   margin-top: 12px;

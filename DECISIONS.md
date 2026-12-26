@@ -2,77 +2,95 @@
 
 **Document ID:** `DOC-DEC-001`
 
-## ADR-001 — Standalone Lab Workspace
+## Current Architecture at a Glance
+
+Endpoint Release Lab is a self-contained, local QA simulation and governance kit built around five design choices:
+
+| Area | Current design | Why it matters |
+| --- | --- | --- |
+| **Workspace & tests** | Standalone repo using Python stdlib `unittest` + JUnit XML output (`lab/runner.py`) | Zero extra test-runner dependency; clear relative paths across code, runs, workbook, and dashboards |
+| **Independent verification** | Assertions query HTTP API responses and SQLite rows (`endpoints`, `heartbeats`, `rollbacks`, `registration_attempts`, `inventory_snapshots`) rather than fault-injection flags | Prevents false passes when an installer exits `0` or an API reports success without durable state |
+| **Single decision engine** | `lab/evaluator.py` under `GATE-RULES-v1.5` (schema `5.0`) emits separate `before_review` and `after_review` snapshots from immutable `approved_plan.json` and frozen run inputs | Keeps headlines, JSON manifests, static summaries, print briefings, and interactive views aligned without turning failed tests into passes |
+| **Dual offline & HTTP UI** | Same static HTML/CSS/JS shells serve both `showcase/` and `showcase_expired/` from embedded `showcase_bundle.js` (`file://`) or `/api/showcase/bundle` (loopback HTTP, `cache: "no-store"`) | Works offline with zero installs while allowing strict server-error / unavailable-state testing |
+| **Capacity model** | 13-sheet Excel workbook (`governance/capacity_plan.xlsx`) with live formulas, controlled `Task_Catalog` and `Env_Inventory` sheets, and independent `governance/workbook_audit.py` | Separates technical QA skill shortages (`−70 h`) from aggregate surplus (`+112 h`) and binds dashboard snapshots to the workbook hash |
+
+Key implementation boundaries:
+- **Check classification:** `28` business acceptance + `1` UI automation (`TC-032`) = **`29` scored gate checks**. `3` rule-engine unit checks (`TC-029`–`TC-031`) and `2` legacy compatibility fixtures (`TC-033`–`TC-034`, `186 s` / `52 s`) are reported separately outside the gate.
+- **Temporal separation:** Scenario run time, real wall-clock execution time, and simulated governance review time are stored separately. Half-open exception windows `[approved_at_utc, expires_at_utc)` return `HOLD` at the exact expiry instant.
+- **Loopback only:** `uvicorn.run` binds strictly to `127.0.0.1` with automatic port fallback.
+
+<details>
+<summary>Full historical decision log (ADR-001 through ADR-017)</summary>
+
+### ADR-001 — Standalone Lab Workspace
 - **Context:** The QA case study includes generated run artifacts, SQLite databases, HTML dashboards, and an Excel workbook that need clear boundaries for repeatable inspection and testing.
 - **Decision:** Package `Endpoint-Release-Lab` as a standalone, self-contained workspace with explicit relative paths so runs, dashboards, fixtures, and governance records remain isolated and reproducible without coupling to other repositories.
 
-## ADR-002 — Python Standard-Library `unittest` Discovery
+### ADR-002 — Python Standard-Library `unittest` Discovery
 - **Context:** Automated regressions need a consistent, portable test-runner interface without adding an extra test-framework package beyond the lab's documented runtime dependencies.
 - **Decision:** Use Python's built-in `unittest` discovery (`python -B -m unittest discover -s tests -p "test_*.py" -v`), while `lab/runner.py` emits standard `junit.xml` directly for every scenario run.
 - **Trade-off:** `unittest` has more verbose fixture and assertion syntax than third-party runners such as `pytest`, offset by avoiding an additional test-runner dependency. Running the lab and full suite still requires the documented dependencies and platform prerequisites in `requirements.txt` and `verification/limitations.md`.
 
-## ADR-003 — `openpyxl` + Independent Python Audit (No LibreOffice/Macros)
+### ADR-003 — `openpyxl` + Independent Python Audit (No LibreOffice/Macros)
 - **Context:** An editable formula-driven XLSX workbook is required with no macros and no external links. LibreOffice headless recalculation is not installed locally.
 - **Decision:** Generate real Excel formulas (`=SUM(...)`, `=IF(COUNTIFS(...))`, cross-sheet links) and data validations using `openpyxl 3.1.5`, and verify every mathematical reconciliation, bottleneck, and duplicate-slot detection independently in `governance/build_workbook.py` (`workbook_verification.json`).
 - **Trade-off:** Cached formula evaluation values display upon first open in Excel/Calc rather than being pre-cached by headless LibreOffice.
 
-## ADR-004 — Dual Offline + HTTP Dashboard Loading
+### ADR-004 — Dual Offline + HTTP Dashboard Loading
 - **Context:** The dashboard must work offline directly from disk AND allow strict HTTP failure/unavailable-state testing (A6.3).
 - **Decision:** Over HTTP (`python -m lab serve`), `showcase/app.js` fetches `/api/showcase/bundle` with `cache: "no-store"` so removing or corrupting the assessment immediately hides stale success UI and displays an error panel. Over `file://`, it reads `window.__SHOWCASE_DATA__` from `showcase/data/showcase_bundle.js`.
 - **Trade-off:** Bundle generator writes both `.json` and `.js` from the exact same immutable runs to guarantee parity.
 
-## ADR-005 — Independent Product Oracles vs Fault Flags
+### ADR-005 — Independent Product Oracles vs Fault Flags
 - **Context:** A realistic QA lab must never cheat by checking fault-injection flags in test assertions.
 - **Decision:** Every test oracle in `lab/cases.py` compares requested state, HTTP API responses, and independently queried SQLite rows (`endpoints`, `heartbeats`, `rollbacks`, `registration_attempts`, `inventory_snapshots`).
 
-## ADR-006 — Separate Open-Ended No-Signal Timeline vs Legacy 186 s / 52 s Fixtures
+### ADR-006 — Separate Open-Ended No-Signal Timeline vs Legacy 186 s / 52 s Fixtures
 - **Context:** `BUG-001` leaves Windows 11 proxy devices with **no valid check-in received by 120 s**, whereas the separate legacy PoC fixtures represent `186 s` (fail) and `52 s` (pass).
 - **Decision:** Plot `BUG-001` strictly as an open-ended dashed line labeled **"No signal by 120 s"** with `first_checkin_seconds: null`. Display `COMPAT-186S` and `COMPAT-52S` separately in `spec/compat_fixtures.json` and the **What changed** table.
 
-## ADR-007 — Single Authoritative Decision Evaluator (`GATE-RULES-v1.0`)
+### ADR-007 — Single Authoritative Decision Evaluator (`GATE-RULES-v1.0`)
 - **Context:** Executive headlines, JSON manifests, Markdown summaries, and UI views must never drift.
 - **Decision:** Route every assessment through `lab/evaluator.py`. Preserve two separate immutable snapshots (`assessment_before_review.json` = `HOLD` and `assessment_after_review.json` = `CONDITIONAL GO`) against the exact same RC2 evidence.
 
-## ADR-008 — Explicit Loopback Binding & Automatic Port Conflict Fallback
+### ADR-008 — Explicit Loopback Binding & Automatic Port Conflict Fallback
 - **Context:** Security boundaries forbid exposing services beyond loopback.
 - **Decision:** Hardcode `host="127.0.0.1"` in `uvicorn.run(...)` and auto-select an ephemeral loopback port if the requested port (`8765`) is already bound.
 
-## ADR-009 — Sprint 2 Frozen Approved Plan & Strict Decision Hardening (`GATE-RULES-v1.1`)
+### ADR-009 — Sprint 2 Frozen Approved Plan & Strict Decision Hardening (`GATE-RULES-v1.1`)
 - **Context:** Independent QA audit (`F1`) showed incomplete plans, unexplained failed checks, missing timestamps, review-before-approval times, and breached risk bounds could produce positive recommendations.
 - **Decision:** Freeze `approved_plan.json` before execution via `lab/plan.py`. Never infer planned scope from `len(results)`. Preserve missing observations in all denominators (including `P0`), reconcile every failed check to an open defect, enforce half-open exception windows `[approved_at_utc, expires_at_utc)` (`exclusive_end_expired_at_boundary`), and validate observed defect metrics against `accepted_bound_seconds`.
 
-## ADR-010 — Explicit Scenario Timeline & Atomic Presentation Publishing (`F2`)
+### ADR-010 — Explicit Scenario Timeline & Atomic Presentation Publishing (`F2`)
 - **Context:** Wall-clock demo execution crossed the fixed exception expiry boundary (`2026-12-25T18:00:00Z`), breaking reproducibility and overwriting the valid bundle with contradictory text.
 - **Decision:** Separate `real_executed_at_utc` (wall clock), `created_at_utc` (scenario run timestamp), and `review_time_utc` (simulated governance review). Stage bundle writes into a temp directory and publish via `os.replace(...)` ONLY after all expectations and consistency checks pass. Store deliberate expired scenarios separately in `showcase_expired/`.
 
-## ADR-011 — Real `TC-032` UI Automation & Honest Check Classification (`F3`)
+### ADR-011 — Real `TC-032` UI Automation & Honest Check Classification (`F3`)
 - **Context:** `TC-032` was previously an unconditional PASS placeholder, and unit/fixture checks were counted alongside business acceptance checks.
 - **Decision:** Replace `TC-032` with `lab/ui_check.py` launching headless Chromium against fresh and stale bundles (plus a suppressed-indicator tamper test and blocked-browser fallback), emitting `ui_tc032_evidence.json`. Exclude `rule_engine_unit` (`TC-029`–`TC-031`) and `compatibility_fixture` (`TC-033`–`TC-034`) from primary business+UI gate metrics (`29` planned, `34` total defined).
 
-## ADR-012 — Native Excel 16.0 COM Recalculation & Live Formula Verification (`F5`)
+### ADR-012 — Native Excel 16.0 COM Recalculation & Live Formula Verification (`F5`)
 - **Context:** Sprint 1 lacked downstream formula links from `Assumptions!B11:B12` and `Role_Availability!`, and used exact-string slot checks instead of interval overlap math.
 - **Decision:** Rebuild `governance/capacity_plan.xlsx` with live `SUMIFS` pool capacities, non-double-counted absence links, dependency-scoped delay formulas, and `SUMPRODUCT` partial time-interval overlap detection. Verify and cache calculated values natively using Microsoft Excel 16.0 COM inside `governance/build_workbook.py`, testing `0/1/2` absent days (`570/564/558 h`), delay `4→0`, overlap, adjacent, repeated person, and repaired schedules.
 
-## ADR-013 — Sprint 2.1 Defect Integrity, Strict Exception Bounds & Cross-View Verification (`GATE-RULES-v1.2`)
+### ADR-013 — Sprint 2.1 Defect Integrity, Strict Exception Bounds & Cross-View Verification (`GATE-RULES-v1.2`)
 - **Context:** Independent Sprint 2 audit identified `S2-BUG-001` (malformed defect producing `GO`), `S2-BUG-002` (string `"false"`, missing bound, invalid lag), `S2-BUG-003` (verifier missing cross-view/rendered contradictions), `S2-BUG-004` (`STF-09` active double booking), and `S2-BUG-005` (`-70 h` technical shortfall hidden behind `+112 h` aggregate margin).
 - **Decision:** Keep historical Sprint 2 runs and `rules_v1.1_archive.json` preserved untouched; enforce canonical defect severity/status/build/run_id/bidirectional links and full frozen-plan metadata under `GATE-RULES-v1.2`; enforce strict Python booleans, rule-capped mandatory bounds, and finite non-negative observations; validate both `showcase/` and `showcase_expired/` independently across raw JSON, JS parity, per-card static HTML, HTTP, offline `file://`, and Playwright-rendered `print_summary.html`; repair `STF-09` via `STF-18`, reconcile `382 + 70 = 452 h` with zero conflicts, and report Operational Staffing Forecast `HOLD` (Day 8 / Week 2) separately from simulated lab outcomes.
 
-## ADR-014 — Sprint 3A Observation-Derived Evaluation, 100%-Traceable Schedule & Single Staffing Snapshot (`GATE-RULES-v1.3`)
+### ADR-014 — Sprint 3A Observation-Derived Evaluation, 100%-Traceable Schedule & Single Staffing Snapshot (`GATE-RULES-v1.3`)
 - **Context:** Independent Sprint 2.1 audit identified `S2.1-BUG-001` (false-pass `TC-024` with `1140 s` lag yielding `GO`), `S2.1-BUG-002` (order-dependent duplicate exceptions, `KeyError` on missing `id`, blank `id`, Linux-only scope, `-60` pilot duration, missing `run_id`/`approved_plan`, optional reverse defect links, incompatible `disposition="closed"`), `S2.1-BUG-003` (verifier missing printed RC2 after-badge `GO`, RC1 `#hero-reason` unsafe override, and staffing heading `READY`), `S2.1-BUG-004` (only `62 h` listed vs `382 h` claimed scheduled), and `S2.1-BUG-005` (static `Active_Schedule` ignoring Day 2 absences & RC1 delay).
 - **Decision:** Preserve `rules_v1.2_archive.json` and `runs_sprint2_1_archive/` untouched. Under `GATE-RULES-v1.3`, add `validate_observations_consistency(...)`, enforce unambiguous order-independent unique exception IDs, mandatory `run_id` & `approved_plan` (no `planned_count` fallback), always-recomputed core matrix checks, mandatory reverse defect links, structured `scope_match`, and pilot duration/fleet bounds. List all `382 h` in `Active_Schedule` (`78` rows) + all `70 h` in `Deferred_Recovery` (`12` rows) = `452 h` exact (`variance=0`), with live `Staff Day Avail`, `Eff Start` delay shifts, `INFEASIBLE_ABSENT` detection, and 1-to-1 `Env_Bookings` linkage. Export `governance/staffing_snapshot.json` directly from Excel 16.0 COM into both bundles and verify `#hero-reason`, `#staffing-heading`, and individual `#print-rc*-badge` selectors after rendering.
 
-## ADR-015 — Sprint 3A.1 Deep Evidence Binding, SQLite Cross-Checks, Semantic Visibility & Versioned Scenario Refresh (`GATE-RULES-v1.4`)
+### ADR-015 — Sprint 3A.1 Deep Evidence Binding, SQLite Cross-Checks, Semantic Visibility & Versioned Scenario Refresh (`GATE-RULES-v1.4`)
 - **Context:** Independent Sprint 3A audit confirmed 85/85 inherited tests passed but reopened five requirements (`S3A-BUG-001` through `S3A-BUG-005`): 8 baseline false-GO observation mutations, 10 false-CONDITIONAL-GO plan/exception binding gaps, 5 uncaught Python errors on malformed inputs, 5 missed visible presentation corruptions (`printRisk`, `printCapacity`, `staticRisk`, `hours`, `hidden`), persisted `results.json` tamper passing checksum-only checks, `blockedOnly` reporting `FAIL` instead of `BLOCKED`, 5 unvalidated Excel mutations (`wrongskill`, `wrongbooking`, `duplicatetask`, `missingbooking`, `badrecovery`), unconfirmed two-absence recovery date still reading Day 8, missing RC2/workday constraints, and lack of a versioned workbook-to-bundle scenario refresh pipeline.
 - **Decision:** Preserve `rules_v1.3_archive.json` and `runs_sprint3a_archive/` (19 runs) untouched. Under `GATE-RULES-v1.4`: (1) enforce case-specific raw observation rules across `TC-001`–`TC-034` plus validated `ui_evidence` payloads (`run_id`-bound) and SQLite/`events.jsonl` cross-checks in `lab/verify.py`; (2) validate structure before indexing/sorting/sets (zero uncaught errors), enforce canonical `plan_id`/`ruleset_id`/`run_id`/chronology binding, matching priority, non-empty `scope_match` dimensions, orphan exception rejection, strict string pilot owners, and numeric-vs-text `fleet_fraction` parity; (3) enforce computed CSS visibility, unsafe-directive scanning, static staffing card, A4 1-page PDF verification, and `category="blocked_dependency"` (`FAIL > BLOCKED > PASS`); (4) add live Excel 16.0 COM checks for duplicate task IDs, skill qualification, workday bounds (`09–19` vs `09–15` shared overlap), RC2 availability/delivery day, bidirectional booking parity, `Deferred_Recovery` feasibility, and honest `UNCONFIRMED` recovery dates, paired with independent `governance/workbook_audit.py` and atomic `python -m lab refresh-staffing` CLI binding snapshots to workbook SHA-256 and assignment fingerprint.
 
-## ADR-016 — Sprint 3A.2 Recovery Evidence, Authorized Policy, Catalog-Bound Schedule & Rollback-Safe Refresh (`GATE-RULES-v1.5`, schema `5.0`)
+### ADR-016 — Sprint 3A.2 Recovery Evidence, Authorized Policy, Catalog-Bound Schedule & Rollback-Safe Refresh (`GATE-RULES-v1.5`, schema `5.0`)
 - **Context:** Independent Sprint 3A.1 audit confirmed 95/95 existing tests passed but reopened five findings (`S3A.1-BUG-001` through `S3A.1-BUG-005`): `TC-022` `agent_state="recovery_required"`, `TC-023` drift flags, `TC-005` `api_reported_status="failed"`, `TC-003` optional/swappable `device_id` & `checkin_eval="blocked"`, `TC-032` payload/build/badge/future-timestamp gaps and missing-row SQLite skips; `TypeError` on `status=["failed"]`, unbound `ruleset_id="OTHER"`, missing `risk_id` check, truthy string `"false"` on `matrix_validation.valid`, and internal exception wording/scope/status contradictions; unrendered `static_summary.html`, sibling directive beside `#hero-action`, `printScope` mitigation overwrite, and swapped static hour labels; editable Excel columns overriding skill/work-item/flag/build requirements, unvalidated booking time/status, blank recovery env, Day 6 vs Day 7 RC2 delivery, Day 10 recovery day, and `Role_Availability!J11=0` audit drift; `badheadline` override acceptance and partial 4/7 file replacement on interrupted refresh.
 - **Decision:** Preserve `rules_v1.4_archive.json` and `runs_sprint3a_1_archive/` (19 runs) untouched. Under `GATE-RULES-v1.5` (schema `5.0`): (1) enforce `TC-022` `agent_state=="healthy"`, `TC-023` drift bools & SQLite snapshot parity, `TC-005` `api_reported_status=="succeeded"`, mandatory unique `device_id` bound to `stable_device_key` across cases, strict `checkin_eval` status parity, mandatory SQLite heartbeat/rollback/retry/inventory rows, and explicit pure-vs-loader `TC-032` proof contract validating `build`, `GO`/`HOLD` badges, stale banner ISO timestamp, and non-future UTC time; (2) bind evaluations strictly to `authorized_ruleset_ids`, enforce `risk_id` and strict bool `matrix_validation.valid`, guard all nested types before set/dict/index/sort ops, require exact `scope_match` sets, `pilot_plan.status=="PROPOSED_NOT_STARTED"`, matching device counts, duration wording, and `accepted_bound_label`/`stop_condition` parity; (3) render `static_summary.html` in Playwright with ancestor CSS visibility checks, enforce exact label–value staffing pairs across interactive/static/print, and check entire decision regions (`.next-box`, `article.hero`, exact `#print-exc-section` text); (4) bind `Active_Schedule` and `Deferred_Recovery` to controlled `Task_Catalog` (12th sheet + `governance/task_definitions.json`), make `Env_Bookings!H` a cycle-free editable `BOOKED` input validated by `Active_Schedule`, enforce recovery window `[6,8]` & RC2 delivery-day prerequisites, honor actual `Role_Availability` cells, validate full snapshots on override, perform backup-and-rollback 7-file atomic refresh, and support `--workbook` / `--scenario-mode` in `lab verify`.
 
-## ADR-017 — Sprint 3A.3 Evidence Reconciliation, Canonical Pilot Controls, Whole-Region View Checks, `Env_Inventory` & Summary Formula Integrity (`GATE-RULES-v1.5`, schema `5.0`)
+### ADR-017 — Sprint 3A.3 Evidence Reconciliation, Canonical Pilot Controls, Whole-Region View Checks, `Env_Inventory` & Summary Formula Integrity (`GATE-RULES-v1.5`, schema `5.0`)
 - **Context:** Independent Sprint 3A.2 audit confirmed 102/102 tests passed and 5,842 protected files remained unchanged, but reopened five findings (`S3A.2-BUG-001` through `S3A.2-BUG-005`): `TC-016` detail/row timing mismatch (`73` vs `181`), `TC-027` timeout replacing `version_mismatch`, `TC-028` healthy agent on interrupted rollback, null `rollback_id`, missing `TC-023` `device_id`, `TC-032` year `2099` stale banner, and persisted SQLite/event gaps (`accepted=0`, `collector_active=0`, `121 s` heartbeat/rollback, wrong restored version/policy/health, `events.jsonl` payload mismatch); five contradictory pilot instructions admitted inside `exceptions.json`; `heroNote` sibling before `.next-box` and `fakeCapacity` (`999 h` vs `452 h` / `112 h`) passing rendered verification; `nonEnv` (`ENV-99`) and `rc2same` (RC2 Day 6 15:00 vs DEF-TC-04 09:00–15:00) passing Excel/audit; `editedSummary` (`Scope_Reconciliation!D13=999`) passing export and strict verification.
 - **Decision:** Keep `GATE-RULES-v1.5` (schema `5.0`) and preserve all 6 prior sprints (5,842 files) untouched: (1) reconcile `TC-016` row vs detail timing, `TC-022`/`TC-028` IDs & cross-case uniqueness (`rollback_id`, `request_id`, `correlation_id`), `TC-023` mandatory `device_id`, `TC-027` exact `version_mismatch` reason, `TC-028` `recovery_required` state, `TC-032` exact scenario timestamps/banners, and full SQLite + `events.jsonl` payload parity (`heartbeat_received`, `rollback_completed`, `rollback_unverified_or_failed`, `policy_snapshots`, `inventory_snapshots`) in `lab/verify.py`; (2) replace phrase blacklists on signed exceptions with authorized role IDs (`ROLE-REL-OWNER`, `ROLE-OPS-LEAD`, `ROLE-ENG-LEAD`) and canonical exact-agreement checks derived from numeric policy bounds; (3) enforce exact whole-region rendered text checks across `.hero-story`, `.next-box`, `#stale-banner`, `#static-*-card`, `#print-*-card`, `#print-exc-section`, duplicate DOM ID checks, and independent capacity arithmetic (`capacity - planned = margin`); (4) add 13th controlled sheet `Env_Inventory` mirroring `spec/environments.json` (membership + readiness for both active & recovery), compare full RC2 delivery instant `(day, start_hour)` in both Excel COM and `workbook_audit.py`, and validate `Active_Schedule` `plan_end - plan_start == hours`; (5) verify formula provenance AND cached values across all published summary cells (including `Scope_Reconciliation!D13`, row totals, `Daily_Assignments`, `Assumptions`, and `Scenario_Comparison`), rejecting tampered formulas/values (including equal literals) before any target write in `refresh_staffing.py` and in strict/scenario `lab verify`. Also corrected Sprint 3A.2's reversed narrative regarding `original68.json` (omitted payload) vs `gate.json` (explicit payload) and re-executed all 68 cases live under all 3 contracts.
 
-
-
-
+</details>

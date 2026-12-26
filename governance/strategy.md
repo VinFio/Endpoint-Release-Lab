@@ -4,8 +4,9 @@
 
 ## 1. Scope & Exclusions
 
-- **In scope:** Baseline `2.0.0`, faulty candidate `2.1.0-rc1`, corrected candidate `2.1.0-rc2`; core 3 × 2 × 2 OS/network/operation matrix (`ENV-01`, `ENV-02`, `ENV-05`–`ENV-08` × upgrade/rollback), extra server profiles (`ENV-03`, `ENV-04`), 34 distinct business cases (`TC-001`–`TC-034`), independent legacy compatibility fixtures (`186 s` / `52 s`), and read-only console freshness checks.
-- **Explicit exclusions:** Real OS installer execution, live Active Directory/Kerberos proxy auth, real WAN load/latency, penetration testing, and live VM validation (planned in Phase 8 only).
+- **In scope:** Baseline `2.0.0`, faulty candidate `2.1.0-rc1`, corrected candidate `2.1.0-rc2`; core 3 × 2 × 2 OS/network/operation matrix (`ENV-01`, `ENV-02`, `ENV-05`–`ENV-08` × upgrade/rollback), extra server profiles (`ENV-03`, `ENV-04`), 34 defined checks (`28` business checks + `1` UI check = `29` scored gate checks; `3` rule unit checks + `2` compatibility fixtures separate), independent legacy compatibility fixtures (`186 s` / `52 s`), and read-only console freshness checks.
+- **Actual execution modes:** `local_integration`, `ui_automation`, `rule_unit_check`, and `fixture_replay`.
+- **Explicit exclusions:** Real OS installer execution, live Active Directory/Kerberos proxy auth, real WAN load/latency, penetration testing, and live VM validation (proposed future plan only — not authorized or executed).
 
 ## 2. Risk-Based Rationale
 
@@ -41,4 +42,4 @@ Testing concentrates on **P0 non-waivable paths** (`REQ-001`, `REQ-003`, `REQ-00
 
 - **Immediate Escalation:** Any confirmed Critical/High defect, silent loss of connectivity, duplicate logical identity, or false-success rollback triggers an immediate **NO-GO** alert.
 - **Handover Rule:** Daily written summary links every claim to a `run_id` and artifact path; no oral-only status overrides.
-- **Fallback Plan:** On pilot stop trigger, halt expansion immediately, roll back affected devices to `2.0.0`, and require server-verified version `2.0.0`, policy `rev-1`, and heartbeat receipt within 120 s.
+- **Fallback Plan (simulated pilot proposal only):** On any proposed pilot stop trigger, halt expansion immediately, roll back affected devices to `2.0.0`, and require server-verified version `2.0.0`, policy `rev-1`, and heartbeat receipt within 120 s. No real pilot or rollout has started.

@@ -92,3 +92,39 @@ Across all stages and viewports in both scenarios, the three decision tracks rem
 - `A6.5` (independent human 4-question walkthrough + timing) remains `PENDING REVIEW` — see `verification/comprehension_review.md`.
 - `A8.2` (real VM validation) remains `DEFERRED — NOT EXECUTED`.
 - Pre-existing simulated disclosures apply: fictional organization, synthetic network/clock/device evidence, and `10,000`-device fleet cited as context only.
+
+---
+
+## Portfolio Presentation Update (2026-12-26)
+
+**Scope:** Presentation update across `showcase/`, `showcase_expired/`, `print_summary.html`, `static_summary.html` (generated via `lab/bundle.py`), and curated `assets/` PNGs. All historical Sprint 3A/3B/3C observations above remain dated and separate.
+
+### Measured Results (Offline Chromium, Zero Remote Requests, Zero Page Errors)
+
+| Check | Standard (`showcase/`) | Expired (`showcase_expired/`) |
+| --- | --- | --- |
+| Opening `2 min · Executive` button position (`1366×768`) | `y = 156.7 px` (bottom `186.9 px`) | `y = 156.7 px` (bottom `186.9 px`) |
+| Opening `2 min · Executive` button position (`390×844`) | `y = 351.9 px` (bottom `382.1 px`) | `y = 351.9 px` (bottom `382.1 px`) |
+| Horizontal overflow across 5 tabs × 4 viewports (`1366×768`, `1440×900`, `768×1024`, `390×844`) | `0 px` | `0 px` |
+| Minimum sampled text contrast (`test_mandate_current.py`) | `6.04:1` (`≥ 4.5:1`) | `6.20:1` (`≥ 4.5:1`) |
+| Minimum tab focus contrast (`test_mandate_current.py`) | `4.50:1` (`≥ 3.0:1`) | `4.50:1` (`≥ 3.0:1`) |
+| First QA card (`#track-qa-text`) completed vs passed | `29/29 completed · 17/29 passed` (RC1) / `28/29 passed` (RC2) | `29/29 completed · 17/29 passed` (RC1) / `28/29 passed` (RC2) |
+| Coverage scope label (RC1 selected, RC2 pinned) | Explicitly names `2.1.0-rc1`, `22 pass` (incl. 5 supporting), and pinned RC2 `CONDITIONAL GO` | Explicitly names `2.1.0-rc1`, `22 pass` (incl. 5 supporting), and pinned RC2 `HOLD` |
+| Planning timeline Day 5 note | Distinguishes conditional proposal from actual `HOLD → CONDITIONAL GO` outcome | Distinguishes conditional proposal from actual `HOLD → HOLD` outcome |
+| One-page A4 PDF (`print_summary.html`, JS enabled) | `1` page (`CONDITIONAL GO`), legend clarifies completed vs passed | `1` page (`HOLD`), legend clarifies completed vs passed |
+| `print_summary.html` with JS disabled | Manual link to `static_summary.html`, no automatic redirect | Manual link to `static_summary.html`, no automatic redirect |
+| Error/unavailable recovery text | Scenario-aware guidance (lists both commands; highlights expired on `showcase_expired`) | Explicitly directs `--scenario expired` |
+| Reader-facing internal review codes (DOM, expanded details, footer, static, print, Day 5 timeline) | `0` found | `0` found |
+
+### Re-captured Curated Screenshots (`assets/`, `IDAT`/`IEND`/`IHDR` chunks only)
+
+- `assets/release-decision.png` (`1366×898`) — Opening reviewed RC2 view through the full four-card metric strip, showing compact guided routes, `29/29 completed · 28/29 passed`, `53 s` check-in, `NOT STARTED` pilot, and `HOLD` staffing.
+- `assets/briefing-a4.png` (`1230×1278`) — Trimmed one-page A4 executive briefing with completion-vs-pass legend, active exception, staffing `HOLD`, and plain-language footer.
+- `assets/staffing.png` (`1366×1026`) — Quality leadership metrics (expanded labels), 452-hour plan, `HOLD (-70 h)` summary, and interactive what-if absence preview.
+- `assets/mobile-exception.png` (`390×951`) — Sticky route breadcrumb with focus on **Next step →** and complete unclipped `EXC-BUG004-RC2` card including pilot controls.
+- `assets/mobile-fallback.png` (`390×620`) — Mobile JavaScript-disabled fallback trimmed to header, manual links card, and plain-language footer.
+
+### Residual Boundaries
+
+- Automated offline Chromium checks do **not** certify full WCAG conformance, screen readers, 400% zoom/reflow, or OS forced-colors modes.
+- `A6.5` (independent human comprehension review) remains `PENDING REVIEW`; `A8.2` (real VM validation) remains `DEFERRED — NOT EXECUTED`.

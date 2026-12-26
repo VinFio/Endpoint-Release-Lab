@@ -19,7 +19,7 @@
         </svg>
         <span>Endpoint QA<span class="brand-sub">/ Release Readiness Briefing</span></span>
       </div>
-      <div class="disclosure-pill" id="disclosure-pill">Simulated local lab · Fictional scenario · A8.2 VM validation deferred</div>
+      <div class="disclosure-pill" id="disclosure-pill">Simulated local lab · Fictional scenario · No real device validation</div>
     </div>
   </header>
 
@@ -56,7 +56,7 @@
     <noscript>
       <section class="panel panel-pad" style="margin-top:24px;" aria-label="JavaScript disabled fallback">
         <h2>JavaScript is disabled in this browser</h2>
-        <p style="margin-top:6px;">The interactive dashboard requires local JavaScript. Use the self-contained summaries below to inspect the release decision without scripts.</p>
+        <p style="margin-top:6px;">The interactive dashboard requires local JavaScript. Viewing the saved static summary below needs no JavaScript, Python, or Excel. The 1-page print layout requires JavaScript and links back to the static summary when scripts are disabled.</p>
         <div class="btn-row" style="margin-top:12px;">
           <a class="btn btn-primary" href="static_summary.html">Open static accessible summary (no JavaScript)</a>
           <a class="btn btn-secondary" href="print_summary.html">Open 1-page print summary (requires JavaScript)</a>
@@ -70,7 +70,7 @@
     <div id="error-state" class="state-banner hidden" role="alert">
       <h2>Assessment evidence unavailable</h2>
       <p id="error-message">The precomputed release assessment bundle could not be loaded or is corrupted. Stale success states are hidden.</p>
-      <p class="muted" style="margin-top:10px;">Run <code>python -m lab demo --seed 42</code> from the project root to regenerate immutable runs and the offline showcase bundle, then reload this page.</p>
+      <p class="muted" id="error-recovery-note" style="margin-top:10px;">To regenerate the matching saved bundle from the project root, run <code>python -B -m lab demo --seed 42</code> for the standard scenario or <code>python -B -m lab demo --seed 42 --scenario expired</code> for the expired-exception scenario, then reload this page. Running a demo replaces that scenario&rsquo;s saved dashboard data.</p>
     </div>
 
     <div id="stale-banner" class="stale-banner hidden" role="status"></div>
@@ -85,6 +85,24 @@
           <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">3. Risk review (RC2)</button>
         </div>
       </div>
+
+      <!-- GUIDED EXPLORATION: compact entry right near opening decision for desktop & mobile -->
+      <section class="tour-bar panel" id="tour-bar" aria-label="Guided exploration routes">
+        <div class="tour-bar-top">
+          <div class="tour-bar-label">
+            <span class="over">Guided routes</span>
+            <span class="muted">Role-based walkthroughs with backtracking &amp; Escape exit:</span>
+          </div>
+          <div class="tour-triggers" role="group" aria-label="Select reading duration">
+            <button type="button" class="tour-trigger" data-tour="2" aria-controls="tour-route-2" aria-expanded="false">2 min · Executive</button>
+            <button type="button" class="tour-trigger" data-tour="10" aria-controls="tour-route-10" aria-expanded="false">10 min · QA manager</button>
+            <button type="button" class="tour-trigger" data-tour="20" aria-controls="tour-route-20" aria-expanded="false">20 min · Engineer</button>
+          </div>
+        </div>
+        <div id="tour-route-2" class="tour-route hidden" role="region" aria-label="2-minute executive reading route"></div>
+        <div id="tour-route-10" class="tour-route hidden" role="region" aria-label="10-minute QA manager reading route"></div>
+        <div id="tour-route-20" class="tour-route hidden" role="region" aria-label="20-minute engineer reading route"></div>
+      </section>
 
       <!-- CLIENT BRIEF: decision, impact, RC1->RC2 delta, next action + 3 separate decision tracks -->
       <section id="client-brief" class="client-brief" aria-label="Client decision brief">
@@ -189,24 +207,6 @@
 
       <div class="metrics-strip" id="hero-metrics" aria-label="Official run metrics"></div>
 
-      <!-- GUIDED EXPLORATION: 2 / 10 / 20 min keyboard-accessible routes -->
-      <section class="tour-bar panel" id="tour-bar" aria-label="Guided exploration routes">
-        <div class="tour-bar-top">
-          <div>
-            <span class="over">Guided exploration</span>
-            <p class="muted">Choose a reading route tailored to your role. Each route supports backtracking, jumping directly to evidence, and exiting at any time.</p>
-          </div>
-          <div class="tour-triggers" role="group" aria-label="Select reading duration">
-            <button type="button" class="tour-trigger" data-tour="2" aria-controls="tour-route-2" aria-expanded="false">2 min · Executive</button>
-            <button type="button" class="tour-trigger" data-tour="10" aria-controls="tour-route-10" aria-expanded="false">10 min · QA manager</button>
-            <button type="button" class="tour-trigger" data-tour="20" aria-controls="tour-route-20" aria-expanded="false">20 min · Engineer</button>
-          </div>
-        </div>
-        <div id="tour-route-2" class="tour-route hidden" role="region" aria-label="2-minute executive reading route"></div>
-        <div id="tour-route-10" class="tour-route hidden" role="region" aria-label="10-minute QA manager reading route"></div>
-        <div id="tour-route-20" class="tour-route hidden" role="region" aria-label="20-minute engineer reading route"></div>
-      </section>
-
       <div class="tour-actions">
         <span class="muted" id="tour-counter"></span>
         <div class="btn-row">
@@ -224,7 +224,7 @@
           <p class="muted" style="margin-top:8px;">
             <strong>Scope guard:</strong> 10,000 endpoints is fictional business context only. A failure in one simulated profile does not estimate fleet exposure.
             <strong>Evidence:</strong> <code>local_integration</code> with simulated <code>device</code>, <code>clock</code>, <code>network</code>, and <code>organization</code>.
-            <strong>Pending checks:</strong> A6.5 human comprehension test (PENDING REVIEW) · A8.2 real VM validation (DEFERRED — NOT EXECUTED).
+            <strong>Limitations:</strong> Simulated inputs only — no real device or virtual machine validation has run, and no independent human comprehension session has been recorded yet. Review timestamps reflect simulated scenario time, independent of your computer clock. See <code>verification/limitations.md</code>.
           </p>
           <div class="btn-row" style="margin-top:10px;">
             <button type="button" class="btn btn-secondary" id="btn-jump-evidence">Inspect requirement → defect → RCA → retest</button>
@@ -239,7 +239,7 @@
       <div class="section-head">
         <div>
           <h2>What changed between RC1 and RC2?</h2>
-          <p class="muted">Matched checks evaluated by independent oracles against SQLite receipts. Same test suite, zero altered expectations.</p>
+          <p class="muted">Matched checks verified against HTTP API responses and SQLite database records. Same test suite, zero altered expectations.</p>
         </div>
         <div class="seg-group" role="group" aria-label="RC2 risk review toggle">
           <button type="button" class="seg-btn" data-rc2-mode="before" aria-pressed="false">Before risk review</button>
@@ -421,13 +421,14 @@
               <p style="margin-top:10px;">Loading reconciled capacity snapshot from <code>governance/staffing_snapshot.json</code>…</p>
             </div>
             <p class="muted" style="margin-top:10px;"><strong>Strict separation:</strong> Technical lab pilot eligibility (simulated) does NOT certify full 5-day manual staffing readiness.</p>
-            <p class="muted" id="workbook-source-caption" style="margin-top:8px;">Source: <code>governance/capacity_plan.xlsx</code> (13 sheets, Excel 16.0 COM verified, 0 macros, 0 external links).</p>
+            <p class="muted" id="workbook-source-caption" style="margin-top:8px;">Source: <code>governance/capacity_plan.xlsx</code> (13 sheets, Microsoft Excel 16.0 COM automation verified, 0 macros, 0 external links).</p>
             <details class="disclosure" style="padding:12px 0 0;margin-top:14px;">
               <summary>Glossary of QA governance terms</summary>
               <ul>
-                <li><strong>P0 requirement:</strong> Mandatory release gate (20–25 risk score). Cannot be waived.</li>
+                <li><strong>P0 requirement:</strong> Priority 0 mandatory release gate (20–25 risk score). Cannot be waived.</li>
                 <li><strong>Limited pilot vs general rollout:</strong> A 1% (100-device) monitored 60-minute pilot validates bounded risk under stop rules; general rollout requires a separate decision.</li>
-                <li><strong>Evidence gap vs product failure:</strong> A stopped collector creates a measurement gap (blocked); a confirmed HTTP 407 timeout is a product failure.</li>
+                <li><strong>Evidence gap vs product failure:</strong> A stopped collector creates a measurement gap (blocked); a confirmed HTTP 407 proxy authentication timeout is a product failure.</li>
+                <li><strong>QA / RC / UTC / COM:</strong> Quality Assurance · Release Candidate · Coordinated Universal Time (simulated scenario clock, independent of your computer clock) · Component Object Model (Windows Excel recalculation automation).</li>
               </ul>
             </details>
           </div>
@@ -455,8 +456,12 @@
       </div>
 
       <div class="section-head">
-        <h2>Day 1–5 scripted events &amp; decisions</h2>
+        <div>
+          <h2>Day 1–5 illustrative planning timeline</h2>
+          <p class="muted">Fictional planning assumptions only — separate from the actual reviewed outcome for this scenario.</p>
+        </div>
       </div>
+      <div class="panel panel-pad scenario-timeline-note" id="timeline-scenario-note"></div>
       <div class="day-list" id="day-events-list"></div>
     </section>
 
@@ -506,8 +511,8 @@
   <footer class="wrap site-footer">
     <div>
       <strong>Fictional local QA demonstration.</strong> Simulated device, clock, network, and organization inputs.
-      A6.5 human comprehension test: PENDING REVIEW. A8.2 real VM validation: DEFERRED — NOT EXECUTED.
-      Built with AI assistance under human-directed QA architecture.
+      No real device or virtual machine validation has run; no independent human comprehension session has been recorded yet.
+      Built with AI assistance under human-directed QA design and review.
     </div>
     <div>Read-only briefing · Cannot authorize or start any deployment · <a href="static_summary.html">Static accessible summary</a> · <a href="print_summary.html">Print 1-page summary</a></div>
   </footer>

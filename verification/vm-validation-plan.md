@@ -1,13 +1,13 @@
-# Phase 8 — Authorized Real VM Validation Plan (PLAN ONLY)
+# Proposed Real VM Validation Plan (PLAN ONLY — NOT AUTHORIZED OR EXECUTED)
 
 **Document ID:** `PLAN-VM-001` · **Execution Status:** `DEFERRED — NOT EXECUTED`
 
 > [!IMPORTANT]
-> **Separate Authorization Required:** This document is a **plan only**. No virtual machines have been created, started, connected to, provisioned, or modified. Execution requires explicit written approval from the Release Owner (`ROLE-REL-OWNER`) and IT Infrastructure Security prior to any action.
+> **No Authorization Granted:** This document is a **proposed plan only**. No authorization has been granted, and no virtual machines have been created, started, connected to, provisioned, or modified. Any future execution would require explicit written approval from the responsible Release Owner and IT Infrastructure Security prior to any action.
 
 ## 1. Purpose & Separation From Simulator Evidence
 
-Simulator results (`local_integration`, `fixture_replay`) prove API contracts, SQLite persistence, state-machine logic, matrix validation, and decision rules. Running the simulator inside a VM would prove **host compatibility only**. Validating real OS behavior, real service restarts, real authenticated proxy negotiation, and real installer rollbacks requires independent observations (`evidence_mode: "vm_execution"`).
+Simulator results (`local_integration`, `ui_automation`, `rule_unit_check`, `fixture_replay`) prove API contracts, SQLite persistence, state-machine logic, browser rendering, matrix validation, and decision rules. Running the simulator inside a VM would prove **host compatibility only**. Validating real OS behavior, real service restarts, real authenticated proxy negotiation, and real installer rollbacks would require independent observations under a proposed future mode (`evidence_mode: "vm_execution"`).
 
 **Strict Separation Rule:** Future VM execution results must be stored under their own `runs/<vm-run-id>/` folders and displayed separately from simulator counts. They must never overwrite or merge into simulated pass counts.
 

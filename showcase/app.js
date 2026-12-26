@@ -1,4 +1,4 @@
-/* Endpoint Release Readiness Briefing — Sprint 3B Client UX Redesign (zero remote assets) */
+/* Endpoint Release Readiness Briefing — Client UI (zero remote assets) */
 (() => {
   "use strict";
 
@@ -73,11 +73,16 @@
     return `RC1 (${t1}) → RC2 (${t2}) on Windows 11 proxy upgrade (120 s limit).`;
   }
 
+  function scenarioDisplayLabel() {
+    const lbl = state.bundle && state.bundle.scenario_label;
+    return lbl === "expired_scenario" ? "Expired exception scenario" : "Standard scenario";
+  }
+
   function renderHeader() {
     const a = currentAssessment();
     document.body.dataset.rec = String(a.recommendation || "").toUpperCase();
     $("pinned-badge").textContent = a.recommendation;
-    $("pinned-build").textContent = `· ${a.build} (${a.snapshot_label})`;
+    $("pinned-build").textContent = `· ${a.build} (${a.snapshot_label}) · ${scenarioDisplayLabel()}`;
     const staleEl = $("stale-banner");
     const currency = a.evidence_currency || "invalid";
     if (currency !== "fresh") {
@@ -102,7 +107,7 @@
     clear(decBox);
     decBox.append(el("span", { className: badgeClass(rec), style: "margin-right:6px;" }, rec));
     decBox.append(el("strong", {}, `${a.build}`));
-    decBox.append(el("div", { className: "muted", style: "margin-top:2px;" }, a.snapshot_label || ""));
+    decBox.append(el("div", { className: "muted", style: "margin-top:2px;" }, `${a.snapshot_label || ""} · ${scenarioDisplayLabel()}`));
 
     // User impact tile (plain English, derived from evaluator summary)
     const impText = state.stage === 0
@@ -125,9 +130,19 @@
     const qaBadge = $("track-qa-badge");
     qaBadge.textContent = rec;
     qaBadge.className = badgeClass(rec);
+    const compTxt = m.completion
+      ? `${m.completion.numerator != null ? m.completion.numerator : m.planned}/${m.completion.denominator != null ? m.completion.denominator : m.planned}`
+      : "n/a";
+    const passTxt = m.pass_rate
+      ? `${m.pass_rate.numerator != null ? m.pass_rate.numerator : m.passed}/${m.pass_rate.denominator != null ? m.pass_rate.denominator : m.planned}`
+      : "n/a";
+    const byCls = m.by_classification || {};
+    const unitCnt = byCls.rule_engine_unit ? byCls.rule_engine_unit.planned : 3;
+    const fxCnt = byCls.compatibility_fixture ? byCls.compatibility_fixture.planned : 2;
     $("track-qa-text").textContent =
-      `Simulated ${m.planned || 29}-check business + UI gate (${m.completion ? m.completion.display : "n/a"}). ` +
-      `Excludes 3 unit checks & 2 fixtures. QA verdict ≠ deployment approval.`;
+      `${compTxt} completed · ${passTxt} passed (${m.planned || 29}-check business + UI gate` +
+      `${m.failed ? `; ${m.failed} failed` : ""}${m.blocked ? `; ${m.blocked} blocked` : ""}). ` +
+      `Excludes ${unitCnt} rule unit checks & ${fxCnt} compatibility fixtures. QA verdict ≠ deployment approval.`;
 
     $("track-pilot-badge").textContent = "NOT STARTED";
     $("track-pilot-text").textContent =
@@ -243,9 +258,9 @@
     const strip = $("hero-metrics");
     clear(strip);
     [
-      ["Completion", m.completion.display, `Business + UI (${m.passed} pass · ${m.failed} fail · ${m.blocked} blocked · ${m.not_run} not run)`],
-      ["Pass rate", m.pass_rate.display, "Denominator: executed business + UI checks"],
-      ["P0 coverage", m.p0_coverage.display, "Mandatory non-waivable P0 checks"],
+      ["Completed (not pass rate)", m.completion.display, `Executed business + UI checks (${m.passed} passed · ${m.failed} failed · ${m.blocked} blocked · ${m.not_run} not run)`],
+      ["Passed", m.pass_rate.display, "Share of executed business + UI checks that passed (excl. 3 unit / 2 fixtures)"],
+      ["P0 execution coverage", m.p0_coverage.display, "Mandatory Priority 0 checks executed (execution coverage, not pass count)"],
       ["Unique defects", String(Object.values(a.unique_defects_by_severity).reduce((s, n) => s + n, 0)),
         `Crit ${a.unique_defects_by_severity.Critical} · High ${a.unique_defects_by_severity.High} · Med ${a.unique_defects_by_severity.Medium} · Low ${a.unique_defects_by_severity.Low}` +
         ((unitCnt || fxCnt) ? ` · Excl. ${unitCnt} unit / ${fxCnt} fixtures` : "")],
@@ -260,8 +275,8 @@
     document.querySelectorAll(".stage-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(Number(btn.dataset.stage) === state.stage));
     });
-    const scenNote = state.bundle.scenario_label === "expired_scenario" ? " · Expired scenario" : "";
-    $("tour-counter").textContent = `Review ${state.stage + 1} of 3 · ${a.snapshot_label}${scenNote} · A8.2 VM validation deferred`;
+    $("tour-counter").textContent =
+      `Stage ${state.stage + 1} of 3 · ${a.snapshot_label} · ${scenarioDisplayLabel()} · Simulated review clock (independent of your device clock)`;
     $("hero-why").open = false;
   }
 
@@ -586,7 +601,12 @@
     const row = el("div", { className: "meta-row", style: "margin-bottom:8px;" });
     row.append(el("span", { className: badgeClass(a2.recommendation) }, a2.recommendation));
     row.append(el("strong", {}, `${a2.build} — ${a2.snapshot_label}`));
-    row.append(el("span", { className: "muted" }, `Run ${a2.run_id} · ${a2.metrics.completion.display} · currency: ${a2.evidence_currency}`));
+    const m2 = a2.metrics || {};
+    const m2Comp = m2.completion ? m2.completion.display : "n/a";
+    const m2Pass = m2.pass_rate ? m2.pass_rate.display : "n/a";
+    const m2P0 = m2.p0_coverage ? m2.p0_coverage.display : "n/a";
+    row.append(el("span", { className: "muted" },
+      `Run ${a2.run_id} · ${m2Comp} completed · ${m2Pass} passed · P0 execution: ${m2P0} · Excludes 3 unit checks & 2 fixtures · Evidence: ${a2.evidence_currency}`));
     exp.append(row);
     exp.append(el("p", {}, a2.plain_summary || ""));
     exp.append(el("p", { style: "margin-top:6px;" }, a2.next_action));
@@ -809,8 +829,25 @@
     const passed = rows.filter((r) => r.status === "passed").length;
     const failed = rows.filter((r) => r.status === "failed").length;
     const blocked = rows.filter((r) => r.status === "blocked").length;
+    const buildNames = { rc1: "2.1.0-rc1 (Faulty)", rc2: "2.1.0-rc2 (Retest)", baseline: "2.0.0 (Baseline)" };
+    const selectedBuildLabel = buildNames[build] || build;
+    const gateCount = rows.filter((r) => {
+      const c = r.test_classification || "business_acceptance";
+      return c === "business_acceptance" || c === "ui_automation";
+    }).length;
+    const supCount = rows.length - gateCount;
+    const activeFilters = [];
+    if (os !== "all") activeFilters.push(`OS: ${os}`);
+    if (net !== "all") activeFilters.push(`network: ${net}`);
+    if (op !== "all") activeFilters.push(`operation: ${op}`);
+    if (cls !== "all") activeFilters.push(`classification: ${cls}`);
+    const scopeText = activeFilters.length ? activeFilters.join(", ") : "all defined checks (gate + supporting)";
+    const pinnedRec = $("pinned-badge") ? $("pinned-badge").textContent : "";
+    const pinnedMeta = $("pinned-build") ? $("pinned-build").textContent.replace(/^·\s*/, "") : "";
     $("filtered-count-label").textContent =
-      `Showing ${rows.length} of ${run.results.length} defined checks (${passed} pass, ${failed} fail, ${blocked} blocked) — official gate remains pinned above.`;
+      `Selected build: ${selectedBuildLabel} · Scope: ${scopeText} · Showing ${rows.length} of ${run.results.length} checks ` +
+      `(${passed} pass, ${failed} fail, ${blocked} blocked; ${gateCount} gate + ${supCount} supporting) — ` +
+      `official pinned gate remains ${pinnedRec} (${pinnedMeta}).`;
 
     const tbody = $("coverage-tbody");
     clear(tbody);
@@ -945,9 +982,9 @@
     clear(strip);
     [
       ["Headcount", `${s.headcount || g.assumptions.headcount} people`, "1 QA Lead + Squad A (9) + Squad B (9)"],
-      ["Baseline capacity", `${s.baseline_capacity_hours || g.assumptions.baseline_capacity_hours} h`, "19 × 5 days × 6 net hours/day (0 abs)"],
+      ["Baseline capacity", `${s.baseline_capacity_hours || g.assumptions.baseline_capacity_hours} h`, "19 × 5 days × 6 net hours/day (0 absences)"],
       [absLabel, `${revCap} h`, `Full scope: ${s.planned_effort_hours || 452} h · agg. margin: ${s.aggregate_margin_hours >= 0 ? "+" : ""}${s.aggregate_margin_hours} h`],
-      ["Staffing forecast", s.staffing_status ? `${s.staffing_status.split(" ")[0]} (${techBal} h)` : "UNAVAILABLE", `Tech ${s.technical_available_hours}/${s.technical_required_hours} h · ${s.feasible_days_1_5_hours} feas + ${s.deferred_days_6_8_hours} def + ${s.uncovered_days_1_5_hours || 0} uncov`],
+      ["Staffing forecast", s.staffing_status ? `${s.staffing_status.split(" ")[0]} (${techBal} h)` : "UNAVAILABLE", `Tech ${s.technical_available_hours}/${s.technical_required_hours} h · ${s.feasible_days_1_5_hours} h feasible · ${s.deferred_days_6_8_hours} h deferred · ${s.uncovered_days_1_5_hours || 0} h uncovered`],
     ].forEach(([lbl, val, sub]) => {
       const card = el("div", { className: "metric-item" });
       card.append(el("div", { className: "metric-label" }, lbl));
@@ -995,6 +1032,19 @@
       wBody.append(tr);
     });
 
+    const timelineNote = $("timeline-scenario-note");
+    if (timelineNote) {
+      const r2b = state.bundle.runs.rc2.assessment_before_review;
+      const r2a = state.bundle.runs.rc2.assessment_after_review;
+      clear(timelineNote);
+      timelineNote.append(el("strong", {}, "Planning assumption vs actual reviewed outcome: "));
+      timelineNote.append(document.createTextNode(
+        `Day 5 below describes the original conditional proposal (before risk review: HOLD; limited pilot only if an active signed exception covers BUG-004). ` +
+        `In this ${scenarioDisplayLabel().toLowerCase()}, the actual reviewed outcome is ${r2b.recommendation} before review and ${r2a.recommendation} after review ` +
+        `(simulated review ${formatDisplayDate(r2a.review_time_utc)}, independent of your computer clock).`
+      ));
+    }
+
     const dList = $("day-events-list");
     clear(dList);
     (g.scripted_events || []).forEach((ev) => {
@@ -1004,7 +1054,11 @@
       const body = el("div");
       body.append(el("strong", {}, ev.event));
       body.append(el("p", { style: "margin-top:4px;font-size:13.5px;" }, `Decision: ${ev.decision}`));
-      body.append(el("p", { className: "muted", style: "margin-top:4px;" }, `Forecast: ${ev.revised_forecast} · Remaining risk: ${ev.remaining_risk}`));
+      const displayRisk = String(ev.remaining_risk || "").replace(
+        /real VM validation still planned\s*\(Phase\s+\d+\)/i,
+        "no real VM validation executed (proposed future work only)"
+      );
+      body.append(el("p", { className: "muted", style: "margin-top:4px;" }, `Forecast: ${ev.revised_forecast} · Remaining risk: ${displayRisk}`));
       card.append(tag, body);
       dList.append(card);
     });
@@ -1402,6 +1456,13 @@
       $("pinned-badge").textContent = "UNAVAILABLE";
       $("error-message").textContent = String(err && err.message ? err.message : err);
       $("error-state").classList.remove("hidden");
+      const recNote = $("error-recovery-note");
+      if (recNote && window.location.pathname.toLowerCase().includes("showcase_expired")) {
+        clear(recNote);
+        recNote.append(document.createTextNode("To regenerate this expired-exception bundle from the project root, run "));
+        recNote.append(el("code", {}, "python -B -m lab demo --seed 42 --scenario expired"));
+        recNote.append(document.createTextNode(", then reload this page. Running the demo replaces the saved expired-scenario dashboard data."));
+      }
     }
   }
 

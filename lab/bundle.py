@@ -188,6 +188,8 @@ def render_static_summary_html(bundle: dict[str, Any]) -> str:
         staff_track_label = "UNAVAILABLE"
         staff_track_cls = "neutral"
         staff_track_detail = "Staffing forecast snapshot missing."
+    scenario_raw = bundle.get("scenario_label", "standard_demo")
+    scenario_human = "Expired exception scenario" if scenario_raw == "expired_scenario" else "Standard scenario"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Endpoint Release Readiness — Accessible Static Summary</title>
@@ -204,6 +206,7 @@ p{{margin:8px 0}}
 .badge{{display:inline-block;padding:3px 9px;border-radius:5px;font-weight:700;font-size:11.5px;letter-spacing:.5px}}
 .nogo{{background:#ffede5;color:#a23820}}.hold{{background:#fff1cf;color:#855302}}.cond{{background:#d8f1e7;color:#076354}}.neutral{{background:#e6ecef;color:#274452}}
 .delta-callout{{background:#edf3f1;border-left:4px solid #076354;padding:10px 14px;border-radius:6px;margin:10px 0 6px;font-size:14.5px}}
+.legend{{background:#f8faf9;border:1px solid #d5dad6;border-left:4px solid #1d465d;padding:10px 14px;border-radius:6px;font-size:13.5px;color:#274452;margin:12px 0}}
 .table-wrap{{overflow-x:auto}}
 table{{width:100%;border-collapse:collapse;margin-top:8px}}th,td{{text-align:left;padding:8px 10px;border-bottom:1px solid #e1e5df;font-size:14px}}
 th{{background:#eef0ea;color:#455f69;font-size:12px;text-transform:uppercase;letter-spacing:.4px}}
@@ -212,9 +215,10 @@ a{{color:#076354;font-weight:600}}
 @media(max-width:720px){{body{{padding:16px 14px}}.track-grid{{grid-template-columns:1fr}}}}
 </style></head>
 <body>
-<p class="eyebrow">Fictional local QA demonstration · Simulated device/clock/network/organization · VM validation deferred (not executed) · AI-assisted implementation · Ruleset {html.escape(bundle['ruleset_id'])}</p>
+<p class="eyebrow">Fictional local QA demonstration · Simulated device, clock, network, and organization · No real device or virtual machine validation · AI-assisted case study · Ruleset {html.escape(bundle['ruleset_id'])}</p>
 <h1>Endpoint Management Agent 2.1.0 — Static Release Summary</h1>
-<p><strong>Can we safely start the rollout?</strong> This no-JavaScript accessible summary mirrors the exact immutable lab assessments (scenario label: <code>{html.escape(bundle.get('scenario_label', 'standard_demo'))}</code>).</p>
+<p><strong>Can we safely start the rollout?</strong> No general rollout is approved. This offline summary needs no JavaScript, Python, or Excel and reflects the <strong>{html.escape(scenario_human)}</strong> (<code>{html.escape(scenario_raw)}</code>). Simulated review timestamps are independent of your computer clock.</p>
+<p class="legend"><strong>How to read the counts:</strong> <em>Business + UI completion</em> measures checks executed ({html.escape(a1['metrics']['completion']['display'])} on RC1; {html.escape(a2_a['metrics']['completion']['display'])} on RC2), not passed. <em>Pass rate</em> measures checks passed ({html.escape(str(a1['metrics']['pass_rate']['numerator']))}/{html.escape(str(a1['metrics']['pass_rate']['denominator']))} on RC1; {html.escape(str(a2_a['metrics']['pass_rate']['numerator']))}/{html.escape(str(a2_a['metrics']['pass_rate']['denominator']))} on RC2, where TC-024 remains failed). <em>P0 coverage</em> is mandatory execution coverage. Five supporting checks (3 rule unit checks + 2 compatibility fixtures) are reported separately outside the {html.escape(str(a2_a['metrics']['planned']))}-check gate.</p>
 <div class="card" id="static-rc1-card"><span class="badge {_badge_cls(a1['recommendation'])}">{html.escape(a1['recommendation'])}</span> <strong>2.1.0-rc1</strong> (run <code>{html.escape(str(a1['run_id']))}</code> · review <code>{html.escape(a1['review_time_utc'])}</code>)
 <p><strong>{html.escape(a1['headline'])}</strong> {html.escape(a1.get('plain_summary', ''))}</p>
 <p>{html.escape(a1['next_action'])}</p>
@@ -242,8 +246,8 @@ a{{color:#076354;font-weight:600}}
 <div class="track"><div class="track-title">Operational staffing</div><p><span class="badge {staff_track_cls}">{staff_track_label}</span></p><p><small>{staff_track_detail}</small></p></div>
 </div>
 </section>
-<p><a href="index.html">Open interactive dashboard</a> · <a href="print_summary.html">Open print-friendly 1-page summary</a></p>
-<p><small>A6.5 human comprehension test: PENDING REVIEW. A8.2 real VM validation: DEFERRED — NOT EXECUTED.</small></p>
+<p><a href="index.html">Open interactive dashboard</a> · <a href="print_summary.html">Open 1-page print summary (requires JavaScript)</a></p>
+<p><small>No real device or virtual machine validation has run, and no independent human comprehension session has been recorded yet. Read-only briefing — cannot authorize or start any deployment.</small></p>
 </body></html>"""
 
 
