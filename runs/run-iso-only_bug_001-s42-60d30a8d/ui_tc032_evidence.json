@@ -1,0 +1,24 @@
+{
+  "case_id": "TC-032",
+  "run_id": "run-iso-only_bug_001-s42-60d30a8d",
+  "build": "2.1.0-rc1",
+  "executed_at_utc": "2026-12-24T21:46:11Z",
+  "browser_available": true,
+  "browser_version": "149.0.7827.55",
+  "suppressed_indicator_mutation": false,
+  "fresh_probe": {
+    "stale_banner_visible": false,
+    "stale_banner_text": "",
+    "hero_badge_text": "GO",
+    "hero_date_text": "Reviewed 2026-12-24 12:00:00 UTC",
+    "passed": true
+  },
+  "stale_probe": {
+    "stale_banner_visible": true,
+    "stale_banner_text": "Evidence freshness alert: assessment status is \"stale\". Review timestamp: 2026-12-27T12:00:00Z.",
+    "hero_badge_text": "HOLD",
+    "hero_date_text": "Reviewed 2026-12-27 12:00:00 UTC",
+    "passed": true
+  },
+  "passed": true
+}

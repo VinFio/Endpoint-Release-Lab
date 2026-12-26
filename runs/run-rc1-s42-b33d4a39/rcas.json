@@ -1,0 +1,134 @@
+{
+  "run_id": "run-rc1-s42-b33d4a39",
+  "build": "2.1.0-rc1",
+  "rcas": [
+    {
+      "id": "RCA-001",
+      "issue_id": "BUG-001",
+      "run_id": "run-rc1-s42-b33d4a39",
+      "build": "2.1.0-rc1",
+      "title": "Authenticated proxy settings dropped during Windows agent upgrade",
+      "event_sequence": [
+        {
+          "seq": 9,
+          "event_name": "endpoint_registration_attempt",
+          "component": "registration_service",
+          "sim_s": 0.0,
+          "details": {
+            "assigned_device_id": "dev-cb5e5d766a5b",
+            "duplicate_created": false,
+            "request_id": "req-fce1adc413aa",
+            "response_delivered": true,
+            "reused_existing": false,
+            "stable_device_key": "stable-env-02-tc-003"
+          }
+        },
+        {
+          "seq": 10,
+          "event_name": "deployment_accepted",
+          "component": "deployment_service",
+          "sim_s": 4.0,
+          "details": {
+            "deployment_id": "dep-12f88308d9",
+            "device_id": "dev-cb5e5d766a5b",
+            "pending_reboot": false,
+            "target_version": "2.1.0-rc1"
+          }
+        },
+        {
+          "seq": 11,
+          "event_name": "heartbeat_rejected_or_gap",
+          "component": "checkin_service",
+          "sim_s": 124.0,
+          "details": {
+            "collector_active": true,
+            "computed_health": "recovery_required",
+            "device_id": "dev-cb5e5d766a5b",
+            "elapsed_since_restart_seconds": 120.0,
+            "proxy_auth_status": 407,
+            "reasons": [
+              "proxy_authentication_required_407"
+            ]
+          }
+        }
+      ],
+      "competing_hypotheses": [
+        {
+          "hypothesis": "Backend heartbeat service outage or global timeout across all OS upgrades",
+          "status": "REJECTED",
+          "evidence": "TC-002 (ENV-01 direct) passed with check-in at 39.0 s and TC-007 (ENV-06 Ubuntu proxy) passed at 38.0 s during the same run."
+        },
+        {
+          "hypothesis": "Windows installer binary failed to install the new agent build",
+          "status": "REJECTED",
+          "evidence": "Recorded deployment event shows installer_exit_code=0 and agent started reporting candidate version before proxy rejection (HTTP 407)."
+        },
+        {
+          "hypothesis": "Windows upgrade migration dropped authenticated proxy settings causing HTTP 407 after restart",
+          "status": "CONFIRMED",
+          "evidence": "Isolated fault run (`only_bug_001` with same seed) reproduced HTTP 407 and missing server receipt exclusively on Windows proxy profiles (ENV-02, ENV-03)."
+        }
+      ],
+      "discriminating_test": "Compare ENV-01 (direct) vs ENV-02 (Windows proxy) vs ENV-06 (Ubuntu proxy) in the same run, then isolate `only_bug_001` with identical seed.",
+      "confirmed_cause": "Simulated 2.1.0-rc1 Windows upgrade path omits preserving authenticated proxy credentials across service replacement, triggering HTTP 407 rejections.",
+      "correction": "Migrate encrypted proxy settings outside the replaced binary directory and restore before starting the post-upgrade check-in loop (verified in 2.1.0-rc2).",
+      "prevention": "Keep core 3x2x2 matrix proxy upgrade checks mandatory release gates (REQ-003, P0).",
+      "linked_retest_case": "TC-003 (ENV-02 in 2.1.0-rc2 run)"
+    },
+    {
+      "id": "RCA-003",
+      "issue_id": "BUG-003",
+      "run_id": "run-rc1-s42-b33d4a39",
+      "build": "2.1.0-rc1",
+      "title": "Rollback API reported success before observed version and policy reverted",
+      "event_sequence": [
+        {
+          "seq": 12,
+          "event_name": "endpoint_registration_attempt",
+          "component": "registration_service",
+          "sim_s": 0.0,
+          "details": {
+            "assigned_device_id": "dev-e71d17985531",
+            "duplicate_created": false,
+            "request_id": "req-1d8fd83118df",
+            "response_delivered": true,
+            "reused_existing": false,
+            "stable_device_key": "stable-env-01-tc-004"
+          }
+        },
+        {
+          "seq": 13,
+          "event_name": "rollback_unverified_or_failed",
+          "component": "rollback_service",
+          "sim_s": 49.0,
+          "details": {
+            "api_reported_status": "succeeded",
+            "device_id": "dev-e71d17985531",
+            "observed_policy_revision": "rev-2",
+            "observed_version": "2.1.0-rc1",
+            "rollback_id": "rb-67911e1407",
+            "target_version": "2.0.0",
+            "verified_status": "failed_version_mismatch"
+          }
+        }
+      ],
+      "competing_hypotheses": [
+        {
+          "hypothesis": "Network drop prevented rollback request from reaching the lab service",
+          "status": "REJECTED",
+          "evidence": "SQLite events show `rollback_unverified_or_failed` recorded for correlation_id=corr-tc-004-42 with api_reported_status='succeeded'."
+        },
+        {
+          "hypothesis": "Rollback handler reported HTTP success before verifying post-restart agent state",
+          "status": "CONFIRMED",
+          "evidence": "Observed version remained on 2.1.0-rc1 while API reported 'succeeded'. Isolated `only_bug_003` run reproduces the mismatch cleanly."
+        }
+      ],
+      "discriminating_test": "Compare rollback API `api_reported_status` against independent SQLite `endpoints.reported_version` and `reported_policy_revision` post-restart.",
+      "confirmed_cause": "Simulated 2.1.0-rc1 rollback path marks completion immediately without waiting for post-restart version and policy verification.",
+      "correction": "Require independent post-restart verification of version 2.0.0, policy rev-1, and check-in <= 120 s before reporting rollback verified (verified in 2.1.0-rc2).",
+      "prevention": "Retain independent API-vs-DB consistency oracle on every rollback matrix cell (REQ-006, P0).",
+      "linked_retest_case": "TC-004, TC-005 (2.1.0-rc2 run)"
+    }
+  ]
+}

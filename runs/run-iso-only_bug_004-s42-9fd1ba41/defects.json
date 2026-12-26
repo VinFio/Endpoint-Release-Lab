@@ -1,0 +1,34 @@
+{
+  "run_id": "run-iso-only_bug_004-s42-9fd1ba41",
+  "build": "2.1.0-rc1",
+  "defects": [
+    {
+      "id": "BUG-004",
+      "title": "Post-upgrade inventory refresh misses 15-minute objective",
+      "severity": "Medium",
+      "requirement_id": "REQ-004",
+      "risk_id": "RSK-005",
+      "affected_profile": "ENV-01 (Windows 11 Direct) and upgraded endpoints",
+      "impact": "Inventory revision update lags 1,140 simulated seconds (19 simulated minutes), exceeding the 900-second (15-minute) objective while remaining below the 1,200-second (20-minute) pilot bound.",
+      "reproduction": "Complete upgrade -> inspect inventory_snapshots lag_seconds in SQLite -> compare to 900 s objective.",
+      "expected": "Current inventory revision visible within 900 simulated seconds (15 minutes).",
+      "severity_rationale": "Delayed visibility is bounded and mitigable via direct device state verification before operator actions (Medium \u2014 eligible for time-limited owner exception).",
+      "status": "open",
+      "run_id": "run-iso-only_bug_004-s42-9fd1ba41",
+      "build": "2.1.0-rc1",
+      "disposition": "open_accepted_exception_candidate",
+      "observed": "Inventory revision 'inv-2.1.0-rc1' observed with 1140.0 s lag (19.0 simulated min vs 15 min objective).",
+      "failed_case_count": 1,
+      "failed_case_ids": [
+        "TC-024"
+      ],
+      "failed_execution_keys": [
+        "TC-024:ENV-01:inventory:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-024-42"
+      ],
+      "evidence_mode": "local_integration"
+    }
+  ]
+}

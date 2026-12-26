@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Executive Release Readiness Summary (Print)</title>
+  <style>
+    * { box-sizing: border-box; }
+    @page { size: A4; margin: 10mm; }
+    body { margin: 0 auto; padding: 20px; color: #142f3e; background: #fff; font: 11.5px/1.38 "Segoe UI", Arial, sans-serif; max-width: 820px; }
+    h1, h2 { font-family: Georgia, serif; color: #112f40; margin: 0 0 5px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 13px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #112f40; padding-bottom: 8px; margin-bottom: 10px; gap: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .track { border: 1px solid #c9d3ce; border-radius: 6px; padding: 7px 9px; background: #f8faf8; font-size: 10.2px; break-inside: avoid; }
+    .track-k { font-size: 9px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: #48616b; margin-bottom: 2px; }
+    .card { border: 1px solid #c9d3ce; border-radius: 7px; padding: 9px 12px; break-inside: avoid; margin-bottom: 10px; }
+    .next-box { border: 1.5px solid #112f40; border-left: 5px solid #076354; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; background: #f4f8f6; break-inside: avoid; }
+    .next-box.is-hold { border-left-color: #7d4d00; background: #fffaf0; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; letter-spacing: .4px; }
+    .nogo { background: #ffede5; color: #9e351e; }
+    .hold { background: #fff1cf; color: #7d4d00; }
+    .cond { background: #d8f1e7; color: #076354; }
+    .neutral { background: #e6ecef; color: #274452; }
+    table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 10.8px; }
+    th, td { text-align: left; padding: 4px 7px; border-bottom: 1px solid #e1e5df; }
+    th { background: #eef0ea; color: #455f69; font-size: 9.5px; text-transform: uppercase; letter-spacing: .3px; }
+    .delta-note { margin: 3px 0 5px; font-size: 10.6px; color: #244450; }
+    .foot { border-top: 1px solid #c9d3ce; margin-top: 10px; padding-top: 6px; font-size: 9.6px; color: #48616b; line-height: 1.35; }
+    .noprint { margin-bottom: 12px; }
+    @media print { .noprint { display: none; } body { padding: 0; max-width: none; } }
+  </style>
+  <noscript><style>#print-btn, #content { display: none !important; }</style></noscript>
+</head>
+<body>
+  <div class="noprint"><button id="print-btn" type="button" onclick="window.print()" style="padding:7px 14px;background:#112f40;color:#fff;border:0;border-radius:6px;cursor:pointer;">Print / Save as PDF</button> <a href="index.html" style="margin-left:10px;color:#076354;">← Back to interactive dashboard</a></div>
+  <noscript>
+    <section class="card" aria-label="JavaScript required for print view" style="margin-top:8px;">
+      <h1>JavaScript is required for the 1-page print summary</h1>
+      <p style="margin:6px 0 8px;">This print view builds its layout from the local release assessment bundle using JavaScript. With JavaScript disabled, the assessment cannot load and the print button cannot run.</p>
+      <p style="margin:0 0 10px;">Open the self-contained static summary below to read the reviewed release decision, RC1 → RC2 comparison, staffing forecast, and next action without scripts, or enable JavaScript and reload this page to print the 1-page A4 summary.</p>
+      <p style="margin:0;"><a href="static_summary.html" style="display:inline-block;padding:7px 14px;background:#112f40;color:#fff;border-radius:6px;text-decoration:none;font-weight:600;">Open static accessible summary (no JavaScript)</a></p>
+    </section>
+  </noscript>
+  <div id="content">Loading assessment summary…</div>
+  <script src="data/showcase_bundle.js"></script>
+  <script>
+    (function () {
+      const b = window.__SHOWCASE_DATA__;
+      const c = document.getElementById("content");
+      if (!b || !b.runs || !b.runs.rc1 || !b.runs.rc2) {
+        c.textContent = "Assessment data unavailable.";
+        return;
+      }
+      const a1 = b.runs.rc1.assessment;
+      const a2b = b.runs.rc2.assessment_before_review;
+      const a2a = b.runs.rc2.assessment_after_review;
+      const st = (b.governance && b.governance.staffing_snapshot) || {};
+      const sheets = (b.governance && b.governance.verification && Array.isArray(b.governance.verification.sheets)) ? b.governance.verification.sheets.length : 13;
+      const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const bcls = (rec) => {
+        const v = String(rec || "").toUpperCase();
+        if (v === "NO-GO") return "nogo";
+        if (v === "HOLD") return "hold";
+        if (v === "CONDITIONAL GO" || v === "GO") return "cond";
+        return "neutral";
+      };
+      const mc = Array.isArray(b.matched_comparison) ? b.matched_comparison : [];
+      const rows = mc.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.rc1_text)}</td><td>${esc(r.rc2_text)}</td></tr>`).join("");
+      const tc003 = mc.find(r => r.case_id === "TC-003");
+      const deltaLine = tc003
+        ? `RC1 → RC2: Windows 11 proxy check-in moved from ${tc003.rc1_first_checkin_seconds == null ? "no signal by 120 s" : tc003.rc1_first_checkin_seconds + " s"} to ${tc003.rc2_first_checkin_seconds == null ? "no signal by 120 s" : tc003.rc2_first_checkin_seconds + " s"} (120 s limit).`
+        : "RC1 vs RC2 matched check results from immutable runs.";
+      const excSection = (a2a.accepted_exceptions && a2a.accepted_exceptions.length)
+        ? `<p id="print-exc-section" style="margin:3px 0;"><strong>Active exception: ${esc(a2a.accepted_exceptions[0].exception_id)}</strong> (${esc(a2a.accepted_exceptions[0].issue_id)}, ${esc(a2a.accepted_exceptions[0].severity)}) — approved ${esc(a2a.accepted_exceptions[0].approved_at_utc)}, expires ${esc(a2a.accepted_exceptions[0].expires_at_utc)}. Owner: ${esc(a2a.accepted_exceptions[0].business_owner)}. Mitigation: ${esc(a2a.accepted_exceptions[0].mitigation)} Test TC-024 remains FAILED.</p>`
+        : `<p id="print-exc-section" style="margin:3px 0;"><strong>No active risk acceptance applied to RC2 after-review snapshot.</strong> ${(a2a.pending_exceptions && a2a.pending_exceptions.length) ? esc(a2a.pending_exceptions.join(" | ")) : esc(a2a.plain_summary || "")}</p>`;
+      const uncov = st.uncovered_days_1_5_hours != null ? st.uncovered_days_1_5_hours : 0;
+      const staffLine = st.staffing_status
+        ? `<p id="print-staffing" style="margin:5px 0 0;font-size:10.5px;"><strong>Operational staffing forecast (separate from lab gate):</strong> <span id="print-staffing-status">${esc(st.staffing_status)}</span> — Tech ${esc(st.technical_available_hours)}/${esc(st.technical_required_hours)} h (−${esc(st.technical_shortfall_hours)} h), ${esc(st.feasible_days_1_5_hours)} h feasible Days 1–5 + ${esc(st.deferred_days_6_8_hours)} h deferred + ${esc(uncov)} h uncovered (${esc(st.earliest_full_scope_date)}).</p>`
+        : "";
+      const nextHoldCls = String(a2a.recommendation || "").toUpperCase() === "HOLD" || String(a2a.recommendation || "").toUpperCase() === "NO-GO" ? " is-hold" : "";
+      c.innerHTML = `
+        <div class="top">
+          <div><h1>Endpoint Management Agent 2.1.0</h1><div><strong>One-page executive release readiness summary</strong></div></div>
+          <div style="text-align:right;font-size:10px;color:#48616b;">Fictional exercise · Simulated inputs<br>Ruleset: ${esc(b.ruleset_id)} · Scenario: ${esc(b.scenario_label || "standard_demo")}<br>Review UTC: ${esc(a2a.review_time_utc)}<br>A8.2 VM validation: DEFERRED — NOT EXECUTED</div>
+        </div>
+        <div class="grid">
+          <div class="card" id="print-rc1-card" style="margin-bottom:0;"><span class="badge ${bcls(a1.recommendation)}" id="print-rc1-badge">${esc(a1.recommendation)}</span> <strong>2.1.0-rc1</strong><p style="margin:5px 0 4px;"><span id="print-rc1-headline">${esc(a1.headline)}</span> <span id="print-rc1-summary">${esc(a1.plain_summary || "")}</span></p><small>Run: <span id="print-rc1-run">${esc(a1.run_id)}</span><br>Business + UI: ${esc(a1.metrics.completion.display)} · Pass rate: ${esc(a1.metrics.pass_rate.display)} · P0: ${esc(a1.metrics.p0_coverage.display)}</small></div>
+          <div class="card" id="print-rc2-card" style="margin-bottom:0;"><span class="badge ${bcls(a2b.recommendation)}" id="print-rc2-before-badge">${esc(a2b.recommendation)}</span> → <span class="badge ${bcls(a2a.recommendation)}" id="print-rc2-after-badge">${esc(a2a.recommendation)}</span> <strong>2.1.0-rc2</strong><p style="margin:5px 0 4px;"><span id="print-rc2-headline">${esc(a2a.headline)}</span> <span id="print-rc2-summary">${esc(a2a.plain_summary || "")}</span></p><small>Run: <span id="print-rc2-run">${esc(a2a.run_id)}</span><br>Business + UI: ${esc(a2a.metrics.completion.display)} · Pass rate: ${esc(a2a.metrics.pass_rate.display)} · P0: ${esc(a2a.metrics.p0_coverage.display)} · Currency: ${esc(a2a.evidence_currency)}</small></div>
+        </div>
+        <div class="next-box${nextHoldCls}" id="print-next"><strong>Reviewed RC2 next action (${esc(a2a.next_owner)}):</strong> ${esc(a2a.next_action)}</div>
+        <div class="tracks">
+          <div class="track"><div class="track-k">Track 1 · Lab QA gate</div><span class="badge ${bcls(a2a.recommendation)}">${esc(a2a.recommendation)}</span><div style="margin-top:2px;">29-check business + UI gate. Excludes 3 unit checks &amp; 2 fixtures.</div></div>
+          <div class="track"><div class="track-k">Track 2 · Proposed pilot</div><span class="badge neutral">NOT STARTED</span><div style="margin-top:2px;">1% (100 devices), 60-min window, stop rules &amp; separate expansion review.</div></div>
+          <div class="track"><div class="track-k">Track 3 · Operational staffing</div><span class="badge ${bcls(st.staffing_status ? (String(st.staffing_status).toUpperCase().startsWith("HOLD") ? "HOLD" : "GO") : "")}">${esc(st.staffing_status || "UNAVAILABLE")}</span><div style="margin-top:2px;">Source: capacity_plan.xlsx (${esc(sheets)} sheets). Separate from lab gate.</div></div>
+        </div>
+        <div class="card"><h2>Matched check comparison (RC1 vs RC2)</h2><p class="delta-note">${esc(deltaLine)}</p><table><thead><tr><th>Check</th><th>2.1.0-rc1</th><th>2.1.0-rc2</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="card"><h2>Outstanding risk &amp; governance status</h2>${excSection}${staffLine}</div>
+        <div class="foot">Evidence modes: <code>local_integration</code>, <code>ui_automation</code> (separate support checks: <code>rule_unit_check</code>, <code>fixture_replay</code>). Simulated: device, clock, network, organization. Fleet size (10,000) is context only — no fleet-wide inference. A6.5 human comprehension test: PENDING REVIEW. AI-assisted local demonstration. Cannot authorize or start any deployment.</div>
+      `;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+{
+  "schema_version": "2.0",
+  "doc_id": "SPEC-CASES-001",
+  "description": "34 defined checks clearly classified into 28 business_acceptance (API/DB), 1 ui_automation (TC-032 real Playwright check), 3 rule_engine_unit (TC-029..031), and 2 compatibility_fixture (TC-033..034). Business release metrics exclude rule_engine_unit and compatibility_fixture checks.",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Clean baseline installation and registration",
+      "category": "install",
+      "operation": "baseline",
+      "path_type": "positive",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Fresh agent 2.0.0 enrollment on clean Windows 11 direct profile",
+      "preconditions": "No prior agent record exists; loopback API healthy",
+      "expected_result": "Single logical endpoint registered with version 2.0.0, baseline policy rev-1, and healthy heartbeat",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-002",
+      "title": "Windows 11 direct upgrade preserves identity and connectivity",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Deploy candidate build from 2.0.0 over direct transport",
+      "preconditions": "Endpoint healthy on 2.0.0 with policy rev-1",
+      "expected_result": "Version updates once to candidate, device identity preserved, heartbeat received within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-003",
+      "title": "Windows 11 authenticated proxy upgrade preserves proxy and checks in within 120 s",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Deploy candidate build from 2.0.0 behind authenticated HTTP proxy",
+      "preconditions": "Endpoint healthy on 2.0.0 with configured authenticated proxy credentials",
+      "expected_result": "Proxy config retained after restart, no HTTP 407 rejection, server receives valid check-in within 120 simulated seconds",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-004",
+      "title": "Windows 11 direct rollback restores 2.0.0, policy, and check-in",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Trigger rollback from candidate build back to 2.0.0 on direct profile",
+      "preconditions": "Endpoint on candidate build with policy rev-2",
+      "expected_result": "Post-restart observed version is 2.0.0, policy rev-1 restored, heartbeat received within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-005",
+      "title": "Windows 11 proxy rollback restores 2.0.0, proxy settings, and check-in",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Trigger rollback from candidate build back to 2.0.0 behind proxy",
+      "preconditions": "Endpoint on candidate build behind authenticated proxy",
+      "expected_result": "Rollback API agrees with observed 2.0.0 version, policy rev-1 restored, authenticated check-in within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-006",
+      "title": "Ubuntu 24.04 direct upgrade and policy sync",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-005",
+      "risk_id": "RSK-006",
+      "priority": "P1",
+      "environment_ids": [
+        "ENV-05"
+      ],
+      "trigger": "Deploy candidate build on Ubuntu 24.04 direct",
+      "preconditions": "Endpoint healthy on 2.0.0",
+      "expected_result": "Candidate version verified, heartbeat within 120 s, assigned policy revision applied",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-007",
+      "title": "Ubuntu 24.04 proxy upgrade and reconnect",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-06"
+      ],
+      "trigger": "Deploy candidate build on Ubuntu 24.04 behind authenticated proxy",
+      "preconditions": "Endpoint healthy on 2.0.0 with proxy config",
+      "expected_result": "Proxy preserved, candidate version verified, heartbeat within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-008",
+      "title": "Ubuntu 24.04 direct rollback restores 2.0.0 and policy",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-05"
+      ],
+      "trigger": "Rollback candidate build to 2.0.0 on Ubuntu 24.04 direct",
+      "preconditions": "Endpoint running candidate build",
+      "expected_result": "Version 2.0.0 verified, policy rev-1 restored, heartbeat within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-009",
+      "title": "Ubuntu 24.04 proxy rollback restores 2.0.0 and connectivity",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-06"
+      ],
+      "trigger": "Rollback candidate build to 2.0.0 on Ubuntu 24.04 proxy",
+      "preconditions": "Endpoint running candidate build behind proxy",
+      "expected_result": "Version 2.0.0 verified, policy rev-1 restored, proxy heartbeat within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-010",
+      "title": "macOS direct upgrade and policy sync",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-005",
+      "risk_id": "RSK-006",
+      "priority": "P1",
+      "environment_ids": [
+        "ENV-07"
+      ],
+      "trigger": "Deploy candidate build on macOS direct",
+      "preconditions": "Endpoint healthy on 2.0.0",
+      "expected_result": "Candidate version verified, heartbeat within 120 s, policy synchronized",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-011",
+      "title": "macOS proxy upgrade and reconnect",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-08"
+      ],
+      "trigger": "Deploy candidate build on macOS behind authenticated proxy",
+      "preconditions": "Endpoint healthy on 2.0.0 with proxy config",
+      "expected_result": "Proxy preserved, candidate version verified, heartbeat within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-012",
+      "title": "macOS direct rollback restores 2.0.0 and policy",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-07"
+      ],
+      "trigger": "Rollback candidate build to 2.0.0 on macOS direct",
+      "preconditions": "Endpoint running candidate build",
+      "expected_result": "Version 2.0.0 verified, policy rev-1 restored, heartbeat within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-013",
+      "title": "macOS proxy rollback restores 2.0.0 and connectivity",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "positive",
+      "core_matrix": true,
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-08"
+      ],
+      "trigger": "Rollback candidate build to 2.0.0 on macOS proxy",
+      "preconditions": "Endpoint running candidate build behind proxy",
+      "expected_result": "Version 2.0.0 verified, policy rev-1 restored, proxy heartbeat within 120 s",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-014",
+      "title": "Windows Server 2022 restricted proxy upgrade recovery",
+      "category": "server_extra",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-03"
+      ],
+      "trigger": "Upgrade on restricted Windows Server 2022 proxy path",
+      "preconditions": "Server enrolled on 2.0.0 under restricted transport",
+      "expected_result": "Restricted proxy preserved, server heartbeat within 120 s, version matches candidate",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-015",
+      "title": "Windows Server 2025 direct upgrade and rollback recovery",
+      "category": "server_extra",
+      "operation": "rollback",
+      "path_type": "positive",
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-04"
+      ],
+      "trigger": "Upgrade then rollback Windows Server 2025 direct profile",
+      "preconditions": "Server enrolled on 2.0.0",
+      "expected_result": "Upgraded state verified and rollback cleanly restores 2.0.0 with policy rev-1",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-016",
+      "title": "Transient network interruption recovers before deadline",
+      "category": "resilience",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Drop outbound network briefly for 35 simulated seconds after restart",
+      "preconditions": "Endpoint upgrading from 2.0.0",
+      "expected_result": "Retry schedule reconnects once network returns before 120 s deadline and reports healthy",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-017",
+      "title": "Insufficient disk space aborts upgrade safely",
+      "category": "failure_path",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Attempt upgrade with free disk below required threshold (120 MB < 500 MB)",
+      "preconditions": "Endpoint healthy on 2.0.0",
+      "expected_result": "Installer refuses upgrade cleanly, stays on 2.0.0, preserves identity and healthy check-in",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-018",
+      "title": "Invalid synthetic package signature rejected without partial state",
+      "category": "failure_path",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Submit deployment with corrupted/invalid synthetic package hash",
+      "preconditions": "Endpoint healthy on 2.0.0",
+      "expected_result": "Package rejected before install; version stays 2.0.0; no partial DB state written",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-019",
+      "title": "Agent restart after upgrade preserves state and check-in",
+      "category": "resilience",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-05"
+      ],
+      "trigger": "Trigger controlled service restart after upgrade completion",
+      "preconditions": "Endpoint upgraded to candidate",
+      "expected_result": "Device identity, version, and policy survive restart with timely heartbeat",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-020",
+      "title": "Backend timeout during heartbeat enters retry then recovers",
+      "category": "resilience",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Inject HTTP 504 backend timeout on first post-upgrade heartbeat",
+      "preconditions": "Endpoint restarted on candidate",
+      "expected_result": "First attempt recorded as failed receipt; retry succeeds within 120 s deadline",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-021",
+      "title": "Lost registration response retry keeps one logical endpoint",
+      "category": "idempotency",
+      "operation": "register",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-002",
+      "risk_id": "RSK-003",
+      "priority": "P1",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Simulate dropped HTTP response after successful first registration, then retry with same stable device key",
+      "preconditions": "Fresh run scope; idempotency expected",
+      "expected_result": "Exactly one logical device record persists in SQLite; both HTTP attempts remain auditable",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-022",
+      "title": "Automatic rollback triggers on failed post-upgrade health check",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Simulate fatal health-check failure right after upgrade install step",
+      "preconditions": "Prior build 2.0.0 snapshot available",
+      "expected_result": "Automatic rollback restores 2.0.0, policy rev-1, and healthy heartbeat",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-023",
+      "title": "Policy drift detected and surfaced after mismatch",
+      "category": "policy",
+      "operation": "policy",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-005",
+      "risk_id": "RSK-006",
+      "priority": "P1",
+      "environment_ids": [
+        "ENV-05"
+      ],
+      "trigger": "Endpoint reports policy rev-1 while desired revision is rev-2",
+      "preconditions": "Endpoint connected on candidate build",
+      "expected_result": "Server flags policy_drift=true explicitly and subsequent sync resolves mismatch",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-024",
+      "title": "Post-upgrade inventory revision meets 15-minute freshness objective",
+      "category": "inventory",
+      "operation": "inventory",
+      "path_type": "positive",
+      "requirement_id": "REQ-004",
+      "risk_id": "RSK-005",
+      "priority": "P2",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Query inventory freshness after upgrade completion",
+      "preconditions": "Endpoint upgraded and checked in",
+      "expected_result": "Current inventory revision visible within 900 simulated seconds (15 min)",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-025",
+      "title": "Pending OS reboot holds upgrade state safely without false healthy",
+      "category": "upgrade",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Simulate pending reboot flag blocking immediate restart completion",
+      "preconditions": "Endpoint healthy on 2.0.0",
+      "expected_result": "State reports awaiting_reboot/degraded rather than healthy until reboot clears and check-in succeeds",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-026",
+      "title": "Repeated deployment request executes upgrade only once",
+      "category": "idempotency",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Send duplicate deployment request with same idempotency key and target build",
+      "preconditions": "Initial deployment already completed",
+      "expected_result": "Endpoint upgraded once; duplicate request returns existing deployment record without reinstall",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-027",
+      "title": "Inconsistent reported vs installer status fails health oracle",
+      "category": "integrity",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-001",
+      "risk_id": "RSK-001",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Installer exits 0 while endpoint reports wrong version even with timely heartbeat",
+      "preconditions": "Target version differs from reported version",
+      "expected_result": "Independent oracle marks check failed due to version mismatch",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-028",
+      "title": "Interrupted rollback requires recovery instead of false success",
+      "category": "rollback",
+      "operation": "rollback",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Interrupt rollback mid-sequence before binary revert finishes",
+      "preconditions": "Endpoint attempting rollback from candidate to 2.0.0",
+      "expected_result": "State transitions to recovery_required; API never falsely claims rollback succeeded",
+      "evidence_mode": "local_integration",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "business_acceptance"
+    },
+    {
+      "id": "TC-029",
+      "title": "Check-in deadline boundary: exactly 120 seconds passes",
+      "category": "boundary",
+      "operation": "upgrade",
+      "path_type": "positive",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Advance virtual clock to exactly 120 simulated seconds at first valid check-in",
+      "preconditions": "Valid installer exit 0, matching version and identity",
+      "expected_result": "Oracle passes (120 <= 120 inclusive)",
+      "evidence_mode": "rule_unit_check",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "rule_engine_unit"
+    },
+    {
+      "id": "TC-030",
+      "title": "Check-in deadline boundary: 121 seconds fails as product timeout",
+      "category": "boundary",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Advance virtual clock to 121 simulated seconds before first valid check-in",
+      "preconditions": "Valid installer exit 0, matching version and identity",
+      "expected_result": "Oracle fails with product_timeout (121 > 120)",
+      "evidence_mode": "rule_unit_check",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "rule_engine_unit"
+    },
+    {
+      "id": "TC-031",
+      "title": "Stopped collector creates evidence gap distinct from product timeout",
+      "category": "evidence_integrity",
+      "operation": "upgrade",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-008",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Stop telemetry collector before heartbeat timestamp is recorded",
+      "preconditions": "Upgrade ran, measurement missing due to collector stop",
+      "expected_result": "Recorded as evidence_gap (blocked/invalid measurement), not as product timeout failure",
+      "evidence_mode": "rule_unit_check",
+      "simulated_inputs": [
+        "device",
+        "clock",
+        "network"
+      ],
+      "test_classification": "rule_engine_unit"
+    },
+    {
+      "id": "TC-032",
+      "title": "Console surfaces verified state and flags stale data",
+      "category": "console",
+      "operation": "console",
+      "path_type": "positive",
+      "requirement_id": "REQ-007",
+      "risk_id": "RSK-007",
+      "priority": "P3",
+      "environment_ids": [
+        "ENV-01"
+      ],
+      "trigger": "Launch loopback dashboard in headless Chromium against fresh and stale assessment bundles",
+      "preconditions": "Assessment bundle generated from immutable run manifest",
+      "expected_result": "Fresh bundle hides stale warning banner; stale bundle visibly displays stale warning with timestamp and HOLD; suppressed banner causes test failure",
+      "evidence_mode": "ui_automation",
+      "simulated_inputs": [
+        "clock",
+        "organization"
+      ],
+      "test_classification": "ui_automation"
+    },
+    {
+      "id": "TC-033",
+      "title": "Legacy compatibility fixture: 186 s late check-in fails",
+      "category": "compatibility",
+      "operation": "compat_fixture",
+      "path_type": "failure_path",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Replay independent COMPAT-186S fixture (separate from BUG-001 proxy loss)",
+      "preconditions": "Installer exit 0, valid version and identity, check-in at 186 s",
+      "expected_result": "Fails threshold check (186 s > 120 s)",
+      "evidence_mode": "fixture_replay",
+      "simulated_inputs": [
+        "device",
+        "clock"
+      ],
+      "test_classification": "compatibility_fixture"
+    },
+    {
+      "id": "TC-034",
+      "title": "Legacy compatibility fixture: 52 s timely retest passes",
+      "category": "compatibility",
+      "operation": "compat_fixture",
+      "path_type": "positive",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "priority": "P0",
+      "environment_ids": [
+        "ENV-02"
+      ],
+      "trigger": "Replay independent COMPAT-52S fixture (separate from BUG-001 proxy loss)",
+      "preconditions": "Installer exit 0, valid version and identity, check-in at 52 s",
+      "expected_result": "Passes threshold check (52 s <= 120 s)",
+      "evidence_mode": "fixture_replay",
+      "simulated_inputs": [
+        "device",
+        "clock"
+      ],
+      "test_classification": "compatibility_fixture"
+    }
+  ]
+}

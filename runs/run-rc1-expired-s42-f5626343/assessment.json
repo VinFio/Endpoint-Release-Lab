@@ -1,0 +1,249 @@
+{
+  "ruleset_id": "GATE-RULES-v1.5",
+  "snapshot_label": "Initial assessment",
+  "build": "2.1.0-rc1",
+  "run_id": "run-rc1-expired-s42-f5626343",
+  "run_created_at_utc": "2026-12-26T09:00:00Z",
+  "real_executed_at_utc": "2026-12-24T21:46:56Z",
+  "review_time_utc": "2026-12-26T10:00:00Z",
+  "temporal_mode": "deterministic_expired_scenario",
+  "evidence_currency": "fresh",
+  "recommendation": "NO-GO",
+  "headline": "Pause the upgrade.",
+  "plain_summary": "The upgrade finished, but the team lost contact with a Windows device. Pause the rollout until remote access and recovery work again.",
+  "next_owner": "Engineering Lead",
+  "next_action": "Pause rollout, fix confirmed blockers, and retest. Keep all remaining gaps visible.",
+  "metrics": {
+    "scope_label": "business_acceptance_and_ui_only",
+    "planned": 29,
+    "passed": 17,
+    "failed": 12,
+    "blocked": 0,
+    "not_run": 0,
+    "completion": {
+      "numerator": 29,
+      "denominator": 29,
+      "pct": 100.0,
+      "display": "29/29 (100.0%)"
+    },
+    "pass_rate": {
+      "numerator": 17,
+      "denominator": 29,
+      "pct": 58.6,
+      "display": "17/29 (58.6%)"
+    },
+    "p0_coverage": {
+      "numerator": 23,
+      "denominator": 23,
+      "pct": 100.0,
+      "display": "23/23 (100.0%)"
+    },
+    "total_defined_cases": 34,
+    "by_classification": {
+      "business_acceptance": {
+        "planned": 28,
+        "passed": 16,
+        "failed": 12,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "rule_engine_unit": {
+        "planned": 3,
+        "passed": 3,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "ui_automation": {
+        "planned": 1,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "compatibility_fixture": {
+        "planned": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      }
+    },
+    "all_suite": {
+      "planned": 34,
+      "passed": 22,
+      "failed": 12,
+      "blocked": 0,
+      "not_run": 0,
+      "completion": {
+        "numerator": 34,
+        "denominator": 34,
+        "pct": 100.0,
+        "display": "34/34 (100.0%)"
+      },
+      "pass_rate": {
+        "numerator": 22,
+        "denominator": 34,
+        "pct": 64.7,
+        "display": "22/34 (64.7%)"
+      }
+    }
+  },
+  "unique_defects_by_severity": {
+    "Critical": 2,
+    "High": 1,
+    "Medium": 1,
+    "Low": 0
+  },
+  "confirmed_failing_profiles": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-05",
+    "ENV-06",
+    "ENV-07",
+    "ENV-08"
+  ],
+  "blockers": [
+    "Open Critical defect BUG-001: Windows proxy settings lost during upgrade",
+    "Open High defect BUG-002: Retry after lost registration response assigns duplicate device identity",
+    "Open Critical defect BUG-003: Rollback reports success before actual version changes",
+    "Failed P0 check TC-003 (ENV-02): Installer exit 0; proxy HTTP 407; no signal by 120 s (server received 0 valid heartbeats).",
+    "Failed P0 check TC-004 (ENV-01): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=41.0 s.",
+    "Failed P0 check TC-005 (ENV-02): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=45.0 s.",
+    "Failed P0 check TC-008 (ENV-05): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=44.0 s.",
+    "Failed P0 check TC-009 (ENV-06): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=37.0 s.",
+    "Failed P0 check TC-012 (ENV-07): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=34.0 s.",
+    "Failed P0 check TC-013 (ENV-08): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=51.0 s.",
+    "Failed P0 check TC-014 (ENV-03): Installer exit 0; proxy HTTP 407; no signal by 120 s (server received 0 valid heartbeats).",
+    "Failed P0 check TC-015 (ENV-04): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=57.0 s.",
+    "Failed P0 check TC-022 (ENV-01): API='succeeded', verified='failed_version_mismatch', observed_version='2.1.0-rc1'."
+  ],
+  "evidence_gaps": [
+    "Case TC-003 is missing required policy_drift observation.",
+    "Case TC-014 is missing required policy_drift observation."
+  ],
+  "pending_exceptions": [
+    "Unaccepted Medium defect BUG-004: missing_risk_exception"
+  ],
+  "accepted_exceptions": [],
+  "reason_codes": [
+    "BUG-001",
+    "BUG-002",
+    "BUG-003",
+    "EXC_BUG-004",
+    "FAIL_TC-003",
+    "FAIL_TC-004",
+    "FAIL_TC-005",
+    "FAIL_TC-008",
+    "FAIL_TC-009",
+    "FAIL_TC-012",
+    "FAIL_TC-013",
+    "FAIL_TC-014",
+    "FAIL_TC-015",
+    "FAIL_TC-022",
+    "MISSING_REQUIRED_DETAIL"
+  ],
+  "all_reasons": [
+    {
+      "category": "evidence_gap",
+      "code": "MISSING_REQUIRED_DETAIL",
+      "message": "Case TC-003 is missing required policy_drift observation.",
+      "evidence": "TC-003:policy_drift"
+    },
+    {
+      "category": "evidence_gap",
+      "code": "MISSING_REQUIRED_DETAIL",
+      "message": "Case TC-014 is missing required policy_drift observation.",
+      "evidence": "TC-014:policy_drift"
+    },
+    {
+      "category": "blocker",
+      "code": "BUG-001",
+      "message": "Open Critical defect BUG-001: Windows proxy settings lost during upgrade",
+      "evidence": "severity=Critical"
+    },
+    {
+      "category": "blocker",
+      "code": "BUG-002",
+      "message": "Open High defect BUG-002: Retry after lost registration response assigns duplicate device identity",
+      "evidence": "severity=High"
+    },
+    {
+      "category": "blocker",
+      "code": "BUG-003",
+      "message": "Open Critical defect BUG-003: Rollback reports success before actual version changes",
+      "evidence": "severity=Critical"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-003",
+      "message": "Failed P0 check TC-003 (ENV-02): Installer exit 0; proxy HTTP 407; no signal by 120 s (server received 0 valid heartbeats).",
+      "evidence": "ENV-02:upgrade:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-004",
+      "message": "Failed P0 check TC-004 (ENV-01): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=41.0 s.",
+      "evidence": "ENV-01:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-005",
+      "message": "Failed P0 check TC-005 (ENV-02): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=45.0 s.",
+      "evidence": "ENV-02:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-008",
+      "message": "Failed P0 check TC-008 (ENV-05): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=44.0 s.",
+      "evidence": "ENV-05:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-009",
+      "message": "Failed P0 check TC-009 (ENV-06): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=37.0 s.",
+      "evidence": "ENV-06:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-012",
+      "message": "Failed P0 check TC-012 (ENV-07): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=34.0 s.",
+      "evidence": "ENV-07:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-013",
+      "message": "Failed P0 check TC-013 (ENV-08): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=51.0 s.",
+      "evidence": "ENV-08:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-014",
+      "message": "Failed P0 check TC-014 (ENV-03): Installer exit 0; proxy HTTP 407; no signal by 120 s (server received 0 valid heartbeats).",
+      "evidence": "TC-014:ENV-03:upgrade:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-015",
+      "message": "Failed P0 check TC-015 (ENV-04): API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=57.0 s.",
+      "evidence": "TC-015:ENV-04:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "blocker",
+      "code": "FAIL_TC-022",
+      "message": "Failed P0 check TC-022 (ENV-01): API='succeeded', verified='failed_version_mismatch', observed_version='2.1.0-rc1'.",
+      "evidence": "TC-022:ENV-01:rollback:2.1.0-rc1"
+    },
+    {
+      "category": "pending_exception",
+      "code": "EXC_BUG-004",
+      "message": "Unaccepted Medium defect BUG-004: missing_risk_exception",
+      "evidence": "missing_risk_exception"
+    }
+  ],
+  "pilot_eligible": false,
+  "general_rollout_approved": false,
+  "vm_validation_status": "planned_not_executed"
+}

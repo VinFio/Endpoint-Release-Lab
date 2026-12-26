@@ -1,0 +1,37 @@
+{
+  "run_id": "run-iso-only_bug_001-s42-60d30a8d",
+  "build": "2.1.0-rc1",
+  "defects": [
+    {
+      "id": "BUG-001",
+      "title": "Windows proxy settings lost during upgrade",
+      "severity": "Critical",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "affected_profile": "ENV-02 (Windows 11 Authenticated Proxy), ENV-03 (Windows Server 2022 Restricted)",
+      "impact": "Installer reports exit code 0 while authenticated proxy configuration is dropped after restart, causing HTTP 407 rejection and loss of management check-in within 120 simulated seconds.",
+      "reproduction": "Enroll Windows 11/Server endpoint behind authenticated proxy on 2.0.0 -> deploy 2.1.0-rc1 -> observe exit 0 -> wait up to 120 simulated seconds for heartbeat.",
+      "expected": "Proxy settings retained across upgrade restart; authenticated server heartbeat received within 120 simulated seconds.",
+      "severity_rationale": "Silent loss of remote control breaks recovery on proxy-mediated endpoints (non-waivable Critical).",
+      "status": "open",
+      "run_id": "run-iso-only_bug_001-s42-60d30a8d",
+      "build": "2.1.0-rc1",
+      "disposition": "open_release_blocker",
+      "observed": "Installer exit 0; proxy HTTP 407; no signal by 120 s (server received 0 valid heartbeats).",
+      "failed_case_count": 2,
+      "failed_case_ids": [
+        "TC-003",
+        "TC-014"
+      ],
+      "failed_execution_keys": [
+        "ENV-02:upgrade:2.1.0-rc1",
+        "TC-014:ENV-03:upgrade:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-003-42",
+        "corr-tc-014-42"
+      ],
+      "evidence_mode": "local_integration"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "title": "Endpoint Agent 2.1.0 — 5-Day Release QA Capacity & Scenario Model",
+  "fictional_note": "All staff roles, timelines, and scripted events are fictional planning inputs separate from lab execution timestamps.",
+  "assumptions": {
+    "headcount": 19,
+    "days": 5,
+    "net_hours_per_person_day": 6,
+    "baseline_capacity_hours": 570,
+    "planned_effort_hours": 452,
+    "baseline_headroom_hours": 118,
+    "timezone_overlap": "CET / UTC+1 core overlap 09:00–15:00; standups & ceremonies already excluded from the 6 net productive hours/day."
+  },
+  "roles": [
+    { "id": "STF-01", "role": "QA Lead", "squad": "Leadership", "skill": "lead", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-02", "role": "Squad A Team Lead", "squad": "Squad A", "skill": "lead", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-03", "role": "Functional Tester A1", "squad": "Squad A", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-04", "role": "Functional Tester A2", "squad": "Squad A", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-05", "role": "Functional Tester A3", "squad": "Squad A", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-06", "role": "Functional Tester A4", "squad": "Squad A", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-07", "role": "Technical Tester A1", "squad": "Squad A", "skill": "technical", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-08", "role": "Technical Tester A2", "squad": "Squad A", "skill": "technical", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-09", "role": "TestOps Specialist A", "squad": "Squad A", "skill": "testops", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-10", "role": "Automation Engineer A", "squad": "Squad A", "skill": "automation", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-11", "role": "Squad B Team Lead", "squad": "Squad B", "skill": "lead", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-12", "role": "Functional Tester B1", "squad": "Squad B", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-13", "role": "Functional Tester B2", "squad": "Squad B", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-14", "role": "Functional Tester B3", "squad": "Squad B", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-15", "role": "Functional Tester B4", "squad": "Squad B", "skill": "functional", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-16", "role": "Technical Tester B1", "squad": "Squad B", "skill": "technical", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-17", "role": "Technical Tester B2", "squad": "Squad B", "skill": "technical", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-18", "role": "TestOps Specialist B", "squad": "Squad B", "skill": "testops", "daily_hours": [6, 6, 6, 6, 6] },
+    { "id": "STF-19", "role": "Automation Engineer B", "squad": "Squad B", "skill": "automation", "daily_hours": [6, 6, 6, 6, 6] }
+  ],
+  "work_items": [
+    { "item": "Planning and review", "hours": 24, "squad": "Leadership", "primary_skill": "lead" },
+    { "item": "Environment preparation", "hours": 40, "squad": "Both", "primary_skill": "testops" },
+    { "item": "Smoke checks", "hours": 20, "squad": "Both", "primary_skill": "functional" },
+    { "item": "Functional regression", "hours": 120, "squad": "Both", "primary_skill": "functional" },
+    { "item": "Upgrade and rollback", "hours": 96, "squad": "Squad A", "primary_skill": "technical" },
+    { "item": "Integration", "hours": 48, "squad": "Squad B", "primary_skill": "technical" },
+    { "item": "Exploratory sessions", "hours": 32, "squad": "Both", "primary_skill": "functional" },
+    { "item": "Fix verification", "hours": 40, "squad": "Both", "primary_skill": "technical" },
+    { "item": "Reporting and coordination", "hours": 32, "squad": "Leadership", "primary_skill": "lead" }
+  ],
+  "scripted_events": [
+    {
+      "day": 1,
+      "date_label": "Day 1 (Mon)",
+      "event": "Two server profiles (ENV-03, ENV-04) unavailable",
+      "original_plan": "Begin server baseline & restricted transport prep alongside core 3x2x2 matrix.",
+      "affected_tasks": "Environment preparation, Extra server recovery tests (TC-014, TC-015)",
+      "alternatives": "A) Wait for server hosts; B) Run independent core 6-profile baseline & reserve replacement slots on Day 2.",
+      "decision": "Option B — Sequence independent core workstation checks immediately and book replacement server slots for Day 2 afternoon.",
+      "owner": "TestOps Lead / QA Lead",
+      "revised_forecast": "Core 3x2x2 stays on schedule; server extras shift +1 day (no impact to core gate).",
+      "remaining_risk": "Server-specific restricted proxy issue discovered later than workstation proxy."
+    },
+    {
+      "day": 2,
+      "date_label": "Day 2 (Tue)",
+      "event": "RC1 arrives 4 hours late and one technical tester (STF-08) is absent for the day",
+      "original_plan": "Start full RC1 upgrade/rollback & proxy integration at 09:00 with 4 technical testers (24 tech h/day).",
+      "affected_tasks": "Upgrade/rollback (critical path), Integration, dependent smoke checks",
+      "alternatives": "A) Compress checks or skip rollback matrix; B) Drop non-critical exploratory work on Day 2, shift STF-07/STF-16/STF-17 strictly to P0 proxy/rollback path.",
+      "decision": "Option B — Recalculate net capacity to 564 h (-6 h absence) and dependent RC1 window -4 h elapsed; protect P0 matrix, defer 8 h exploratory to Day 4.",
+      "owner": "QA Lead",
+      "revised_forecast": "Total capacity 564 h (still +112 h aggregate), BUT technical-tester pool drops to 18 h on Day 2 creating a localized bottleneck.",
+      "remaining_risk": "Less buffer for unexpected blocker triage before Day 3."
+    },
+    {
+      "day": 3,
+      "date_label": "Day 3 (Wed)",
+      "event": "Proxy regression (BUG-001) confirmed on ENV-02 (+ BUG-002 & BUG-003 confirmed)",
+      "original_plan": "Complete RC1 regression and prepare Day 4 sign-off review.",
+      "affected_tasks": "RC1 Windows proxy upgrades, rollback suite, registration retry",
+      "alternatives": "A) Halt all testing until RC2; B) Escalate NO-GO immediately, isolate affected scope, keep unaffected Linux/macOS & policy checks moving to surface hidden defects.",
+      "decision": "Option B — Issue immediate RC1 NO-GO escalation; freeze upgrade recommendation; continue unaffected checks while Engineering fixes BUG-001/002/003.",
+      "owner": "QA Lead / Engineering Lead",
+      "revised_forecast": "RC1 fails Day 3 exit gate; release shifts contingent on RC2 delivery.",
+      "remaining_risk": "Delay in RC2 delivery compresses retest window on Day 5."
+    },
+    {
+      "day": 4,
+      "date_label": "Day 4 (Thu)",
+      "event": "Product requests keeping the original Day 5 general rollout deadline",
+      "original_plan": "Evaluate RC2 before authorizing any rollout.",
+      "affected_tasks": "Release decision, pilot safeguards, executive checkpoint",
+      "alternatives": "A) Ship RC1 with known proxy loss (REJECTED — violates non-waivable P0); B) Delay general rollout pending RC2 full regression; C) Narrowed 1% (100-device) pilot only after RC2 passes P0 checks + owner accepts residual Medium risk.",
+      "decision": "Option C (conditional on RC2) — Refuse Day 5 general rollout; prepare bounded 1% 60-min pilot proposal with explicit stop rules, keeping HOLD until RC2 verifies fixes.",
+      "owner": "Release Owner (VP IT Ops) + QA Lead",
+      "revised_forecast": "General rollout deferred past Day 5; earliest defensible pilot review is Day 5 afternoon if RC2 passes.",
+      "remaining_risk": "Stakeholder expectation gap if RC2 introduces new regression or misses inventory bound."
+    },
+    {
+      "day": 5,
+      "date_label": "Day 5 (Fri)",
+      "event": "RC2 arrives with fixes for BUG-001/002/003; BUG-004 (19 min inventory lag) remains",
+      "original_plan": "Final regression + executive decision.",
+      "affected_tasks": "Targeted retests (TC-003, TC-004, TC-005, TC-021, TC-022), core 3x2x2 regression, risk review",
+      "alternatives": "A) Force Day 5 general GO; B) HOLD if unaccepted Medium risk or incomplete regression; C) CONDITIONAL GO limited 1% (100-device) pilot with signed EXC-BUG004-RC2.",
+      "decision": "Prioritize P0 retests & full core 3x2x2 regression. Present HOLD before risk review; present CONDITIONAL GO (limited pilot only) ONLY after signed owner acceptance of BUG-004. Full general rollout remains deferred past Day 5.",
+      "owner": "QA Lead (rec) / Release Owner (authorization)",
+      "revised_forecast": "Simulated lab execution completes inside Day 5; staffed manual cycle for full extended matrix requires follow-on window post-pilot. Lab runtime != manual team duration.",
+      "remaining_risk": "BUG-004 inventory delay up to 20 min bound; real VM validation still planned (Phase 8)."
+    }
+  ]
+}

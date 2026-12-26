@@ -1,0 +1,18 @@
+{
+  "fixture_purpose": "Intentional failing fixture: uncovered P0 requirement (A0.2)",
+  "expected_error_prefix": "UNCOVERED_P0",
+  "requirements_doc": {
+    "scoring_model": { "priority_bands": { "P0": { "min": 20, "max": 25 } } },
+    "changes": [{ "id": "CHG-001", "requirement_ids": ["REQ-001"] }],
+    "requirements": [{ "id": "REQ-001", "change_id": "CHG-001", "likelihood": 5, "impact": 5, "score": 25, "priority": "P0" }]
+  },
+  "risks_doc": {
+    "risks": [{ "id": "RSK-001", "requirement_ids": ["REQ-001"], "change_ids": ["CHG-001"], "environment_ids": ["ENV-01"] }]
+  },
+  "environments_doc": {
+    "environments": [{ "id": "ENV-01" }]
+  },
+  "cases_doc": {
+    "cases": []
+  }
+}

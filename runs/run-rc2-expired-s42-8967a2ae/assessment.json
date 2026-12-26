@@ -1,0 +1,121 @@
+{
+  "ruleset_id": "GATE-RULES-v1.5",
+  "snapshot_label": "After risk review",
+  "build": "2.1.0-rc2",
+  "run_id": "run-rc2-expired-s42-8967a2ae",
+  "run_created_at_utc": "2026-12-26T09:00:00Z",
+  "real_executed_at_utc": "2026-12-24T21:47:00Z",
+  "review_time_utc": "2026-12-26T10:00:00Z",
+  "temporal_mode": "deterministic_expired_scenario",
+  "evidence_currency": "fresh",
+  "recommendation": "HOLD",
+  "headline": "Hold \u2014 risk acceptance expired.",
+  "plain_summary": "The technical fix checks passed, but the time-limited acceptance for the remaining noncritical risk has expired. Renew or resolve the risk before starting any pilot.",
+  "next_owner": "Release Owner",
+  "next_action": "Renew a time-limited risk acceptance with mitigation and stop rules, or fix the remaining defect before piloting.",
+  "metrics": {
+    "scope_label": "business_acceptance_and_ui_only",
+    "planned": 29,
+    "passed": 28,
+    "failed": 1,
+    "blocked": 0,
+    "not_run": 0,
+    "completion": {
+      "numerator": 29,
+      "denominator": 29,
+      "pct": 100.0,
+      "display": "29/29 (100.0%)"
+    },
+    "pass_rate": {
+      "numerator": 28,
+      "denominator": 29,
+      "pct": 96.6,
+      "display": "28/29 (96.6%)"
+    },
+    "p0_coverage": {
+      "numerator": 23,
+      "denominator": 23,
+      "pct": 100.0,
+      "display": "23/23 (100.0%)"
+    },
+    "total_defined_cases": 34,
+    "by_classification": {
+      "business_acceptance": {
+        "planned": 28,
+        "passed": 27,
+        "failed": 1,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "rule_engine_unit": {
+        "planned": 3,
+        "passed": 3,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "ui_automation": {
+        "planned": 1,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "compatibility_fixture": {
+        "planned": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      }
+    },
+    "all_suite": {
+      "planned": 34,
+      "passed": 33,
+      "failed": 1,
+      "blocked": 0,
+      "not_run": 0,
+      "completion": {
+        "numerator": 34,
+        "denominator": 34,
+        "pct": 100.0,
+        "display": "34/34 (100.0%)"
+      },
+      "pass_rate": {
+        "numerator": 33,
+        "denominator": 34,
+        "pct": 97.1,
+        "display": "33/34 (97.1%)"
+      }
+    }
+  },
+  "unique_defects_by_severity": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 0
+  },
+  "confirmed_failing_profiles": [
+    "ENV-01"
+  ],
+  "blockers": [],
+  "evidence_gaps": [],
+  "pending_exceptions": [
+    "Unaccepted Medium defect BUG-004: exception_expired_at_2026-12-25T18:00:00Z"
+  ],
+  "accepted_exceptions": [],
+  "reason_codes": [
+    "EXC_BUG-004"
+  ],
+  "all_reasons": [
+    {
+      "category": "pending_exception",
+      "code": "EXC_BUG-004",
+      "message": "Unaccepted Medium defect BUG-004: exception_expired_at_2026-12-25T18:00:00Z",
+      "evidence": "exception_expired_at_2026-12-25T18:00:00Z"
+    }
+  ],
+  "pilot_eligible": false,
+  "general_rollout_approved": false,
+  "vm_validation_status": "planned_not_executed"
+}

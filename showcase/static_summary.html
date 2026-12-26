@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endpoint Release Readiness — Accessible Static Summary</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:28px 24px;background:#f5f4ed;color:#142f3e;font:15.5px/1.55 "Segoe UI",Arial,sans-serif;max-width:980px}
+h1,h2,h3{font-family:Georgia,serif;color:#112f40;margin:0 0 6px}
+p{margin:8px 0}
+.eyebrow{font-size:12px;color:#455f69;margin-bottom:8px}
+.card{background:#fff;border:1px solid #d5dad6;border-radius:12px;padding:18px 22px;margin:14px 0}
+.track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.track{border:1px solid #d5dad6;border-radius:9px;padding:12px 14px;background:#fafbf8}
+.track-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#455f69;margin-bottom:4px}
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-weight:700;font-size:11.5px;letter-spacing:.5px}
+.nogo{background:#ffede5;color:#a23820}.hold{background:#fff1cf;color:#855302}.cond{background:#d8f1e7;color:#076354}.neutral{background:#e6ecef;color:#274452}
+.delta-callout{background:#edf3f1;border-left:4px solid #076354;padding:10px 14px;border-radius:6px;margin:10px 0 6px;font-size:14.5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e1e5df;font-size:14px}
+th{background:#eef0ea;color:#455f69;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+code{font-family:Consolas,ui-monospace,monospace;font-size:.9em;background:#eaece6;padding:1px 4px;border-radius:4px}
+a{color:#076354;font-weight:600}
+@media(max-width:720px){body{padding:16px 14px}.track-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<p class="eyebrow">Fictional local QA demonstration · Simulated device/clock/network/organization · VM validation deferred (not executed) · AI-assisted implementation · Ruleset GATE-RULES-v1.5</p>
+<h1>Endpoint Management Agent 2.1.0 — Static Release Summary</h1>
+<p><strong>Can we safely start the rollout?</strong> This no-JavaScript accessible summary mirrors the exact immutable lab assessments (scenario label: <code>standard_demo</code>).</p>
+<div class="card" id="static-rc1-card"><span class="badge nogo">NO-GO</span> <strong>2.1.0-rc1</strong> (run <code>run-rc1-s42-77991533</code> · review <code>2026-12-24T12:00:00Z</code>)
+<p><strong>Pause the upgrade.</strong> The upgrade finished, but the team lost contact with a Windows device. Pause the rollout until remote access and recovery work again.</p>
+<p>Pause rollout, fix confirmed blockers, and retest. Keep all remaining gaps visible.</p>
+<p>Business + UI completion: 29/29 (100.0%) · Pass rate: 17/29 (58.6%) · P0 coverage: 23/23 (100.0%) · Total defined checks: 34</p></div>
+<div class="card" id="static-rc2-before-card"><span class="badge hold">HOLD</span> <strong>2.1.0-rc2 — Before Risk Review</strong> (run <code>run-rc2-s42-4fb0c4b6</code> · review <code>2026-12-24T12:00:00Z</code>)
+<p><strong>The fix works. One risk remains.</strong> Remote access and recovery checks passed on the retest. One medium-priority inventory delay still needs a release-owner decision before a limited pilot.</p>
+<p>Obtain a time-limited release-owner risk decision, mitigation, and stop rule before piloting.</p></div>
+<div class="card" id="static-rc2-after-card"><span class="badge cond">CONDITIONAL GO</span> <strong>2.1.0-rc2 — After Risk Review</strong> (same run <code>run-rc2-s42-4fb0c4b6</code> · review <code>2026-12-24T12:00:00Z</code>)
+<p><strong>Recommend a limited pilot.</strong> Critical checks passed. A time-limited acceptance (EXC-BUG004-RC2) covers the remaining medium-priority risk for a limited pilot only. General rollout requires a separate review.</p>
+<p>Monitor the bounded 1% (100-device) 60-minute pilot with direct state checks and immediate stop rules. Wider rollout requires a separate review.</p>
+<p>Business + UI completion: 29/29 (100.0%) · Pass rate: 28/29 (96.6%) · P0 coverage: 23/23 (100.0%) · Evidence currency: fresh</p></div>
+<div class="card" id="static-staffing-card"><h2>Operational Staffing Forecast (Separate from Lab Gate)</h2><p><span class="badge hold" id="static-staffing-status">HOLD (Staffing Shortfall)</span> <strong>Operational staffing forecast: HOLD (Staffing Shortfall) (-70 h technical balance)</strong></p><p>Headcount: 19 · Revised capacity (1 abs): 564 h · Planned effort: 452 h · Aggregate margin: 112 h</p><p>Technical QA pool: 114/184 h (−70 h shortfall) · 382 h feasible Days 1–5 + 70 h deferred + 0 h uncovered = 452 h (variance 0 h).</p><p>Earliest full-scope date: <strong id="static-recovery-date">Day 8 (Week 2, scheduled)</strong> · Active conflicts: 0</p><p><small>4 named qualified technical testers × 6 h/day across Days 6–8 (max 72 h; assumes zero Week 2 absences). Simulated technical lab pilot eligibility does NOT certify full 5-day manual staffing readiness.</small></p></div>
+<section class="card" id="static-delta" aria-labelledby="static-delta-title">
+<h2 id="static-delta-title">What Changed (RC1 → RC2 Matched Checks)</h2>
+<p class="delta-callout">RC1 (NO-GO) → RC2 (CONDITIONAL GO after review): Windows 11 proxy check-in moved from no signal by 120 s to 53 s (120 s limit). Device identity and rollback passed in RC2; inventory freshness (TC-024) remains delayed at 19 min.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>RC1</th><th>RC2</th></tr></thead><tbody>
+<tr><td>Remote access (Windows 11 proxy)</td><td>No signal by 120 s (proxy auth rejected)</td><td>Restored at 53 s</td></tr><tr><td>Device identity after lost response</td><td>Duplicate ID created</td><td>Unique ID preserved</td></tr><tr><td>Return to prior version (rollback)</td><td>Failed (false success)</td><td>Verified 2.0.0</td></tr><tr><td>Inventory freshness (15 min objective)</td><td>Delayed (19 min)</td><td>Delayed (19 min)</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="static-tracks" aria-labelledby="static-tracks-title">
+<h2 id="static-tracks-title">Three Separate Decision Tracks</h2>
+<div class="track-grid">
+<div class="track"><div class="track-title">Lab QA gate (simulated)</div><p><span class="badge cond">CONDITIONAL GO</span></p><p><small>29-check business + UI gate after RC2 review. Excludes 3 rule unit checks and 2 compatibility fixtures. Not a deployment approval.</small></p></div>
+<div class="track"><div class="track-title">Proposed pilot</div><p><span class="badge neutral">NOT STARTED</span></p><p><small>Proposed 1% (100 devices), 60-minute observation with immediate stop rules and separate expansion review. 10,000-device fleet is context only.</small></p></div>
+<div class="track"><div class="track-title">Operational staffing</div><p><span class="badge hold">HOLD (Staffing Shortfall)</span></p><p><small>Tech QA 114/184 h (−70 h). Source: capacity_plan.xlsx (13 sheets).</small></p></div>
+</div>
+</section>
+<p><a href="index.html">Open interactive dashboard</a> · <a href="print_summary.html">Open print-friendly 1-page summary</a></p>
+<p><small>A6.5 human comprehension test: PENDING REVIEW. A8.2 real VM validation: DEFERRED — NOT EXECUTED.</small></p>
+</body></html>

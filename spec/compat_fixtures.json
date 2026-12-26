@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "SPEC-COMPAT-001",
+  "description": "Independent legacy PoC compatibility fixtures preserved separately from the BUG-001 Windows proxy-loss scenario. Do NOT plot these values on the BUG-001 no-signal timeline.",
+  "fixtures": [
+    {
+      "id": "COMPAT-186S",
+      "case_id": "TC-033",
+      "label": "Legacy compatibility fixture — late check-in at 186 s",
+      "installer_exit_code": 0,
+      "version_matches": true,
+      "identity_matches": true,
+      "first_checkin_seconds": 186,
+      "deadline_seconds": 120,
+      "expected_status": "failed",
+      "reason": "Exceeds the 120-second inclusive check-in threshold (186 s > 120 s). Distinct from BUG-001 (no signal by 120 s).",
+      "evidence_mode": "fixture_replay",
+      "simulated_inputs": ["device", "clock"]
+    },
+    {
+      "id": "COMPAT-52S",
+      "case_id": "TC-034",
+      "label": "Legacy compatibility fixture — timely retest check-in at 52 s",
+      "installer_exit_code": 0,
+      "version_matches": true,
+      "identity_matches": true,
+      "first_checkin_seconds": 52,
+      "deadline_seconds": 120,
+      "expected_status": "passed",
+      "reason": "Meets the 120-second inclusive check-in threshold (52 s <= 120 s) with installer exit 0, valid version, and preserved identity.",
+      "evidence_mode": "fixture_replay",
+      "simulated_inputs": ["device", "clock"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "SPEC-TRACE-001",
+  "canonical_chain": [
+    { "type": "requirement", "id": "REQ-003", "label": "Restore first valid check-in within 120 s behind proxy" },
+    { "type": "risk", "id": "RSK-002", "label": "Silent proxy disconnect after upgrade" },
+    { "type": "test_case", "id": "TC-003", "label": "Windows 11 authenticated proxy upgrade check" },
+    { "type": "environment", "id": "ENV-02", "label": "Windows 11 Authenticated Proxy" },
+    { "type": "observation", "id": "OBS-RC1-TC003-ENV02", "label": "RC1 server receipt missing within 120 s (HTTP 407)" },
+    { "type": "issue", "id": "BUG-001", "label": "Windows proxy settings lost during upgrade" },
+    { "type": "rca", "id": "RCA-001", "label": "Proxy config omitted from 2.1.0-rc1 migration manifest" },
+    { "type": "retest", "id": "OBS-RC2-TC003-ENV02", "label": "RC2 retest verified authenticated check-in within 120 s" },
+    { "type": "recommendation", "id": "REC-RC2-AFTER-REVIEW", "label": "CONDITIONAL GO — limited 1% (100-device) pilot" }
+  ],
+  "notes": "Live observation IDs, RCA records, retests, and recommendations are resolved dynamically from runs/<run-id>/ artifacts via lab/trace.py."
+}

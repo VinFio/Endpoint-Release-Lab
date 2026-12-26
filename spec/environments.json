@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "SPEC-ENV-001",
+  "environments": [
+    {
+      "id": "ENV-01",
+      "name": "Windows 11 Direct",
+      "os_family": "windows",
+      "os_label": "Windows 11",
+      "network_mode": "direct",
+      "network_label": "Direct",
+      "core_matrix": true,
+      "main_purpose": "Identity, upgrade, rollback, and direct connectivity baseline",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-02",
+      "name": "Windows 11 Authenticated Proxy",
+      "os_family": "windows",
+      "os_label": "Windows 11",
+      "network_mode": "proxy",
+      "network_label": "Proxy",
+      "core_matrix": true,
+      "main_purpose": "Identity, upgrade, rollback, and authenticated proxy persistence",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-03",
+      "name": "Windows Server 2022 Restricted",
+      "os_family": "windows_server",
+      "os_label": "Windows Server 2022",
+      "network_mode": "restricted_proxy",
+      "network_label": "Restricted",
+      "core_matrix": false,
+      "main_purpose": "Restricted transport and recovery (extra server coverage)",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-04",
+      "name": "Windows Server 2025 Direct",
+      "os_family": "windows_server",
+      "os_label": "Windows Server 2025",
+      "network_mode": "direct",
+      "network_label": "Direct",
+      "core_matrix": false,
+      "main_purpose": "Server direct upgrade and rollback recovery (extra server coverage)",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-05",
+      "name": "Ubuntu 24.04 Direct",
+      "os_family": "linux",
+      "os_label": "Ubuntu 24.04",
+      "network_mode": "direct",
+      "network_label": "Direct",
+      "core_matrix": true,
+      "main_purpose": "Restart, reconnect, and policy synchronization",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-06",
+      "name": "Ubuntu 24.04 Authenticated Proxy",
+      "os_family": "linux",
+      "os_label": "Ubuntu 24.04",
+      "network_mode": "proxy",
+      "network_label": "Proxy",
+      "core_matrix": true,
+      "main_purpose": "Restart, proxy reconnect, and policy synchronization",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-07",
+      "name": "macOS Direct",
+      "os_family": "macos",
+      "os_label": "macOS",
+      "network_mode": "direct",
+      "network_label": "Direct",
+      "core_matrix": true,
+      "main_purpose": "Restart and policy synchronization",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    },
+    {
+      "id": "ENV-08",
+      "name": "macOS Authenticated Proxy",
+      "os_family": "macos",
+      "os_label": "macOS",
+      "network_mode": "proxy",
+      "network_label": "Proxy",
+      "core_matrix": true,
+      "main_purpose": "Restart, proxy reconnect, and policy synchronization",
+      "simulated_inputs": ["device", "clock", "network"],
+      "execution_mode": "local_integration"
+    }
+  ]
+}

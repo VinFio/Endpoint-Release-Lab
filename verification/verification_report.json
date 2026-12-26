@@ -1,0 +1,212 @@
+{
+  "overall_status": "PASS",
+  "blocked_checks": [],
+  "failure_classification": {
+    "expected_product_defects_observed": {
+      "run-iso-only_bug_001-s42-0bf819f6": [
+        "BUG-001"
+      ],
+      "run-iso-only_bug_001-s42-536b9fa4": [
+        "BUG-001"
+      ],
+      "run-iso-only_bug_001-s42-60d30a8d": [
+        "BUG-001"
+      ],
+      "run-iso-only_bug_001-s42-ac6c11a7": [
+        "BUG-001"
+      ],
+      "run-iso-only_bug_002-s42-1f6af528": [
+        "BUG-002"
+      ],
+      "run-iso-only_bug_002-s42-4cf1067b": [
+        "BUG-002"
+      ],
+      "run-iso-only_bug_002-s42-700d15c0": [
+        "BUG-002"
+      ],
+      "run-iso-only_bug_002-s42-ed229302": [
+        "BUG-002"
+      ],
+      "run-iso-only_bug_003-s42-07b726bb": [
+        "BUG-003"
+      ],
+      "run-iso-only_bug_003-s42-14268f76": [
+        "BUG-003"
+      ],
+      "run-iso-only_bug_003-s42-1909e621": [
+        "BUG-003"
+      ],
+      "run-iso-only_bug_003-s42-b9610dd5": [
+        "BUG-003"
+      ],
+      "run-iso-only_bug_004-s42-93c42d5c": [
+        "BUG-004"
+      ],
+      "run-iso-only_bug_004-s42-9fd1ba41": [
+        "BUG-004"
+      ],
+      "run-iso-only_bug_004-s42-ae021188": [
+        "BUG-004"
+      ],
+      "run-iso-only_bug_004-s42-cc2bedcc": [
+        "BUG-004"
+      ],
+      "run-rc1-expired-s42-aacf1cc3": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004"
+      ],
+      "run-rc1-expired-s42-f5626343": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004"
+      ],
+      "run-rc1-s42-62c71325": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004"
+      ],
+      "run-rc1-s42-77991533": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004"
+      ],
+      "run-rc1-s42-7ededad1": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004"
+      ],
+      "run-rc1-s42-b33d4a39": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004"
+      ],
+      "run-rc2-expired-s42-3ee3ae18": [
+        "BUG-004"
+      ],
+      "run-rc2-expired-s42-8967a2ae": [
+        "BUG-004"
+      ],
+      "run-rc2-s42-4fb0c4b6": [
+        "BUG-004"
+      ],
+      "run-rc2-s42-b3da741e": [
+        "BUG-004"
+      ],
+      "run-rc2-s42-cb35898f": [
+        "BUG-004"
+      ],
+      "run-rc2-s42-f1dd9fb8": [
+        "BUG-004"
+      ]
+    },
+    "unexpected_framework_failures": [],
+    "evidence_integrity_errors": [],
+    "deliverable_consistency_errors": [],
+    "blocked_dependency_errors": []
+  },
+  "checks": {
+    "required_deliverables": {
+      "passed": true,
+      "errors": []
+    },
+    "spec_validation": {
+      "passed": true,
+      "errors": [],
+      "fixtures": {
+        "invalid_broken_ref.json": {
+          "errors_detected": true,
+          "messages": [
+            "BROKEN_REF: case TC-001 references unknown risk_id 'RSK-999'"
+          ]
+        },
+        "invalid_duplicate_id.json": {
+          "errors_detected": true,
+          "messages": [
+            "DUPLICATE_ID: 'TC-001' appears in both cases and cases"
+          ]
+        },
+        "invalid_uncovered_p0.json": {
+          "errors_detected": true,
+          "messages": [
+            "UNCOVERED_P0: P0 requirement REQ-001 has zero covering test cases"
+          ]
+        }
+      }
+    },
+    "run_integrity_and_reconciliation": {
+      "passed": true,
+      "runs_checked": 38,
+      "errors": []
+    },
+    "governance_workbook": {
+      "passed": true,
+      "scenario_mode": false,
+      "summary": {
+        "xlsx_exists": true,
+        "workbook_sha256": "abedabf06efa5b89ff0895ebe750966e78b0c1d2e013baac3e1916cdfa385aa3",
+        "assignment_fingerprint": "0e8a860ab88d96a62ce489242cf0233ea39a316c1e3f761018f00aac5bede378",
+        "active_row_count": 78,
+        "booking_row_count": 27,
+        "recovery_row_count": 12,
+        "feasible_days_1_5_hours": 382,
+        "deferred_days_6_8_hours": 70,
+        "uncovered_days_1_5_hours": 0,
+        "reconciliation_variance_hours": 0,
+        "staffing_status": "HOLD (Staffing Shortfall)",
+        "earliest_full_scope_date": "Day 8 (Week 2, scheduled)",
+        "recovery_confirmed": true,
+        "schedule_issue_count": 0,
+        "formula_refs": {
+          "absence": 2,
+          "delay": 87,
+          "role_avail": 212,
+          "env_overlap": true,
+          "person_overlap": true,
+          "recovery_checks": true
+        },
+        "cached_values_present": true
+      },
+      "errors": []
+    },
+    "showcase_and_cross_view": {
+      "passed": true,
+      "blocked": false,
+      "errors": []
+    },
+    "traceability": {
+      "passed": true,
+      "forward_steps": [
+        "REQ-003",
+        "RSK-002",
+        "TC-003",
+        "ENV-02",
+        "ENV-02:upgrade:2.1.0-rc1",
+        "BUG-001",
+        "RCA-001",
+        "ENV-02:upgrade:2.1.0-rc2",
+        "REC-run-rc2-s42-4fb0c4b6"
+      ],
+      "reverse_end": "REQ-003"
+    },
+    "showcase_expired_and_cross_view": {
+      "passed": true,
+      "blocked": false,
+      "errors": []
+    },
+    "controlled_runner_failure": {
+      "passed": true,
+      "detail": "Unknown fault profile raises explicit ValueError (infrastructure failure distinct from product failure)."
+    },
+    "privacy_boundary_scan": {
+      "passed": true,
+      "findings": []
+    }
+  }
+}

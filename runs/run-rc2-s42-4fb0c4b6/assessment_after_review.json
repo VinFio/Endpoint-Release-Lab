@@ -1,0 +1,165 @@
+{
+  "ruleset_id": "GATE-RULES-v1.5",
+  "snapshot_label": "After risk review",
+  "build": "2.1.0-rc2",
+  "run_id": "run-rc2-s42-4fb0c4b6",
+  "run_created_at_utc": "2026-12-24T09:30:00Z",
+  "real_executed_at_utc": "2026-12-24T21:46:32Z",
+  "review_time_utc": "2026-12-24T12:00:00Z",
+  "temporal_mode": "deterministic_scenario",
+  "evidence_currency": "fresh",
+  "recommendation": "CONDITIONAL GO",
+  "headline": "Recommend a limited pilot.",
+  "plain_summary": "Critical checks passed. A time-limited acceptance (EXC-BUG004-RC2) covers the remaining medium-priority risk for a limited pilot only. General rollout requires a separate review.",
+  "next_owner": "IT Operations (pilot only \u2014 not started)",
+  "next_action": "Monitor the bounded 1% (100-device) 60-minute pilot with direct state checks and immediate stop rules. Wider rollout requires a separate review.",
+  "metrics": {
+    "scope_label": "business_acceptance_and_ui_only",
+    "planned": 29,
+    "passed": 28,
+    "failed": 1,
+    "blocked": 0,
+    "not_run": 0,
+    "completion": {
+      "numerator": 29,
+      "denominator": 29,
+      "pct": 100.0,
+      "display": "29/29 (100.0%)"
+    },
+    "pass_rate": {
+      "numerator": 28,
+      "denominator": 29,
+      "pct": 96.6,
+      "display": "28/29 (96.6%)"
+    },
+    "p0_coverage": {
+      "numerator": 23,
+      "denominator": 23,
+      "pct": 100.0,
+      "display": "23/23 (100.0%)"
+    },
+    "total_defined_cases": 34,
+    "by_classification": {
+      "business_acceptance": {
+        "planned": 28,
+        "passed": 27,
+        "failed": 1,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "rule_engine_unit": {
+        "planned": 3,
+        "passed": 3,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "ui_automation": {
+        "planned": 1,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "compatibility_fixture": {
+        "planned": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      }
+    },
+    "all_suite": {
+      "planned": 34,
+      "passed": 33,
+      "failed": 1,
+      "blocked": 0,
+      "not_run": 0,
+      "completion": {
+        "numerator": 34,
+        "denominator": 34,
+        "pct": 100.0,
+        "display": "34/34 (100.0%)"
+      },
+      "pass_rate": {
+        "numerator": 33,
+        "denominator": 34,
+        "pct": 97.1,
+        "display": "33/34 (97.1%)"
+      }
+    }
+  },
+  "unique_defects_by_severity": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 0
+  },
+  "confirmed_failing_profiles": [
+    "ENV-01"
+  ],
+  "blockers": [],
+  "evidence_gaps": [],
+  "pending_exceptions": [],
+  "accepted_exceptions": [
+    {
+      "exception_id": "EXC-BUG004-RC2",
+      "issue_id": "BUG-004",
+      "severity": "Medium",
+      "requirement_id": "REQ-004",
+      "business_owner": "ROLE-REL-OWNER (Fictional VP IT Operations)",
+      "affected_scope": "Windows 11 direct post-upgrade inventory revision freshness on ENV-01 (TC-024; observed delay up to 1140 simulated seconds / 19 min vs 15 min objective).",
+      "scope_match": {
+        "environment_ids": [
+          "ENV-01"
+        ],
+        "os_families": [
+          "windows"
+        ],
+        "network_modes": [
+          "direct"
+        ],
+        "case_ids": [
+          "TC-024"
+        ],
+        "requirement_id": "REQ-004",
+        "metric": "inventory_lag_seconds"
+      },
+      "residual_impact": "Operators may temporarily see prior inventory revision in console views for up to 20 simulated minutes.",
+      "approved_at_utc": "2026-12-24T09:00:00Z",
+      "expires_at_utc": "2026-12-25T18:00:00Z",
+      "expiry_semantics": "exclusive_end_expired_at_boundary",
+      "accepted_bound_metric": "inventory_lag_seconds",
+      "accepted_bound_seconds": 1200,
+      "accepted_bound_label": "20 simulated minutes",
+      "product_objective_seconds": 900.0,
+      "mitigation": "Operations executes direct device-state check before any inventory-dependent targeting during the 1% (100-device) 60-minute pilot.",
+      "stop_condition": "Immediately pause pilot on any verified loss of control, failed rollback, new duplicate device identity, or inventory delay exceeding 20 simulated minutes (1200 s).",
+      "pilot_plan": {
+        "fleet_fraction": "1% of fictional fleet (100 simulated-context devices)",
+        "fleet_fraction_pct": 1.0,
+        "observation_window_minutes": 60,
+        "pause_owner": "ROLE-OPS-LEAD",
+        "investigation_owner": "ROLE-ENG-LEAD",
+        "restore_owner": "ROLE-OPS-LEAD",
+        "recovery_confirmation": "Server-verified version 2.0.0, policy revision match, and heartbeat receipt within 120 s.",
+        "next_review": "Separate release-owner review after 60-minute pilot window before any expansion.",
+        "status": "PROPOSED_NOT_STARTED"
+      }
+    }
+  ],
+  "reason_codes": [
+    "EXC-BUG004-RC2"
+  ],
+  "all_reasons": [
+    {
+      "category": "accepted_exception",
+      "code": "EXC-BUG004-RC2",
+      "message": "Accepted Medium risk BUG-004 under EXC-BUG004-RC2 until 2026-12-25T18:00:00Z (test remains FAILED; product objective missed).",
+      "evidence": "owner=ROLE-REL-OWNER (Fictional VP IT Operations)"
+    }
+  ],
+  "pilot_eligible": true,
+  "general_rollout_approved": false,
+  "vm_validation_status": "planned_not_executed"
+}

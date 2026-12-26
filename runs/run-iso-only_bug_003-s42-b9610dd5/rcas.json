@@ -1,0 +1,61 @@
+{
+  "run_id": "run-iso-only_bug_003-s42-b9610dd5",
+  "build": "2.1.0-rc1",
+  "rcas": [
+    {
+      "id": "RCA-003",
+      "issue_id": "BUG-003",
+      "run_id": "run-iso-only_bug_003-s42-b9610dd5",
+      "build": "2.1.0-rc1",
+      "title": "Rollback API reported success before observed version and policy reverted",
+      "event_sequence": [
+        {
+          "seq": 14,
+          "event_name": "endpoint_registration_attempt",
+          "component": "registration_service",
+          "sim_s": 0.0,
+          "details": {
+            "assigned_device_id": "dev-2d709fde5896",
+            "duplicate_created": false,
+            "request_id": "req-03fff53d9316",
+            "response_delivered": true,
+            "reused_existing": false,
+            "stable_device_key": "stable-env-01-tc-004"
+          }
+        },
+        {
+          "seq": 15,
+          "event_name": "rollback_unverified_or_failed",
+          "component": "rollback_service",
+          "sim_s": 49.0,
+          "details": {
+            "api_reported_status": "succeeded",
+            "device_id": "dev-2d709fde5896",
+            "observed_policy_revision": "rev-2",
+            "observed_version": "2.1.0-rc1",
+            "rollback_id": "rb-f43fb5ad1c",
+            "target_version": "2.0.0",
+            "verified_status": "failed_version_mismatch"
+          }
+        }
+      ],
+      "competing_hypotheses": [
+        {
+          "hypothesis": "Network drop prevented rollback request from reaching the lab service",
+          "status": "REJECTED",
+          "evidence": "SQLite events show `rollback_unverified_or_failed` recorded for correlation_id=corr-tc-004-42 with api_reported_status='succeeded'."
+        },
+        {
+          "hypothesis": "Rollback handler reported HTTP success before verifying post-restart agent state",
+          "status": "CONFIRMED",
+          "evidence": "Observed version remained on 2.1.0-rc1 while API reported 'succeeded'. Isolated `only_bug_003` run reproduces the mismatch cleanly."
+        }
+      ],
+      "discriminating_test": "Compare rollback API `api_reported_status` against independent SQLite `endpoints.reported_version` and `reported_policy_revision` post-restart.",
+      "confirmed_cause": "Simulated 2.1.0-rc1 rollback path marks completion immediately without waiting for post-restart version and policy verification.",
+      "correction": "Require independent post-restart verification of version 2.0.0, policy rev-1, and check-in <= 120 s before reporting rollback verified (verified in 2.1.0-rc2).",
+      "prevention": "Retain independent API-vs-DB consistency oracle on every rollback matrix cell (REQ-006, P0).",
+      "linked_retest_case": "TC-004, TC-005 (2.1.0-rc2 run)"
+    }
+  ]
+}

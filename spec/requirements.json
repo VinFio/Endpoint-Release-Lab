@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "SPEC-REQ-001",
+  "scoring_model": {
+    "likelihood_scale": {
+      "1": "Rare — unlikely even in targeted edge tests",
+      "2": "Unlikely — occurs only under unusual timing or config",
+      "3": "Possible — plausible in standard enterprise conditions",
+      "4": "Likely — frequent enterprise condition or prior regression area",
+      "5": "Almost certain — core path executed on every endpoint update"
+    },
+    "impact_scale": {
+      "1": "Cosmetic — minor display lag with no operational loss",
+      "2": "Low — temporary console staleness; direct data still intact",
+      "3": "Moderate — delayed visibility; manual workaround available",
+      "4": "High — duplicate/corrupted records disrupting automation and targeting",
+      "5": "Critical — loss of remote management or inability to recover endpoint"
+    },
+    "priority_bands": {
+      "P0": { "min": 20, "max": 25, "meaning": "Release blocker — mandatory positive and failure-path verification; cannot be waived" },
+      "P1": { "min": 12, "max": 19, "meaning": "High priority — required core verification; waivers forbidden for open High defects" },
+      "P2": { "min": 6, "max": 11, "meaning": "Medium priority — bounded exception eligible only with explicit owner acceptance and mitigation" },
+      "P3": { "min": 1, "max": 5, "meaning": "Low priority — informational/console freshness; tracked for release hygiene" }
+    },
+    "severity_note": "Test priority (P0-P3) reflects business risk before execution and governs required coverage. Defect severity (Critical/High/Medium/Low) reflects actual observed impact of a confirmed failure and is tracked separately."
+  },
+  "changes": [
+    {
+      "id": "CHG-001",
+      "title": "Upgrade engine",
+      "description": "Replaces agent binary and migrates configuration atomically across OS families.",
+      "owner": "ROLE-ENG-LEAD",
+      "requirement_ids": ["REQ-001"]
+    },
+    {
+      "id": "CHG-002",
+      "title": "Proxy handling",
+      "description": "Preserves authenticated HTTP proxy credentials and routing across agent upgrades and restarts.",
+      "owner": "ROLE-ENG-LEAD",
+      "requirement_ids": ["REQ-003"]
+    },
+    {
+      "id": "CHG-003",
+      "title": "Inventory",
+      "description": "Refreshes endpoint software and hardware inventory revision after upgrade or state change.",
+      "owner": "ROLE-ENG-LEAD",
+      "requirement_ids": ["REQ-004"]
+    },
+    {
+      "id": "CHG-004",
+      "title": "Policy sync",
+      "description": "Applies assigned configuration policy revision and reports drift between desired and applied state.",
+      "owner": "ROLE-ENG-LEAD",
+      "requirement_ids": ["REQ-005"]
+    },
+    {
+      "id": "CHG-005",
+      "title": "Rollback",
+      "description": "Restores the actual prior agent version, policy revision, and management connectivity after rollback.",
+      "owner": "ROLE-ENG-LEAD",
+      "requirement_ids": ["REQ-006"]
+    },
+    {
+      "id": "CHG-006",
+      "title": "Console",
+      "description": "Displays the latest server-verified endpoint state and flags stale observations explicitly.",
+      "owner": "ROLE-OPS-LEAD",
+      "requirement_ids": ["REQ-007"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "change_id": "CHG-001",
+      "title": "Atomic single upgrade with safe interruption recovery",
+      "statement": "Update an endpoint once to the target build, preserve device identity and settings, and recover safely from interrupted installs, disk shortages, invalid packages, and pending reboots.",
+      "business_consequence": "Failed or repeated upgrades can corrupt managed endpoints and leave devices unmanageable.",
+      "likelihood": 5,
+      "impact": 5,
+      "score": 25,
+      "priority": "P0",
+      "rationale": "Every endpoint runs the upgrade engine (L=5) and corruption removes management access (I=5).",
+      "rank_change_evidence": "Downgrading requires verified staged atomic rollback across all OS families with zero data-loss incidents in two consecutive releases.",
+      "owner": "ROLE-QA-LEAD",
+      "threshold": { "metric": "version_match_and_identity_preserved", "value": true }
+    },
+    {
+      "id": "REQ-002",
+      "change_id": "CHG-001",
+      "title": "Idempotent endpoint identity after lost response and retry",
+      "statement": "Maintain exactly one logical endpoint record when a client retries registration after a lost HTTP response.",
+      "business_consequence": "Duplicate identities skew compliance reporting, policy targeting, licensing counts, and remote actions.",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "priority": "P1",
+      "rationale": "Transient network drops during registration are common (L=4) and break targeting integrity (I=4). Cross-cutting retry behavior.",
+      "rank_change_evidence": "Elevate to P0 if automated billing or destructive remote wipe relies directly on logical device count.",
+      "owner": "ROLE-QA-LEAD",
+      "threshold": { "metric": "logical_device_records_per_stable_id", "value": 1 }
+    },
+    {
+      "id": "REQ-003",
+      "change_id": "CHG-002",
+      "title": "Restore first valid check-in within 120 seconds behind proxy",
+      "statement": "Restore the first authenticated server-received check-in within 120 simulated seconds after upgrade restart, including the exact 120-second boundary.",
+      "business_consequence": "Loss of contact behind enterprise proxies leaves endpoints invisible to IT Operations even when the installer reported success.",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "priority": "P0",
+      "rationale": "Enterprise environments commonly route traffic through authenticated proxies (L=4) and silent loss breaks remote control (I=5).",
+      "rank_change_evidence": "Could decrease only if proxy traffic is eliminated across the managed fleet or out-of-band recovery is verified.",
+      "owner": "ROLE-QA-LEAD",
+      "threshold": { "metric": "first_checkin_seconds_max_inclusive", "value": 120 }
+    },
+    {
+      "id": "REQ-004",
+      "change_id": "CHG-003",
+      "title": "Show current inventory revision within 15 simulated minutes",
+      "statement": "Persist and expose the updated inventory revision within 15 simulated minutes (900 simulated seconds) after upgrade or state change.",
+      "business_consequence": "Operators could act on stale hardware/software inventory during patch targeting or audits.",
+      "likelihood": 3,
+      "impact": 3,
+      "score": 9,
+      "priority": "P2",
+      "rationale": "Async inventory lag is moderately likely (L=3) and mitigated by direct device verification (I=3).",
+      "rank_change_evidence": "Elevate to P1/P0 if security quarantine automation triggers directly from stale inventory.",
+      "owner": "ROLE-OPS-LEAD",
+      "threshold": { "metric": "inventory_lag_seconds_max_inclusive", "value": 900 }
+    },
+    {
+      "id": "REQ-005",
+      "change_id": "CHG-004",
+      "title": "Apply assigned policy revision and expose mismatches",
+      "statement": "Apply the assigned policy revision after upgrade/reconnect and surface any drift between desired and reported policy revisions.",
+      "business_consequence": "Endpoints running outdated security or update policies expose the organization to misconfiguration.",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "priority": "P1",
+      "rationale": "Cross-OS policy schema migration introduces drift risk (L=3) with high security impact (I=5).",
+      "rank_change_evidence": "Elevate to P0 if policy carries mandatory firewall or encryption enforcement keys.",
+      "owner": "ROLE-QA-LEAD",
+      "threshold": { "metric": "policy_drift_exposed_and_synced", "value": true }
+    },
+    {
+      "id": "REQ-006",
+      "change_id": "CHG-005",
+      "title": "Rollback restores actual prior version, policy, and connectivity",
+      "statement": "When rolling back from a candidate build to 2.0.0, restore the actual observed agent version, prior policy revision, and timely management check-in; never report success before verification.",
+      "business_consequence": "A false-success rollback leaves teams believing recovery worked while devices remain on a defective build.",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "priority": "P0",
+      "rationale": "Rollback is the safety net during incidents (L=4 across recovery drills) and failure prevents remediation (I=5).",
+      "rank_change_evidence": "Remains P0 for any release that modifies agent binary, service lifecycle, or config schema.",
+      "owner": "ROLE-QA-LEAD",
+      "threshold": { "metric": "rollback_version_policy_checkin_verified", "value": true }
+    },
+    {
+      "id": "REQ-007",
+      "change_id": "CHG-006",
+      "title": "Console shows latest verified state and flags stale data",
+      "statement": "The release console must display the latest server-verified state, separate simulated and real elapsed times, and visibly mark stale or missing observations.",
+      "business_consequence": "Ambiguous console freshness can mislead decision-makers into treating missing data as healthy status.",
+      "likelihood": 2,
+      "impact": 2,
+      "score": 4,
+      "priority": "P3",
+      "rationale": "Low likelihood under immutable manifest pipeline (L=2) and bounded decision-view impact (I=2).",
+      "rank_change_evidence": "Elevate to P1 if dashboards directly gate automated deployment pipelines.",
+      "owner": "ROLE-OPS-LEAD",
+      "threshold": { "metric": "stale_flag_and_verified_state_visible", "value": true }
+    }
+  ]
+}

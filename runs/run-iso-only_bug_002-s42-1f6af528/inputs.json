@@ -1,0 +1,22 @@
+{
+  "run_id": "run-iso-only_bug_002-s42-1f6af528",
+  "build": "2.1.0-rc1",
+  "seed": 42,
+  "fault_profile": {
+    "name": "only_bug_002",
+    "bug_001_drop_proxy": false,
+    "bug_002_duplicate_id_on_retry": true,
+    "bug_003_false_success_rollback": false,
+    "bug_004_inventory_delay": false,
+    "inventory_delay_seconds": 1140
+  },
+  "ruleset_id": "GATE-RULES-v1.5",
+  "temporal_mode": "deterministic_scenario",
+  "planned_cases_total": 34,
+  "planned_business_cases": 29,
+  "created_at_utc": "2026-12-24T09:30:00Z",
+  "real_executed_at_utc": "2026-12-24T15:27:36Z",
+  "review_time_utc": "2026-12-24T12:00:00Z",
+  "expiry_semantics": "exclusive_end_expired_at_boundary",
+  "approved_plan_id": "PLAN-run-iso-only_bug_002-s42-1f6af528"
+}

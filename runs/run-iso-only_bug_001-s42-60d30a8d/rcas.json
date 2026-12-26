@@ -1,0 +1,79 @@
+{
+  "run_id": "run-iso-only_bug_001-s42-60d30a8d",
+  "build": "2.1.0-rc1",
+  "rcas": [
+    {
+      "id": "RCA-001",
+      "issue_id": "BUG-001",
+      "run_id": "run-iso-only_bug_001-s42-60d30a8d",
+      "build": "2.1.0-rc1",
+      "title": "Authenticated proxy settings dropped during Windows agent upgrade",
+      "event_sequence": [
+        {
+          "seq": 9,
+          "event_name": "endpoint_registration_attempt",
+          "component": "registration_service",
+          "sim_s": 0.0,
+          "details": {
+            "assigned_device_id": "dev-cbd871b3f4f1",
+            "duplicate_created": false,
+            "request_id": "req-86b145f3659b",
+            "response_delivered": true,
+            "reused_existing": false,
+            "stable_device_key": "stable-env-02-tc-003"
+          }
+        },
+        {
+          "seq": 10,
+          "event_name": "deployment_accepted",
+          "component": "deployment_service",
+          "sim_s": 4.0,
+          "details": {
+            "deployment_id": "dep-5650315308",
+            "device_id": "dev-cbd871b3f4f1",
+            "pending_reboot": false,
+            "target_version": "2.1.0-rc1"
+          }
+        },
+        {
+          "seq": 11,
+          "event_name": "heartbeat_rejected_or_gap",
+          "component": "checkin_service",
+          "sim_s": 124.0,
+          "details": {
+            "collector_active": true,
+            "computed_health": "recovery_required",
+            "device_id": "dev-cbd871b3f4f1",
+            "elapsed_since_restart_seconds": 120.0,
+            "proxy_auth_status": 407,
+            "reasons": [
+              "proxy_authentication_required_407"
+            ]
+          }
+        }
+      ],
+      "competing_hypotheses": [
+        {
+          "hypothesis": "Backend heartbeat service outage or global timeout across all OS upgrades",
+          "status": "REJECTED",
+          "evidence": "TC-002 (ENV-01 direct) passed with check-in at 39.0 s and TC-007 (ENV-06 Ubuntu proxy) passed at 38.0 s during the same run."
+        },
+        {
+          "hypothesis": "Windows installer binary failed to install the new agent build",
+          "status": "REJECTED",
+          "evidence": "Recorded deployment event shows installer_exit_code=0 and agent started reporting candidate version before proxy rejection (HTTP 407)."
+        },
+        {
+          "hypothesis": "Windows upgrade migration dropped authenticated proxy settings causing HTTP 407 after restart",
+          "status": "CONFIRMED",
+          "evidence": "Isolated fault run (`only_bug_001` with same seed) reproduced HTTP 407 and missing server receipt exclusively on Windows proxy profiles (ENV-02, ENV-03)."
+        }
+      ],
+      "discriminating_test": "Compare ENV-01 (direct) vs ENV-02 (Windows proxy) vs ENV-06 (Ubuntu proxy) in the same run, then isolate `only_bug_001` with identical seed.",
+      "confirmed_cause": "Simulated 2.1.0-rc1 Windows upgrade path omits preserving authenticated proxy credentials across service replacement, triggering HTTP 407 rejections.",
+      "correction": "Migrate encrypted proxy settings outside the replaced binary directory and restore before starting the post-upgrade check-in loop (verified in 2.1.0-rc2).",
+      "prevention": "Keep core 3x2x2 matrix proxy upgrade checks mandatory release gates (REQ-003, P0).",
+      "linked_retest_case": "TC-003 (ENV-02 in 2.1.0-rc2 run)"
+    }
+  ]
+}

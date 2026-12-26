@@ -1,0 +1,47 @@
+{
+  "schema_version": "3.0",
+  "doc_id": "SPEC-EXC-001",
+  "expiry_semantics": "exclusive_end_expired_at_boundary",
+  "exceptions": [
+    {
+      "id": "EXC-BUG004-RC2",
+      "issue_id": "BUG-004",
+      "severity": "Medium",
+      "requirement_id": "REQ-004",
+      "priority": "P2",
+      "build": "2.1.0-rc2",
+      "affected_scope": "Windows 11 direct post-upgrade inventory revision freshness on ENV-01 (TC-024; observed delay up to 1140 simulated seconds / 19 min vs 15 min objective).",
+      "scope_match": {
+        "environment_ids": ["ENV-01"],
+        "os_families": ["windows"],
+        "network_modes": ["direct"],
+        "case_ids": ["TC-024"],
+        "requirement_id": "REQ-004",
+        "metric": "inventory_lag_seconds"
+      },
+      "accepted_bound_metric": "inventory_lag_seconds",
+      "accepted_bound_seconds": 1200,
+      "accepted_bound_label": "20 simulated minutes",
+      "business_owner": "ROLE-REL-OWNER (Fictional VP IT Operations)",
+      "signed": true,
+      "approved_at_utc": "2026-12-24T09:00:00Z",
+      "expires_at_utc": "2026-12-25T18:00:00Z",
+      "mitigation": "Operations executes direct device-state check before any inventory-dependent targeting during the 1% (100-device) 60-minute pilot.",
+      "residual_impact": "Operators may temporarily see prior inventory revision in console views for up to 20 simulated minutes.",
+      "stop_condition": "Immediately pause pilot on any verified loss of control, failed rollback, new duplicate device identity, or inventory delay exceeding 20 simulated minutes (1200 s).",
+      "pilot_controls_ready": true,
+      "pilot_plan": {
+        "fleet_fraction": "1% of fictional fleet (100 simulated-context devices)",
+        "fleet_fraction_pct": 1.0,
+        "observation_window_minutes": 60,
+        "pause_owner": "ROLE-OPS-LEAD",
+        "investigation_owner": "ROLE-ENG-LEAD",
+        "restore_owner": "ROLE-OPS-LEAD",
+        "recovery_confirmation": "Server-verified version 2.0.0, policy revision match, and heartbeat receipt within 120 s.",
+        "next_review": "Separate release-owner review after 60-minute pilot window before any expansion.",
+        "status": "PROPOSED_NOT_STARTED"
+      },
+      "fictional_disclosure": "Simulated governance acceptance for local demonstration only. Authorizes no real rollout."
+    }
+  ]
+}

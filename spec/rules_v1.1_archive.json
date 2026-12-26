@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "ruleset_id": "GATE-RULES-v1.1",
+  "effective_date": "2026-12-24",
+  "freshness_window_hours": 24,
+  "required_core_matrix_keys": 12,
+  "checkin_deadline_seconds": 120,
+  "inventory_objective_seconds": 900,
+  "inventory_pilot_bound_seconds": 1200,
+  "exception_expiry_semantics": "exclusive_end_expired_at_boundary",
+  "scenario_timeline": {
+    "timezone": "UTC",
+    "demo_run_created_at_utc": "2026-12-24T09:30:00Z",
+    "demo_review_time_utc": "2026-12-24T12:00:00Z",
+    "demo_before_approval_review_time_utc": "2026-12-24T08:00:00Z",
+    "demo_at_expiry_review_time_utc": "2026-12-25T18:00:00Z",
+    "demo_post_expiry_review_time_utc": "2026-12-26T10:00:00Z",
+    "demo_later_calendar_date_utc": "2027-03-15T10:00:00Z"
+  },
+  "waivable_severities": ["Medium", "Low"],
+  "non_waivable_priorities": ["P0"],
+  "non_waivable_severities": ["Critical", "High"],
+  "precedence_order": [
+    {
+      "rank": 1,
+      "outcome": "NO-GO",
+      "condition": "Verified Critical or High defect, failed P0 requirement, failed required core scenario, or failed recovery.",
+      "next_action": "Pause rollout, fix confirmed defects, and retest. Keep other known gaps visible."
+    },
+    {
+      "rank": 2,
+      "outcome": "HOLD",
+      "condition": "No verified blocker, but evidence is missing, empty, stale, future-dated, chronologically inconsistent, untrusted, duplicated, from another build, contains unexplained failures, or required work remains open.",
+      "next_action": "Obtain fresh, complete, valid evidence and reassess."
+    },
+    {
+      "rank": 3,
+      "outcome": "HOLD",
+      "condition": "Only a bounded noncritical exception remains, without complete owner approval, valid unexpired window, matching observed bound, or pilot safeguards.",
+      "next_action": "Obtain a valid time-limited owner decision and verify monitoring and stop rules."
+    },
+    {
+      "rank": 4,
+      "outcome": "CONDITIONAL GO",
+      "condition": "Core checks and P0 scope pass, no open Critical/High risk, only explicitly accepted noncritical failures remain within accepted bounds, and pilot controls are ready.",
+      "next_action": "Recommend a limited, monitored pilot only. Wider rollout requires a separate review."
+    },
+    {
+      "rank": 5,
+      "outcome": "GO",
+      "condition": "Approved plan is non-empty and complete, all required checks pass, evidence is valid and fresh, and no open release risks remain.",
+      "next_action": "Recommend the planned next stage subject to release-owner authorization."
+    }
+  ],
+  "notes": [
+    "All matching reasons and machine-readable reason codes are collected even when rank 1 (NO-GO) determines the headline.",
+    "An independently verified blocker survives an unrelated evidence gap.",
+    "Empty plans, missing timestamps, future-dated evidence, duplicate/missing keys, or unexplained failures always yield HOLD (or NO-GO if blockers exist).",
+    "Exception window is half-open [approved_at_utc, expires_at_utc): review_time < approved_at is not yet approved; review_time >= expires_at is expired.",
+    "Observed defect metrics (e.g. inventory_lag_seconds) must not exceed the exception's accepted_bound_seconds.",
+    "Accepting a Medium issue never changes a failed test status to passed.",
+    "Rule-engine unit checks and legacy compatibility fixtures are reported separately and excluded from business release acceptance metrics."
+  ]
+}

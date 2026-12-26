@@ -1,0 +1,52 @@
+# Endpoint Release Lab | Python dependencies
+# Observed on Windows 11 with 64-bit Python 3.13.5. Clean setup unverified.
+# Direct dependencies only. The versions below do not lock the entire environment.
+
+# API, simulator, HTTP client and test client
+fastapi==0.141.1
+uvicorn==0.52.4
+starlette==1.6.0
+pydantic==2.12.5
+httpx==0.28.1
+
+# Workbook audit, generation and regression tests
+openpyxl==3.1.5
+
+# Browser evidence (TC-032), verification and UI tests
+playwright==1.61.0
+
+# Observed transitive package versions (informational only)
+#   annotated-doc==0.0.5        (MIT)
+#   annotated-types==0.7.0      (MIT)
+#   anyio==4.12.0               (MIT)
+#   certifi==2025.8.3           (MPL-2.0)
+#   click==8.5.0                (BSD-3-Clause)
+#   et_xmlfile==2.0.0           (MIT)
+#   greenlet==3.5.4             (MIT AND PSF-2.0)
+#   h11==0.16.0                 (MIT)
+#   httpcore==1.0.9             (BSD-3-Clause)
+#   idna==3.10                  (BSD)
+#   pydantic_core==2.41.5       (MIT)
+#   pyee==13.0.1                (MIT)
+#   typing_extensions==4.14.1   (PSF-2.0)
+#   typing-inspection==0.4.2    (MIT)
+#
+# Direct dependency license metadata
+#   fastapi, pydantic, openpyxl     MIT
+#   uvicorn, starlette, httpx       BSD-3-Clause
+#   playwright                     Apache-2.0
+#
+# unittest, sqlite3, pathlib, json and tempfile are part of Python.
+# pytest is optional. The suite uses unittest.
+#
+# External prerequisites by task
+#   Saved dashboards open from disk without Python or Excel.
+#   Serving over HTTP uses the lab API. Excel is unnecessary for serving.
+#   Playwright Chromium must be installed separately for browser checks.
+#   The original retest used Chromium 149.0.7827.55.
+#   The full suite requires Windows PowerShell and desktop Excel COM.
+#   tests/test_sprint3a_1_remediation.py, test_sprint3a_2_remediation.py and
+#   test_sprint3a_3_remediation.py invoke PowerShell to automate Excel.
+#   Workbook rebuild and native recalculation also require PowerShell and Excel.
+#   The original environment used Windows PowerShell 5.1 and Excel 16.0.
+#   Other versions, Linux and macOS remain unverified.

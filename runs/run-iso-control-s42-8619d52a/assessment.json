@@ -1,0 +1,108 @@
+{
+  "ruleset_id": "GATE-RULES-v1.5",
+  "snapshot_label": "Initial assessment",
+  "build": "2.1.0-rc1",
+  "run_id": "run-iso-control-s42-8619d52a",
+  "run_created_at_utc": "2026-12-24T09:30:00Z",
+  "real_executed_at_utc": "2026-12-24T15:27:30Z",
+  "review_time_utc": "2026-12-24T12:00:00Z",
+  "temporal_mode": "deterministic_scenario",
+  "evidence_currency": "fresh",
+  "recommendation": "GO",
+  "headline": "All required checks passed.",
+  "plain_summary": "All approved checks for 2.1.0-rc1 passed with fresh, valid evidence and zero open release defects.",
+  "next_owner": "Release Owner",
+  "next_action": "Recommend the planned next stage subject to release-owner authorization.",
+  "metrics": {
+    "scope_label": "business_acceptance_and_ui_only",
+    "planned": 29,
+    "passed": 29,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "completion": {
+      "numerator": 29,
+      "denominator": 29,
+      "pct": 100.0,
+      "display": "29/29 (100.0%)"
+    },
+    "pass_rate": {
+      "numerator": 29,
+      "denominator": 29,
+      "pct": 100.0,
+      "display": "29/29 (100.0%)"
+    },
+    "p0_coverage": {
+      "numerator": 23,
+      "denominator": 23,
+      "pct": 100.0,
+      "display": "23/23 (100.0%)"
+    },
+    "total_defined_cases": 34,
+    "by_classification": {
+      "business_acceptance": {
+        "planned": 28,
+        "passed": 28,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "rule_engine_unit": {
+        "planned": 3,
+        "passed": 3,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "ui_automation": {
+        "planned": 1,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "compatibility_fixture": {
+        "planned": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      }
+    },
+    "all_suite": {
+      "planned": 34,
+      "passed": 34,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0,
+      "completion": {
+        "numerator": 34,
+        "denominator": 34,
+        "pct": 100.0,
+        "display": "34/34 (100.0%)"
+      },
+      "pass_rate": {
+        "numerator": 34,
+        "denominator": 34,
+        "pct": 100.0,
+        "display": "34/34 (100.0%)"
+      }
+    }
+  },
+  "unique_defects_by_severity": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Low": 0
+  },
+  "confirmed_failing_profiles": [],
+  "blockers": [],
+  "evidence_gaps": [],
+  "pending_exceptions": [],
+  "accepted_exceptions": [],
+  "reason_codes": [],
+  "all_reasons": [],
+  "pilot_eligible": true,
+  "general_rollout_approved": false,
+  "vm_validation_status": "planned_not_executed"
+}

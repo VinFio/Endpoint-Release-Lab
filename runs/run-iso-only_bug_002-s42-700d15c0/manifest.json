@@ -1,0 +1,112 @@
+{
+  "run_id": "run-iso-only_bug_002-s42-700d15c0",
+  "build": "2.1.0-rc1",
+  "seed": 42,
+  "fault_profile": "only_bug_002",
+  "ruleset_id": "GATE-RULES-v1.5",
+  "temporal_mode": "deterministic_scenario",
+  "created_at_utc": "2026-12-24T09:30:00Z",
+  "real_executed_at_utc": "2026-12-24T21:46:14Z",
+  "review_time_utc": "2026-12-24T12:00:00Z",
+  "expiry_semantics": "exclusive_end_expired_at_boundary",
+  "real_elapsed_ms": 3282.3,
+  "evidence_modes": [
+    "local_integration",
+    "ui_automation",
+    "rule_unit_check",
+    "fixture_replay"
+  ],
+  "simulated_inputs": [
+    "device",
+    "clock",
+    "network",
+    "organization"
+  ],
+  "vm_validation_status": "planned_not_executed",
+  "matrix_valid": true,
+  "core_matrix_required": 12,
+  "core_matrix_observed": 12,
+  "approved_plan_id": "PLAN-run-iso-only_bug_002-s42-700d15c0",
+  "recommendation": "NO-GO",
+  "reason_codes": [
+    "BUG-002"
+  ],
+  "metrics": {
+    "scope_label": "business_acceptance_and_ui_only",
+    "planned": 29,
+    "passed": 28,
+    "failed": 1,
+    "blocked": 0,
+    "not_run": 0,
+    "completion": {
+      "numerator": 29,
+      "denominator": 29,
+      "pct": 100.0,
+      "display": "29/29 (100.0%)"
+    },
+    "pass_rate": {
+      "numerator": 28,
+      "denominator": 29,
+      "pct": 96.6,
+      "display": "28/29 (96.6%)"
+    },
+    "p0_coverage": {
+      "numerator": 23,
+      "denominator": 23,
+      "pct": 100.0,
+      "display": "23/23 (100.0%)"
+    },
+    "total_defined_cases": 34,
+    "by_classification": {
+      "business_acceptance": {
+        "planned": 28,
+        "passed": 27,
+        "failed": 1,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "rule_engine_unit": {
+        "planned": 3,
+        "passed": 3,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "ui_automation": {
+        "planned": 1,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "compatibility_fixture": {
+        "planned": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      }
+    },
+    "all_suite": {
+      "planned": 34,
+      "passed": 33,
+      "failed": 1,
+      "blocked": 0,
+      "not_run": 0,
+      "completion": {
+        "numerator": 34,
+        "denominator": 34,
+        "pct": 100.0,
+        "display": "34/34 (100.0%)"
+      },
+      "pass_rate": {
+        "numerator": 33,
+        "denominator": 34,
+        "pct": 97.1,
+        "display": "33/34 (97.1%)"
+      }
+    }
+  },
+  "defect_count": 1,
+  "event_count": 106
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "3.0",
+  "ruleset_id": "GATE-RULES-v1.3",
+  "supersedes": "GATE-RULES-v1.2",
+  "effective_date": "2026-12-24",
+  "freshness_window_hours": 24,
+  "required_core_matrix_keys": 12,
+  "checkin_deadline_seconds": 120,
+  "inventory_objective_seconds": 900,
+  "inventory_pilot_bound_seconds": 1200,
+  "rule_max_bounds": {
+    "inventory_lag_seconds": 1200
+  },
+  "product_objectives": {
+    "inventory_lag_seconds": 900
+  },
+  "pilot_policy": {
+    "max_fleet_fraction_pct": 1.0,
+    "min_observation_window_minutes": 1,
+    "max_observation_window_minutes": 120
+  },
+  "exception_expiry_semantics": "exclusive_end_expired_at_boundary",
+  "scenario_timeline": {
+    "timezone": "UTC",
+    "demo_run_created_at_utc": "2026-12-24T09:30:00Z",
+    "demo_review_time_utc": "2026-12-24T12:00:00Z",
+    "demo_before_approval_review_time_utc": "2026-12-24T08:00:00Z",
+    "demo_at_expiry_review_time_utc": "2026-12-25T18:00:00Z",
+    "demo_post_expiry_run_created_at_utc": "2026-12-26T09:00:00Z",
+    "demo_post_expiry_review_time_utc": "2026-12-26T10:00:00Z",
+    "demo_later_calendar_date_utc": "2027-03-15T10:00:00Z"
+  },
+  "valid_defect_severities": ["Critical", "High", "Medium", "Low"],
+  "open_defect_statuses": ["open", "reopened"],
+  "closed_dispositions": ["closed", "resolved", "fixed", "verified_fixed", "wont_fix", "deferred_closed"],
+  "waivable_severities": ["Medium", "Low"],
+  "non_waivable_priorities": ["P0"],
+  "non_waivable_severities": ["Critical", "High"],
+  "precedence_order": [
+    {
+      "rank": 1,
+      "outcome": "NO-GO",
+      "condition": "Verified Critical or High defect, failed P0 requirement, failed required core scenario, or failed recovery.",
+      "next_action": "Pause rollout, fix confirmed defects, and retest. Keep other known gaps visible."
+    },
+    {
+      "rank": 2,
+      "outcome": "HOLD",
+      "condition": "No verified blocker, but evidence is missing, empty, stale, future-dated, chronologically inconsistent, untrusted, duplicated, contradictory to raw observations, missing plan/run IDs, missing reverse defect links, incompatible defect status/disposition, or required work remains open.",
+      "next_action": "Obtain fresh, complete, valid evidence and reassess."
+    },
+    {
+      "rank": 3,
+      "outcome": "HOLD",
+      "condition": "Only a bounded noncritical exception remains, without unique nonblank ID, unambiguous single record per issue, strict boolean approval/controls, matching machine-checkable scope, valid positive pilot duration within policy, rule-authorized bound, valid unexpired window, or valid finite observations.",
+      "next_action": "Obtain a valid time-limited owner decision and verify monitoring and stop rules."
+    },
+    {
+      "rank": 4,
+      "outcome": "CONDITIONAL GO",
+      "condition": "Core checks and P0 scope pass, no open Critical/High risk, only explicitly accepted noncritical failures remain within rule-authorized bounds, and pilot controls are ready.",
+      "next_action": "Recommend a limited, monitored pilot only. Wider rollout requires a separate review."
+    },
+    {
+      "rank": 5,
+      "outcome": "GO",
+      "condition": "Approved plan is non-empty and complete, all required checks pass consistently with raw observations, evidence is valid and fresh, and no open release risks remain.",
+      "next_action": "Recommend the planned next stage subject to release-owner authorization."
+    }
+  ],
+  "notes": [
+    "S2.1-BUG-001: Raw observations and oracle_details are cross-checked against declared status independently of defect lists (catches false-pass and false-fail contradictions).",
+    "S2.1-BUG-002: Unique nonblank exception IDs, zero ambiguous duplicate exceptions per issue (order-independent), mandatory run_id and approved_plan, mandatory reverse defect links, compatible status/disposition, structured scope_match, and positive pilot duration within policy.",
+    "S2.1-BUG-003: Both standard and expired presentations are verified after rendering against source observations, assessments, and recalculated staffing snapshots.",
+    "Exception window is half-open [approved_at_utc, expires_at_utc): review_time < approved_at is not yet approved; review_time >= expires_at is expired.",
+    "A technical pilot eligibility recommendation is strictly separate from the operational staffing forecast."
+  ]
+}

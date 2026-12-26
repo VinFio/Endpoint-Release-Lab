@@ -1,0 +1,21 @@
+{
+  "fixture_purpose": "Intentional failing fixture: broken reference to non-existent risk_id (A0.2)",
+  "expected_error_prefix": "BROKEN_REF",
+  "requirements_doc": {
+    "scoring_model": { "priority_bands": { "P0": { "min": 20, "max": 25 } } },
+    "changes": [{ "id": "CHG-001", "requirement_ids": ["REQ-001"] }],
+    "requirements": [{ "id": "REQ-001", "change_id": "CHG-001", "likelihood": 5, "impact": 5, "score": 25, "priority": "P0" }]
+  },
+  "risks_doc": {
+    "risks": [{ "id": "RSK-001", "requirement_ids": ["REQ-001"], "change_ids": ["CHG-001"], "environment_ids": ["ENV-01"] }]
+  },
+  "environments_doc": {
+    "environments": [{ "id": "ENV-01" }]
+  },
+  "cases_doc": {
+    "cases": [
+      { "id": "TC-001", "requirement_id": "REQ-001", "risk_id": "RSK-999", "environment_ids": ["ENV-01"], "path_type": "positive" },
+      { "id": "TC-002", "requirement_id": "REQ-001", "risk_id": "RSK-001", "environment_ids": ["ENV-01"], "path_type": "failure_path" }
+    ]
+  }
+}

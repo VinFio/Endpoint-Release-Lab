@@ -1,0 +1,142 @@
+{
+  "run_id": "run-rc1-s42-7ededad1",
+  "build": "2.1.0-rc1",
+  "defects": [
+    {
+      "id": "BUG-001",
+      "title": "Windows proxy settings lost during upgrade",
+      "severity": "Critical",
+      "requirement_id": "REQ-003",
+      "risk_id": "RSK-002",
+      "affected_profile": "ENV-02 (Windows 11 Authenticated Proxy), ENV-03 (Windows Server 2022 Restricted)",
+      "impact": "Installer reports exit code 0 while authenticated proxy configuration is dropped after restart, causing HTTP 407 rejection and loss of management check-in within 120 simulated seconds.",
+      "reproduction": "Enroll Windows 11/Server endpoint behind authenticated proxy on 2.0.0 -> deploy 2.1.0-rc1 -> observe exit 0 -> wait up to 120 simulated seconds for heartbeat.",
+      "expected": "Proxy settings retained across upgrade restart; authenticated server heartbeat received within 120 simulated seconds.",
+      "severity_rationale": "Silent loss of remote control breaks recovery on proxy-mediated endpoints (non-waivable Critical).",
+      "status": "open",
+      "run_id": "run-rc1-s42-7ededad1",
+      "build": "2.1.0-rc1",
+      "disposition": "open_release_blocker",
+      "observed": "Installer exit 0; proxy HTTP 407; no signal by 120 s (server received 0 valid heartbeats).",
+      "failed_case_count": 2,
+      "failed_case_ids": [
+        "TC-003",
+        "TC-014"
+      ],
+      "failed_execution_keys": [
+        "ENV-02:upgrade:2.1.0-rc1",
+        "TC-014:ENV-03:upgrade:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-003-42",
+        "corr-tc-014-42"
+      ],
+      "evidence_mode": "local_integration"
+    },
+    {
+      "id": "BUG-002",
+      "title": "Retry after lost registration response assigns duplicate device identity",
+      "severity": "High",
+      "requirement_id": "REQ-002",
+      "risk_id": "RSK-003",
+      "affected_profile": "ENV-01 (Windows 11 Direct \u2014 registration retry path)",
+      "impact": "When HTTP response drops after server persistence, retrying registration creates a second logical endpoint record for the same stable device key.",
+      "reproduction": "POST /register with simulate_lost_response=true -> observe HTTP 504 -> retry with identical stable_device_key -> query SQLite endpoints table.",
+      "expected": "Exactly one logical endpoint record persists; both HTTP attempts remain auditable.",
+      "severity_rationale": "Corrupts targeting, compliance, and licensing integrity (non-waivable High).",
+      "status": "open",
+      "run_id": "run-rc1-s42-7ededad1",
+      "build": "2.1.0-rc1",
+      "disposition": "open_release_blocker",
+      "observed": "2 persistent endpoint record(s) after 2 registration attempts (attempt 1 HTTP 504, retry HTTP 201).",
+      "failed_case_count": 1,
+      "failed_case_ids": [
+        "TC-021"
+      ],
+      "failed_execution_keys": [
+        "TC-021:ENV-01:register:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-021-42"
+      ],
+      "evidence_mode": "local_integration"
+    },
+    {
+      "id": "BUG-003",
+      "title": "Rollback reports success before actual version changes",
+      "severity": "Critical",
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "affected_profile": "Core matrix rollback paths + ENV-04 (Windows Server 2025 Direct)",
+      "impact": "Rollback API returns status 'succeeded' prematurely while observed post-restart agent version and policy remain on 2.1.0-rc1.",
+      "reproduction": "Enroll endpoint on 2.1.0-rc1 -> POST /rollback targeting 2.0.0 -> compare API response with persisted SQLite observed_version.",
+      "expected": "Rollback confirms completion only after observed version 2.0.0, policy rev-1, and timely heartbeat are verified.",
+      "severity_rationale": "False-success recovery removes the team's safety net during incidents (non-waivable Critical).",
+      "status": "open",
+      "run_id": "run-rc1-s42-7ededad1",
+      "build": "2.1.0-rc1",
+      "disposition": "open_release_blocker",
+      "observed": "API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=41.0 s.",
+      "failed_case_count": 8,
+      "failed_case_ids": [
+        "TC-004",
+        "TC-005",
+        "TC-008",
+        "TC-009",
+        "TC-012",
+        "TC-013",
+        "TC-015",
+        "TC-022"
+      ],
+      "failed_execution_keys": [
+        "ENV-01:rollback:2.1.0-rc1",
+        "ENV-02:rollback:2.1.0-rc1",
+        "ENV-05:rollback:2.1.0-rc1",
+        "ENV-06:rollback:2.1.0-rc1",
+        "ENV-07:rollback:2.1.0-rc1",
+        "ENV-08:rollback:2.1.0-rc1",
+        "TC-015:ENV-04:rollback:2.1.0-rc1",
+        "TC-022:ENV-01:rollback:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-004-42",
+        "corr-tc-005-42",
+        "corr-tc-008-42",
+        "corr-tc-009-42",
+        "corr-tc-012-42",
+        "corr-tc-013-42",
+        "corr-tc-015-42",
+        "corr-tc-022-42"
+      ],
+      "evidence_mode": "local_integration"
+    },
+    {
+      "id": "BUG-004",
+      "title": "Post-upgrade inventory refresh misses 15-minute objective",
+      "severity": "Medium",
+      "requirement_id": "REQ-004",
+      "risk_id": "RSK-005",
+      "affected_profile": "ENV-01 (Windows 11 Direct) and upgraded endpoints",
+      "impact": "Inventory revision update lags 1,140 simulated seconds (19 simulated minutes), exceeding the 900-second (15-minute) objective while remaining below the 1,200-second (20-minute) pilot bound.",
+      "reproduction": "Complete upgrade -> inspect inventory_snapshots lag_seconds in SQLite -> compare to 900 s objective.",
+      "expected": "Current inventory revision visible within 900 simulated seconds (15 minutes).",
+      "severity_rationale": "Delayed visibility is bounded and mitigable via direct device state verification before operator actions (Medium \u2014 eligible for time-limited owner exception).",
+      "status": "open",
+      "run_id": "run-rc1-s42-7ededad1",
+      "build": "2.1.0-rc1",
+      "disposition": "open_accepted_exception_candidate",
+      "observed": "Inventory revision 'inv-2.1.0-rc1' observed with 1140.0 s lag (19.0 simulated min vs 15 min objective).",
+      "failed_case_count": 1,
+      "failed_case_ids": [
+        "TC-024"
+      ],
+      "failed_execution_keys": [
+        "TC-024:ENV-01:inventory:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-024-42"
+      ],
+      "evidence_mode": "local_integration"
+    }
+  ]
+}

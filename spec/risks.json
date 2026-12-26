@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "SPEC-RISK-001",
+  "risks": [
+    {
+      "id": "RSK-001",
+      "title": "Upgrade corruption or partial migration",
+      "requirement_ids": ["REQ-001"],
+      "change_ids": ["CHG-001"],
+      "environment_ids": ["ENV-01", "ENV-02", "ENV-03", "ENV-04", "ENV-05", "ENV-06", "ENV-07", "ENV-08"],
+      "impact_summary": "Installer crash, disk shortage, or invalid package leaves agent broken or mismatched.",
+      "mitigation": "Atomic staging, pre-flight disk/signature checks, and independent post-restart verification.",
+      "owner": "ROLE-ENG-LEAD"
+    },
+    {
+      "id": "RSK-002",
+      "title": "Silent proxy disconnect after upgrade",
+      "requirement_ids": ["REQ-003"],
+      "change_ids": ["CHG-002"],
+      "environment_ids": ["ENV-02", "ENV-03", "ENV-06", "ENV-08"],
+      "impact_summary": "Installer returns exit code 0 while authenticated proxy configuration is dropped, causing HTTP 407 and loss of management check-in within 120 seconds.",
+      "mitigation": "Persist encrypted proxy settings outside replaced binary directory; verify authenticated check-in before reporting healthy.",
+      "owner": "ROLE-ENG-LEAD"
+    },
+    {
+      "id": "RSK-003",
+      "title": "Duplicate logical device identity on retry",
+      "requirement_ids": ["REQ-002"],
+      "change_ids": ["CHG-001"],
+      "environment_ids": ["ENV-01", "ENV-02", "ENV-05"],
+      "impact_summary": "Dropped HTTP response causes client retry to create a second endpoint ID for the same physical/stable device.",
+      "mitigation": "Enforce idempotency key derived from stable hardware/agent fingerprint on registration endpoint.",
+      "owner": "ROLE-ENG-LEAD"
+    },
+    {
+      "id": "RSK-004",
+      "title": "False-success or incomplete rollback",
+      "requirement_ids": ["REQ-006"],
+      "change_ids": ["CHG-005"],
+      "environment_ids": ["ENV-01", "ENV-02", "ENV-03", "ENV-04", "ENV-05", "ENV-06", "ENV-07", "ENV-08"],
+      "impact_summary": "Rollback API reports success before agent binary, policy revision, and connectivity actually revert to 2.0.0.",
+      "mitigation": "Compute rollback completion strictly from post-restart server-verified version, policy, and heartbeat.",
+      "owner": "ROLE-ENG-LEAD"
+    },
+    {
+      "id": "RSK-005",
+      "title": "Stale inventory misleading operators",
+      "requirement_ids": ["REQ-004"],
+      "change_ids": ["CHG-003"],
+      "environment_ids": ["ENV-01", "ENV-02", "ENV-05", "ENV-07"],
+      "impact_summary": "Post-upgrade inventory revision lags beyond the 15-minute objective, causing decisions based on outdated asset state.",
+      "mitigation": "Bounded pilot exception with direct device verification and hard 20-minute stop threshold.",
+      "owner": "ROLE-OPS-LEAD"
+    },
+    {
+      "id": "RSK-006",
+      "title": "Unreported policy drift after reconnect",
+      "requirement_ids": ["REQ-005"],
+      "change_ids": ["CHG-004"],
+      "environment_ids": ["ENV-01", "ENV-02", "ENV-05", "ENV-06", "ENV-07", "ENV-08"],
+      "impact_summary": "Endpoint runs outdated policy revision silently without alerting management service.",
+      "mitigation": "Compare desired vs reported policy revision on every check-in and emit drift telemetry.",
+      "owner": "ROLE-QA-LEAD"
+    },
+    {
+      "id": "RSK-007",
+      "title": "Console masking missing or stale evidence",
+      "requirement_ids": ["REQ-007"],
+      "change_ids": ["CHG-006"],
+      "environment_ids": ["ENV-01"],
+      "impact_summary": "Decision-maker views stale cached results or conflates missing measurements with passes.",
+      "mitigation": "Explicit stale/unavailable states, open-ended no-signal chart rendering, and immutable run manifests.",
+      "owner": "ROLE-QA-LEAD"
+    },
+    {
+      "id": "RSK-008",
+      "title": "Incomplete test matrix or evidence gap",
+      "requirement_ids": ["REQ-001", "REQ-003", "REQ-006"],
+      "change_ids": ["CHG-001", "CHG-002", "CHG-005"],
+      "environment_ids": ["ENV-01", "ENV-02", "ENV-05", "ENV-06", "ENV-07", "ENV-08"],
+      "impact_summary": "Missing or duplicate matrix observation keys hide untested OS/network/operation combinations.",
+      "mitigation": "Strict 12-key uniqueness validator and explicit separation of collector evidence gaps from product failures.",
+      "owner": "ROLE-QA-LEAD"
+    }
+  ]
+}

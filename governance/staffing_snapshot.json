@@ -1,0 +1,89 @@
+{
+  "schema_version": "5.0",
+  "source_workbook": "capacity_plan.xlsx",
+  "source_workbook_sha256": "abedabf06efa5b89ff0895ebe750966e78b0c1d2e013baac3e1916cdfa385aa3",
+  "assignment_fingerprint": "0e8a860ab88d96a62ce489242cf0233ea39a316c1e3f761018f00aac5bede378",
+  "scenario_inputs": {
+    "stf08_day2_absent": 1,
+    "stf17_day2_absent": 0,
+    "rc1_delay_hours": 4.0,
+    "rc2_available": true,
+    "rc2_delivery_day": 5,
+    "rc2_delivery_start": 9.0,
+    "workday_start_h": 9.0,
+    "workday_end_h": 19.0
+  },
+  "total_absent_person_days": 1,
+  "headcount": 19,
+  "baseline_capacity_hours": 570,
+  "planned_effort_hours": 452,
+  "baseline_headroom_hours": 118,
+  "one_day_absence_capacity_hours": 564,
+  "revised_capacity_hours": 564,
+  "aggregate_margin_hours": 112,
+  "technical_available_hours": 114,
+  "technical_required_hours": 184,
+  "technical_shortfall_hours": 70,
+  "feasible_days_1_5_hours": 382,
+  "deferred_days_6_8_hours": 70,
+  "uncovered_days_1_5_hours": 0,
+  "uncovered_active_hours": 0,
+  "invalid_recovery_hours": 0,
+  "outstanding_recovery_hours": 70,
+  "recovery_capacity_hours": 72,
+  "recovery_confirmed": true,
+  "reconciliation_variance_hours": 0,
+  "active_conflicts": 0,
+  "recovery_conflicts": 0,
+  "booking_conflicts": 0,
+  "invalid_active_task_ids": [],
+  "invalid_recovery_task_ids": [],
+  "staffing_status": "HOLD (Staffing Shortfall)",
+  "staffing_headline": "Operational staffing forecast: HOLD (Staffing Shortfall) (-70 h technical balance)",
+  "earliest_full_scope_date": "Day 8 (Week 2, scheduled)",
+  "recovery_basis": "4 named qualified technical testers \u00d7 6 h/day across Days 6\u20138 (max 72 h; assumes zero Week 2 absences).",
+  "by_skill": {
+    "lead": {
+      "available": 90,
+      "required": 56,
+      "balance": 34,
+      "feasible": 56,
+      "deferred": 0,
+      "uncovered": 0
+    },
+    "functional": {
+      "available": 240,
+      "required": 172,
+      "balance": 68,
+      "feasible": 172,
+      "deferred": 0,
+      "uncovered": 0
+    },
+    "technical": {
+      "available": 114,
+      "required": 184,
+      "balance": -70,
+      "feasible": 114,
+      "deferred": 70,
+      "uncovered": 0
+    },
+    "testops": {
+      "available": 60,
+      "required": 40,
+      "balance": 20,
+      "feasible": 40,
+      "deferred": 0,
+      "uncovered": 0
+    },
+    "automation": {
+      "available": 60,
+      "required": 0,
+      "balance": 60,
+      "feasible": 0,
+      "deferred": 0,
+      "uncovered": 0
+    }
+  },
+  "separation_note": "Simulated technical lab pilot eligibility does NOT certify full 5-day manual staffing readiness.",
+  "calculation_engine": "Microsoft Excel 16.0 COM"
+}

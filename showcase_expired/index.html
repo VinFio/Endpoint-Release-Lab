@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Endpoint QA · Release Readiness Briefing</title>
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.view-nav-bar, #loading-state { display: none !important; }</style></noscript>
+</head>
+<body data-stage="0">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 23 14 7l13 16Z" fill="none" stroke="#77d8bc" stroke-width="2"/>
+          <g fill="#eafff8"><circle cx="4" cy="23" r="3.4"/><circle cx="14" cy="7" r="3.4"/><circle cx="27" cy="23" r="3.4"/></g>
+        </svg>
+        <span>Endpoint QA<span class="brand-sub">/ Release Readiness Briefing</span></span>
+      </div>
+      <div class="disclosure-pill" id="disclosure-pill">Simulated local lab · Fictional scenario · A8.2 VM validation deferred</div>
+    </div>
+  </header>
+
+  <nav class="view-nav-bar" aria-label="Dashboard views">
+    <div class="wrap view-nav-inner">
+      <div class="view-tabs" role="tablist" aria-label="Release views">
+        <button class="view-tab" role="tab" id="tab-brief" aria-selected="true" aria-controls="view-brief" data-view="brief">Executive brief</button>
+        <button class="view-tab" role="tab" id="tab-changes" aria-selected="false" aria-controls="view-changes" data-view="changes">What changed</button>
+        <button class="view-tab" role="tab" id="tab-coverage" aria-selected="false" aria-controls="view-coverage" data-view="coverage">Coverage</button>
+        <button class="view-tab" role="tab" id="tab-leadership" aria-selected="false" aria-controls="view-leadership" data-view="leadership">Quality leadership</button>
+        <button class="view-tab" role="tab" id="tab-evidence" aria-selected="false" aria-controls="view-evidence" data-view="evidence">Evidence</button>
+      </div>
+      <div class="pinned-gate" id="pinned-gate" aria-live="polite">
+        <span>Official gate:</span>
+        <strong id="pinned-badge">LOADING</strong>
+        <span id="pinned-build"></span>
+      </div>
+    </div>
+  </nav>
+
+  <div id="tour-crumb" class="tour-crumb hidden" role="region" aria-label="Active guided route navigation">
+    <div class="wrap tour-crumb-inner">
+      <span id="tour-crumb-label"></span>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-crumb-back">← Previous step</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-crumb-next">Next step →</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-crumb-brief">Route overview</button>
+        <button type="button" class="btn btn-link btn-sm" id="btn-crumb-exit">Exit tour</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <noscript>
+      <section class="panel panel-pad" style="margin-top:24px;" aria-label="JavaScript disabled fallback">
+        <h2>JavaScript is disabled in this browser</h2>
+        <p style="margin-top:6px;">The interactive dashboard requires local JavaScript. Use the self-contained summaries below to inspect the release decision without scripts.</p>
+        <div class="btn-row" style="margin-top:12px;">
+          <a class="btn btn-primary" href="static_summary.html">Open static accessible summary (no JavaScript)</a>
+          <a class="btn btn-secondary" href="print_summary.html">Open 1-page print summary (requires JavaScript)</a>
+        </div>
+      </section>
+    </noscript>
+    <div id="loading-state" class="panel panel-pad" style="margin-top:24px;">
+      <p>Loading immutable release assessment evidence…</p>
+    </div>
+
+    <div id="error-state" class="state-banner hidden" role="alert">
+      <h2>Assessment evidence unavailable</h2>
+      <p id="error-message">The precomputed release assessment bundle could not be loaded or is corrupted. Stale success states are hidden.</p>
+      <p class="muted" style="margin-top:10px;">Run <code>python -m lab demo --seed 42</code> from the project root to regenerate immutable runs and the offline showcase bundle, then reload this page.</p>
+    </div>
+
+    <div id="stale-banner" class="stale-banner hidden" role="status"></div>
+
+    <!-- VIEW 1: EXECUTIVE BRIEF -->
+    <section id="view-brief" role="tabpanel" aria-labelledby="tab-brief" class="hidden">
+      <div class="stage-bar">
+        <h1>Can we safely start the rollout?</h1>
+        <div class="stage-controls" role="group" aria-label="Review stage">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">1. First build (RC1)</button>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">2. Retest (RC2)</button>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">3. Risk review (RC2)</button>
+        </div>
+      </div>
+
+      <!-- CLIENT BRIEF: decision, impact, RC1->RC2 delta, next action + 3 separate decision tracks -->
+      <section id="client-brief" class="client-brief" aria-label="Client decision brief">
+        <div class="brief-grid">
+          <div class="brief-cell" data-brief="decision">
+            <span class="over">Decision</span>
+            <div class="brief-val" id="brief-decision-text">Loading decision…</div>
+          </div>
+          <div class="brief-cell" data-brief="impact">
+            <span class="over">User impact</span>
+            <div class="brief-val" id="brief-impact-text">Loading impact…</div>
+          </div>
+          <div class="brief-cell" data-brief="delta">
+            <span class="over">RC1 → RC2 delta</span>
+            <div class="brief-val" id="brief-delta-text">Loading comparison…</div>
+          </div>
+          <div class="brief-cell" data-brief="next">
+            <span class="over">Next action &amp; owner</span>
+            <div class="brief-val" id="brief-next-text">Loading next action…</div>
+          </div>
+        </div>
+
+        <div class="track-grid" aria-label="Separate decision tracks">
+          <article class="track-card track-qa" data-track="qa">
+            <div class="track-head">
+              <span class="over">Lab QA gate</span>
+              <span class="badge" id="track-qa-badge">LOADING</span>
+            </div>
+            <p class="track-copy" id="track-qa-text">Loading simulated lab gate status…</p>
+          </article>
+          <article class="track-card track-pilot" data-track="pilot">
+            <div class="track-head">
+              <span class="over">Proposed pilot</span>
+              <span class="badge badge-neutral" id="track-pilot-badge">NOT STARTED</span>
+            </div>
+            <p class="track-copy" id="track-pilot-text">Proposed 1% (100 devices), 60-minute observation with immediate stop rules and separate expansion review. 10,000-device fleet is context only — no fleet-wide inference.</p>
+          </article>
+          <article class="track-card track-staffing" data-track="staffing">
+            <div class="track-head">
+              <span class="over">Operational staffing</span>
+              <span class="badge badge-hold" id="track-staffing-badge">HOLD</span>
+            </div>
+            <p class="track-copy" id="track-staffing-text">Loading staffing forecast…</p>
+          </article>
+        </div>
+      </section>
+
+      <article class="hero" aria-label="Release recommendation">
+        <div class="hero-story" aria-live="polite">
+          <div>
+            <div class="meta-row">
+              <span class="badge" id="hero-badge"></span>
+              <span class="muted" id="hero-build"></span>
+              <span class="muted" id="hero-date"></span>
+            </div>
+            <h2 id="hero-headline"></h2>
+            <p class="copy" id="hero-reason"></p>
+          </div>
+          <div class="next-box">
+            <span class="over" id="hero-owner"></span>
+            <p id="hero-action"></p>
+          </div>
+        </div>
+
+        <div class="hero-graphic">
+          <div>
+            <div class="chart-head">
+              <span class="over">Windows 11 · Authenticated proxy (ENV-02)</span>
+              <span class="muted">Simulated clock · 120 s limit</span>
+            </div>
+            <h3 class="chart-title">Did the device check back in after upgrade?</h3>
+          </div>
+
+          <svg class="chart" id="checkin-svg" role="img" aria-labelledby="svg-title svg-desc" viewBox="0 0 495 156">
+            <title id="svg-title">First valid check-in after upgrade</title>
+            <desc id="svg-desc"></desc>
+            <g fill="#415e67" font-size="12.5" font-family="Segoe UI, Arial, sans-serif">
+              <text x="15" y="22">Install complete</text>
+              <text x="479" y="22" text-anchor="end">120 s deadline</text>
+              <text x="15" y="144">0 s</text>
+              <text x="247" y="144" text-anchor="middle">60 s</text>
+              <text x="479" y="144" text-anchor="end">120 s</text>
+            </g>
+            <path d="M15 36V122M247 36V122" stroke="#c6d5d2"/>
+            <path d="M479 36V122" stroke="#4b6a71" stroke-dasharray="4 4"/>
+            <path d="M15 90H479" stroke="#cadad6" stroke-width="5"/>
+            <g id="svg-miss">
+              <path d="M15 90H479" stroke="#9e351e" stroke-width="4" stroke-dasharray="7 6"/>
+              <circle cx="479" cy="90" fill="#edf3f1" stroke="#9e351e" stroke-width="3" r="7"/>
+              <text x="472" y="64" text-anchor="end" fill="#9e351e" font-weight="700" font-size="17" font-family="Segoe UI, Arial, sans-serif">No signal by 120 s</text>
+            </g>
+            <g id="svg-ok" visibility="hidden">
+              <path id="svg-ok-line" d="M15 90H189" stroke="#076354" stroke-width="5"/>
+              <circle id="svg-ok-dot" cx="189" cy="90" fill="#076354" stroke="#ffffff" stroke-width="3" r="9"/>
+              <text id="svg-ok-label" x="189" y="64" text-anchor="middle" fill="#076354" font-weight="700" font-size="17" font-family="Segoe UI, Arial, sans-serif"></text>
+            </g>
+            <circle cx="15" cy="90" fill="#153b4a" r="7"/>
+          </svg>
+          <p class="chart-caption" id="hero-caption"></p>
+        </div>
+      </article>
+
+      <div class="metrics-strip" id="hero-metrics" aria-label="Official run metrics"></div>
+
+      <!-- GUIDED EXPLORATION: 2 / 10 / 20 min keyboard-accessible routes -->
+      <section class="tour-bar panel" id="tour-bar" aria-label="Guided exploration routes">
+        <div class="tour-bar-top">
+          <div>
+            <span class="over">Guided exploration</span>
+            <p class="muted">Choose a reading route tailored to your role. Each route supports backtracking, jumping directly to evidence, and exiting at any time.</p>
+          </div>
+          <div class="tour-triggers" role="group" aria-label="Select reading duration">
+            <button type="button" class="tour-trigger" data-tour="2" aria-controls="tour-route-2" aria-expanded="false">2 min · Executive</button>
+            <button type="button" class="tour-trigger" data-tour="10" aria-controls="tour-route-10" aria-expanded="false">10 min · QA manager</button>
+            <button type="button" class="tour-trigger" data-tour="20" aria-controls="tour-route-20" aria-expanded="false">20 min · Engineer</button>
+          </div>
+        </div>
+        <div id="tour-route-2" class="tour-route hidden" role="region" aria-label="2-minute executive reading route"></div>
+        <div id="tour-route-10" class="tour-route hidden" role="region" aria-label="10-minute QA manager reading route"></div>
+        <div id="tour-route-20" class="tour-route hidden" role="region" aria-label="20-minute engineer reading route"></div>
+      </section>
+
+      <div class="tour-actions">
+        <span class="muted" id="tour-counter"></span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-tour-back">← Back</button>
+          <button type="button" class="btn btn-link" id="btn-tour-reset">Reset</button>
+          <button type="button" class="btn btn-primary" id="btn-tour-next"></button>
+          <a class="btn btn-secondary" href="print_summary.html" target="_blank" rel="noopener">Print 1-page summary</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <details class="disclosure" id="hero-why">
+          <summary id="hero-why-summary">Why did this decision happen?</summary>
+          <p id="hero-why-detail"></p>
+          <p class="muted" style="margin-top:8px;">
+            <strong>Scope guard:</strong> 10,000 endpoints is fictional business context only. A failure in one simulated profile does not estimate fleet exposure.
+            <strong>Evidence:</strong> <code>local_integration</code> with simulated <code>device</code>, <code>clock</code>, <code>network</code>, and <code>organization</code>.
+            <strong>Pending checks:</strong> A6.5 human comprehension test (PENDING REVIEW) · A8.2 real VM validation (DEFERRED — NOT EXECUTED).
+          </p>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-secondary" id="btn-jump-evidence">Inspect requirement → defect → RCA → retest</button>
+            <button type="button" class="btn btn-secondary" id="btn-jump-changes">Compare RC1 vs RC2 side by side</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- VIEW 2: WHAT CHANGED -->
+    <section id="view-changes" role="tabpanel" aria-labelledby="tab-changes" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>What changed between RC1 and RC2?</h2>
+          <p class="muted">Matched checks evaluated by independent oracles against SQLite receipts. Same test suite, zero altered expectations.</p>
+        </div>
+        <div class="seg-group" role="group" aria-label="RC2 risk review toggle">
+          <button type="button" class="seg-btn" data-rc2-mode="before" aria-pressed="false">Before risk review</button>
+          <button type="button" class="seg-btn" data-rc2-mode="after" aria-pressed="true">After risk review</button>
+        </div>
+      </div>
+
+      <div class="panel panel-pad delta-strip" id="changes-delta-strip"></div>
+
+      <div class="panel table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Business check</th>
+              <th>Case ID</th>
+              <th>First build · 2.1.0-rc1</th>
+              <th>Retest · 2.1.0-rc2</th>
+              <th>Evidence action</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel panel-pad" id="rc2-review-explainer"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Independent legacy compatibility fixtures</h2>
+          <p class="muted">Preserved separately from the BUG-001 Windows proxy-loss scenario (never plotted on the no-signal timeline and excluded from the 29-check gate).</p>
+        </div>
+      </div>
+      <div class="panel table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fixture ID</th>
+              <th>Case</th>
+              <th>Recorded check-in</th>
+              <th>Deadline</th>
+              <th>Outcome</th>
+              <th>Evidence mode</th>
+            </tr>
+          </thead>
+          <tbody id="compat-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COVERAGE -->
+    <section id="view-coverage" role="tabpanel" aria-labelledby="tab-coverage" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>Where is the risk?</h2>
+          <p class="muted">Executed counts are distinct from passed counts. The 29-check business + UI gate excludes 3 rule-engine unit checks and 2 compatibility fixtures. Filtering never alters the pinned official gate.</p>
+        </div>
+        <span class="muted" id="filtered-count-label"></span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-pad" style="padding-bottom:10px;">
+          <h3>Risk coverage summary (<span id="risk-build-label">2.1.0-rc1</span>)</h3>
+          <p class="muted">Maps every release risk (RSK-001 through RSK-008) to its linked 29-check gate cases and outcomes. Unit checks and fixtures are shown separately outside the gate.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="risk-coverage">
+            <thead>
+              <tr>
+                <th>Risk &amp; owner</th>
+                <th>Linked gate cases (29-check gate)</th>
+                <th>Executed vs passed</th>
+                <th>Outside gate (unit / fixtures)</th>
+                <th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="risk-coverage-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="cell-drawer" class="drawer-card hidden" aria-live="polite"></div>
+
+      <div class="panel">
+        <div class="filter-bar">
+          <label class="filter-field">Build
+            <select id="flt-build">
+              <option value="rc1">2.1.0-rc1 (Faulty)</option>
+              <option value="rc2">2.1.0-rc2 (Retest)</option>
+              <option value="baseline">2.0.0 (Baseline)</option>
+            </select>
+          </label>
+          <label class="filter-field">OS Family
+            <select id="flt-os">
+              <option value="all">All OS families</option>
+              <option value="windows">Windows 11</option>
+              <option value="windows_server">Windows Server</option>
+              <option value="linux">Ubuntu 24.04</option>
+              <option value="macos">macOS</option>
+            </select>
+          </label>
+          <label class="filter-field">Network
+            <select id="flt-net">
+              <option value="all">All networks</option>
+              <option value="direct">Direct</option>
+              <option value="proxy">Authenticated proxy</option>
+              <option value="restricted_proxy">Restricted proxy</option>
+            </select>
+          </label>
+          <label class="filter-field">Operation
+            <select id="flt-op">
+              <option value="all">All operations</option>
+              <option value="upgrade">Upgrade</option>
+              <option value="rollback">Rollback</option>
+              <option value="register">Registration</option>
+              <option value="policy">Policy</option>
+              <option value="inventory">Inventory</option>
+              <option value="compat_fixture">Compat fixture</option>
+              <option value="baseline">Baseline</option>
+              <option value="console">Console</option>
+            </select>
+          </label>
+          <label class="filter-field">Classification
+            <select id="flt-cls">
+              <option value="all">All classifications</option>
+              <option value="business_acceptance">Business acceptance</option>
+              <option value="ui_automation">UI automation</option>
+              <option value="rule_engine_unit">Rule-engine unit</option>
+              <option value="compatibility_fixture">Compatibility fixture</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-secondary" id="btn-clear-filters">Clear filters</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Case / Key</th>
+                <th>Profile</th>
+                <th>Op</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="coverage-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUALITY LEADERSHIP -->
+    <section id="view-leadership" role="tabpanel" aria-labelledby="tab-leadership" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>How was the 5-day deadline managed?</h2>
+          <p class="muted">Fictional staffing and scenario plan — separate from automated lab execution runtime.</p>
+        </div>
+      </div>
+
+      <div class="metrics-strip" id="gov-metrics"></div>
+
+      <div class="split-2" style="margin-top:16px;">
+        <div class="panel table-scroll">
+          <div class="panel-pad" style="padding-bottom:10px;">
+            <h3>Baseline effort breakdown (452 person-hours)</h3>
+            <p class="muted">Meetings already excluded from 6 net productive hours/day. Lead hours counted once.</p>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Planning item</th><th>Hours</th><th>Squad</th><th>Skill</th></tr></thead>
+            <tbody id="work-items-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="stack-col">
+          <div class="panel panel-pad">
+            <h3 id="staffing-heading">Operational staffing forecast: loading…</h3>
+            <div id="staffing-summary">
+              <p style="margin-top:10px;">Loading reconciled capacity snapshot from <code>governance/staffing_snapshot.json</code>…</p>
+            </div>
+            <p class="muted" style="margin-top:10px;"><strong>Strict separation:</strong> Technical lab pilot eligibility (simulated) does NOT certify full 5-day manual staffing readiness.</p>
+            <p class="muted" id="workbook-source-caption" style="margin-top:8px;">Source: <code>governance/capacity_plan.xlsx</code> (13 sheets, Excel 16.0 COM verified, 0 macros, 0 external links).</p>
+            <details class="disclosure" style="padding:12px 0 0;margin-top:14px;">
+              <summary>Glossary of QA governance terms</summary>
+              <ul>
+                <li><strong>P0 requirement:</strong> Mandatory release gate (20–25 risk score). Cannot be waived.</li>
+                <li><strong>Limited pilot vs general rollout:</strong> A 1% (100-device) monitored 60-minute pilot validates bounded risk under stop rules; general rollout requires a separate decision.</li>
+                <li><strong>Evidence gap vs product failure:</strong> A stopped collector creates a measurement gap (blocked); a confirmed HTTP 407 timeout is a product failure.</li>
+              </ul>
+            </details>
+          </div>
+
+          <section class="panel panel-pad preview-panel" id="staffing-preview-panel" aria-labelledby="staffing-preview-title">
+            <div class="meta-row" style="justify-content:space-between;">
+              <div>
+                <span class="over">Interactive what-if preview</span>
+                <h3 id="staffing-preview-title" style="margin-top:2px;">Simulate technical QA absence</h3>
+              </div>
+              <span class="badge badge-neutral">Preview only</span>
+            </div>
+            <p class="muted" style="margin-top:6px;">Adjust absent person-days to see capacity impact. This preview does <strong>not</strong> change the official forecast above, the Excel workbook, or the QA gate verdict.</p>
+            <label class="filter-field" for="absence-days" style="margin-top:10px;max-width:260px;">
+              Absent technical person-days
+              <select id="absence-days">
+                <option value="0">0 absent days (full baseline)</option>
+                <option value="1" selected>1 absent day (official default)</option>
+                <option value="2">2 absent days (stressed)</option>
+              </select>
+            </label>
+            <div id="staffing-preview" class="preview-output" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Day 1–5 scripted events &amp; decisions</h2>
+      </div>
+      <div class="day-list" id="day-events-list"></div>
+    </section>
+
+    <!-- VIEW 5: EVIDENCE -->
+    <section id="view-evidence" role="tabpanel" aria-labelledby="tab-evidence" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>Can I verify the conclusion?</h2>
+          <p class="muted">Follow the recommendation forward or backward through immutable lab evidence, defects, RCAs, exceptions, and retests.</p>
+        </div>
+      </div>
+
+      <div class="panel panel-pad">
+        <div class="meta-row" style="justify-content:space-between;">
+          <h3>End-to-end traceability chain (REQ-003 ↔ Limited pilot)</h3>
+          <span class="muted">Click any step to inspect exact evidence</span>
+        </div>
+        <div class="trace-chain" id="trace-chain"></div>
+        <div class="drawer-card" id="trace-detail" style="margin-top:14px;margin-bottom:0;"></div>
+      </div>
+
+      <section class="panel panel-pad exception-panel" id="exception-detail" aria-label="Risk exception details"></section>
+
+      <div class="split-2">
+        <section class="panel panel-pad" id="defects-detail" aria-labelledby="defects-detail-heading">
+          <h3 id="defects-detail-heading">Confirmed RC1 defects (unique issues)</h3>
+          <p class="muted" style="margin-bottom:10px;">Unique issues are tracked separately from failed check counts. Accepting BUG-004 never flips its test to passed.</p>
+          <div id="defects-list"></div>
+        </section>
+        <section class="panel panel-pad" id="rcas-detail" aria-labelledby="rcas-detail-heading">
+          <h3 id="rcas-detail-heading">Root-cause analyses (with rejected hypotheses)</h3>
+          <div id="rcas-list"></div>
+        </section>
+      </div>
+
+      <div class="panel panel-pad">
+        <div class="meta-row" style="justify-content:space-between;margin-bottom:10px;">
+          <h3>Sanitized event log preview (RC1)</h3>
+          <span class="muted" id="event-count-label"></span>
+        </div>
+        <div class="event-log" id="event-log" aria-label="Sanitized RC1 events"></div>
+        <div class="btn-row" id="artifact-links" style="margin-top:14px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div>
+      <strong>Fictional local QA demonstration.</strong> Simulated device, clock, network, and organization inputs.
+      A6.5 human comprehension test: PENDING REVIEW. A8.2 real VM validation: DEFERRED — NOT EXECUTED.
+      Built with AI assistance under human-directed QA architecture.
+    </div>
+    <div>Read-only briefing · Cannot authorize or start any deployment · <a href="static_summary.html">Static accessible summary</a> · <a href="print_summary.html">Print 1-page summary</a></div>
+  </footer>
+
+  <!-- Offline fallback data for direct file:// opening; HTTP mode fetches /api/showcase/bundle first -->
+  <script src="data/showcase_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

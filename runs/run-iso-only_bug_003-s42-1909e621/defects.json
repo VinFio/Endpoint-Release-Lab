@@ -1,0 +1,55 @@
+{
+  "run_id": "run-iso-only_bug_003-s42-1909e621",
+  "build": "2.1.0-rc1",
+  "defects": [
+    {
+      "id": "BUG-003",
+      "title": "Rollback reports success before actual version changes",
+      "severity": "Critical",
+      "requirement_id": "REQ-006",
+      "risk_id": "RSK-004",
+      "affected_profile": "Core matrix rollback paths + ENV-04 (Windows Server 2025 Direct)",
+      "impact": "Rollback API returns status 'succeeded' prematurely while observed post-restart agent version and policy remain on 2.1.0-rc1.",
+      "reproduction": "Enroll endpoint on 2.1.0-rc1 -> POST /rollback targeting 2.0.0 -> compare API response with persisted SQLite observed_version.",
+      "expected": "Rollback confirms completion only after observed version 2.0.0, policy rev-1, and timely heartbeat are verified.",
+      "severity_rationale": "False-success recovery removes the team's safety net during incidents (non-waivable Critical).",
+      "status": "open",
+      "run_id": "run-iso-only_bug_003-s42-1909e621",
+      "build": "2.1.0-rc1",
+      "disposition": "open_release_blocker",
+      "observed": "API reported 'succeeded', observed version='2.1.0-rc1', policy='rev-2', check-in=41.0 s.",
+      "failed_case_count": 8,
+      "failed_case_ids": [
+        "TC-004",
+        "TC-005",
+        "TC-008",
+        "TC-009",
+        "TC-012",
+        "TC-013",
+        "TC-015",
+        "TC-022"
+      ],
+      "failed_execution_keys": [
+        "ENV-01:rollback:2.1.0-rc1",
+        "ENV-02:rollback:2.1.0-rc1",
+        "ENV-05:rollback:2.1.0-rc1",
+        "ENV-06:rollback:2.1.0-rc1",
+        "ENV-07:rollback:2.1.0-rc1",
+        "ENV-08:rollback:2.1.0-rc1",
+        "TC-015:ENV-04:rollback:2.1.0-rc1",
+        "TC-022:ENV-01:rollback:2.1.0-rc1"
+      ],
+      "correlation_ids": [
+        "corr-tc-004-42",
+        "corr-tc-005-42",
+        "corr-tc-008-42",
+        "corr-tc-009-42",
+        "corr-tc-012-42",
+        "corr-tc-013-42",
+        "corr-tc-015-42",
+        "corr-tc-022-42"
+      ],
+      "evidence_mode": "local_integration"
+    }
+  ]
+}

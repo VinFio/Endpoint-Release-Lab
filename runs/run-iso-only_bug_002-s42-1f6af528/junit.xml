@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="EndpointReleaseLab.2.1.0-rc1.only_bug_002" tests="34" failures="1" skipped="0" errors="0">
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-001 Clean baseline installation and registration" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-002 Windows 11 direct upgrade preserves identity and connectivity" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.proxy" name="TC-003 Windows 11 authenticated proxy upgrade preserves proxy and checks in within 120 s" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-004 Windows 11 direct rollback restores 2.0.0, policy, and check-in" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.proxy" name="TC-005 Windows 11 proxy rollback restores 2.0.0, proxy settings, and check-in" />
+  <testcase classname="2.1.0-rc1.business_acceptance.linux.direct" name="TC-006 Ubuntu 24.04 direct upgrade and policy sync" />
+  <testcase classname="2.1.0-rc1.business_acceptance.linux.proxy" name="TC-007 Ubuntu 24.04 proxy upgrade and reconnect" />
+  <testcase classname="2.1.0-rc1.business_acceptance.linux.direct" name="TC-008 Ubuntu 24.04 direct rollback restores 2.0.0 and policy" />
+  <testcase classname="2.1.0-rc1.business_acceptance.linux.proxy" name="TC-009 Ubuntu 24.04 proxy rollback restores 2.0.0 and connectivity" />
+  <testcase classname="2.1.0-rc1.business_acceptance.macos.direct" name="TC-010 macOS direct upgrade and policy sync" />
+  <testcase classname="2.1.0-rc1.business_acceptance.macos.proxy" name="TC-011 macOS proxy upgrade and reconnect" />
+  <testcase classname="2.1.0-rc1.business_acceptance.macos.direct" name="TC-012 macOS direct rollback restores 2.0.0 and policy" />
+  <testcase classname="2.1.0-rc1.business_acceptance.macos.proxy" name="TC-013 macOS proxy rollback restores 2.0.0 and connectivity" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows_server.restricted_proxy" name="TC-014 Windows Server 2022 restricted proxy upgrade recovery" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows_server.direct" name="TC-015 Windows Server 2025 direct upgrade and rollback recovery" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-016 Transient network interruption recovers before deadline" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-017 Insufficient disk space aborts upgrade safely" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-018 Invalid synthetic package signature rejected without partial state" />
+  <testcase classname="2.1.0-rc1.business_acceptance.linux.direct" name="TC-019 Agent restart after upgrade preserves state and check-in" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-020 Backend timeout during heartbeat enters retry then recovers" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-021 Lost registration response retry keeps one logical endpoint">
+    <failure type="BUG-002" message="2 persistent endpoint record(s) after 2 registration attempts (attempt 1 HTTP 504, retry HTTP 201).">Expected: Exactly one logical device record persists in SQLite; both HTTP attempts remain auditable
+Actual: 2 persistent endpoint record(s) after 2 registration attempts (attempt 1 HTTP 504, retry HTTP 201).</failure>
+  </testcase>
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-022 Automatic rollback triggers on failed post-upgrade health check" />
+  <testcase classname="2.1.0-rc1.business_acceptance.linux.direct" name="TC-023 Policy drift detected and surfaced after mismatch" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-024 Post-upgrade inventory revision meets 15-minute freshness objective" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-025 Pending OS reboot holds upgrade state safely without false healthy" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-026 Repeated deployment request executes upgrade only once" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.direct" name="TC-027 Inconsistent reported vs installer status fails health oracle" />
+  <testcase classname="2.1.0-rc1.business_acceptance.windows.proxy" name="TC-028 Interrupted rollback requires recovery instead of false success" />
+  <testcase classname="2.1.0-rc1.rule_engine_unit.windows.proxy" name="TC-029 Check-in deadline boundary: exactly 120 seconds passes" />
+  <testcase classname="2.1.0-rc1.rule_engine_unit.windows.proxy" name="TC-030 Check-in deadline boundary: 121 seconds fails as product timeout" />
+  <testcase classname="2.1.0-rc1.rule_engine_unit.windows.direct" name="TC-031 Stopped collector creates evidence gap distinct from product timeout" />
+  <testcase classname="2.1.0-rc1.ui_automation.windows.direct" name="TC-032 Console surfaces verified state and flags stale data" />
+  <testcase classname="2.1.0-rc1.compatibility_fixture.windows.proxy" name="TC-033 Legacy compatibility fixture: 186 s late check-in fails" />
+  <testcase classname="2.1.0-rc1.compatibility_fixture.windows.proxy" name="TC-034 Legacy compatibility fixture: 52 s timely retest passes" />
+</testsuite>

@@ -1,0 +1,79 @@
+{
+  "schema_version": "4.0",
+  "ruleset_id": "GATE-RULES-v1.4",
+  "supersedes": "GATE-RULES-v1.3",
+  "effective_date": "2026-12-24",
+  "freshness_window_hours": 24,
+  "required_core_matrix_keys": 12,
+  "checkin_deadline_seconds": 120,
+  "inventory_objective_seconds": 900,
+  "inventory_pilot_bound_seconds": 1200,
+  "rule_max_bounds": {
+    "inventory_lag_seconds": 1200
+  },
+  "product_objectives": {
+    "inventory_lag_seconds": 900
+  },
+  "pilot_policy": {
+    "max_fleet_fraction_pct": 1.0,
+    "min_observation_window_minutes": 1,
+    "max_observation_window_minutes": 120
+  },
+  "exception_expiry_semantics": "exclusive_end_expired_at_boundary",
+  "scenario_timeline": {
+    "timezone": "UTC",
+    "demo_run_created_at_utc": "2026-12-24T09:30:00Z",
+    "demo_review_time_utc": "2026-12-24T12:00:00Z",
+    "demo_before_approval_review_time_utc": "2026-12-24T08:00:00Z",
+    "demo_at_expiry_review_time_utc": "2026-12-25T18:00:00Z",
+    "demo_post_expiry_run_created_at_utc": "2026-12-26T09:00:00Z",
+    "demo_post_expiry_review_time_utc": "2026-12-26T10:00:00Z",
+    "demo_later_calendar_date_utc": "2027-03-15T10:00:00Z"
+  },
+  "valid_defect_severities": ["Critical", "High", "Medium", "Low"],
+  "open_defect_statuses": ["open", "reopened"],
+  "closed_dispositions": ["closed", "resolved", "fixed", "verified_fixed", "wont_fix", "deferred_closed"],
+  "waivable_severities": ["Medium", "Low"],
+  "non_waivable_priorities": ["P0"],
+  "non_waivable_severities": ["Critical", "High"],
+  "precedence_order": [
+    {
+      "rank": 1,
+      "outcome": "NO-GO",
+      "condition": "Verified Critical or High defect, failed P0 requirement, failed required core scenario, or failed recovery.",
+      "next_action": "Pause rollout, fix confirmed defects, and retest. Keep other known gaps visible."
+    },
+    {
+      "rank": 2,
+      "outcome": "HOLD",
+      "condition": "No verified blocker, but evidence is missing, empty, stale, future-dated, chronologically inconsistent, untrusted, malformed, duplicated, contradictory to raw observations or persisted SQLite/events/UI proof, missing or mismatched frozen plan/run/ruleset binding, missing reverse defect links, incompatible defect status/disposition, or required work remains open.",
+      "next_action": "Obtain fresh, complete, valid evidence and reassess."
+    },
+    {
+      "rank": 3,
+      "outcome": "HOLD",
+      "condition": "Only a bounded noncritical exception remains, without unique nonblank ID, unambiguous single record per issue, zero orphan exceptions, strict boolean approval/controls, exact matching priority and non-empty machine-checkable scope dimensions, named string owners, consistent numeric and textual pilot limits within policy, rule-authorized bound, valid unexpired window, or valid finite observations.",
+      "next_action": "Obtain a valid time-limited owner decision and verify monitoring and stop rules."
+    },
+    {
+      "rank": 4,
+      "outcome": "CONDITIONAL GO",
+      "condition": "Core checks and P0 scope pass, no open Critical/High risk, only explicitly accepted noncritical failures remain within rule-authorized bounds, and pilot controls are ready.",
+      "next_action": "Recommend a limited, monitored pilot only. Wider rollout requires a separate review."
+    },
+    {
+      "rank": 5,
+      "outcome": "GO",
+      "condition": "Approved plan is non-empty and complete, all required checks pass consistently with raw observations and persisted proof, evidence is valid and fresh, and no open release risks remain.",
+      "next_action": "Recommend the planned next stage subject to release-owner authorization."
+    }
+  ],
+  "notes": [
+    "S3A-BUG-001 (P0): Complete case-specific observation validation across TC-001..TC-034 (installer exit, build version, proxy 407, collector state, rollback 2.0.0/policy/identity/checkin, retry record/attempt/device_id reconciliation, inventory lag & oracle parity, TC-032 validated proof object/file binding) plus persisted SQLite/events cross-checks in lab verify.",
+    "S3A-BUG-002 (P1): Strict canonical plan/manifest/run/ruleset/chronology binding, structural validation before indexing/sorting/sets (zero uncaught TypeError/AttributeError/KeyError), priority & non-empty scope_match dimensions, orphan exception rejection, strict string pilot owners, and numeric-vs-text fleet_fraction consistency.",
+    "S3A-BUG-003 (P1): Semantic visibility verification across interactive, static (including staffing card), and A4 print modes, strict BLOCKED vs FAIL precedence (FAIL > BLOCKED > PASS), and field-specific nonzero failure diagnostics.",
+    "S3A-BUG-004/005 (High): Full row-level qualification, booking, workday, build-prerequisite, and recovery feasibility validation in both native Excel 16.0 COM formulas and independent Python audit, honest unconfirmed recovery dates, and versioned atomic scenario refresh across both dashboard bundles.",
+    "Exception window is half-open [approved_at_utc, expires_at_utc): review_time < approved_at is not yet approved; review_time >= expires_at is expired.",
+    "A technical pilot eligibility recommendation is strictly separate from the operational staffing forecast."
+  ]
+}
