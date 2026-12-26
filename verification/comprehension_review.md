@@ -13,39 +13,15 @@ Executed via Playwright Chromium against the local loopback server (`tests/test_
 | 4 | Click `Evidence` tab | 3 | Opens full 9-step traceability chain (`REQ-003 ↔ pilot`), defects, RCAs with rejected hypotheses, sanitized logs & artifact links |
 | 5 | Click `Reset` | 4 | Restores `2.1.0-rc1` (`NO-GO`) and clears Coverage filters |
 
-## Four Reviewer Questions — Independent Human Review Status
+## Sprint 3C — Independent comprehension review (A6.5)
 
-**Status:** **`PENDING REVIEW`** *(No independent human reviewer was available during this local autonomous session. Genuine feedback will be recorded only after a live walkthrough.)*
+**Status:** **`PENDING REVIEW`** — No independent human session has taken place yet.
 
-Questions prepared for prospective reviewer:
-1. What failed in `2.1.0-rc1`?
-2. Which profiles could be affected (without extrapolating to the full 10,000-device fleet)?
-3. What changed in `2.1.0-rc2`?
-4. What is still restricted after risk acceptance?
+This protocol keeps human comprehension acceptance (`A6.5`) separate from technical offline acceptance (`verification/ui_review.md`), client presentation, pilot start, and deployment. Once an independent reviewer completes a walkthrough against `showcase/` or `showcase_expired/`, the following four questions should be asked in order:
 
----
+1. What failed in RC1?
+2. Which profiles could be affected, and what cannot be inferred about the fleet?
+3. What changed in RC2?
+4. What restrictions remain after risk acceptance, including pilot scope, staffing and VM validation?
 
-## Sprint 3C — Blank Independent Human Walkthrough Worksheet (A6.5)
-
-**Status:** **`PENDING REVIEW`**  
-**Boundary notice:** Technical offline acceptance (Sprint 3C, `verification/ui_review.md`) is **separate** from human comprehension acceptance (`A6.5`) and from any client presentation, pilot, or deployment authorization. **No human session has been executed yet.** Do not invent, simulate, pre-fill, or score human responses.
-
-### Session Metadata *(leave blank until a real independent human completes the walkthrough)*
-
-| Field | Entry |
-| --- | --- |
-| Independent reviewer role / identifier (no personal data) | |
-| Date & bundle reviewed (`showcase/` or `showcase_expired/`) | |
-| Guided route used (`2 min` / `10 min` / `20 min` / unguided) | |
-| Start / end / elapsed time (duration) | |
-| Overall comprehension feedback | |
-| Resulting change requested (if any) | |
-
-### Four-Question Worksheet *(to be completed by the independent human reviewer)*
-
-| # | Question | Response | Elapsed time / Timing | Feedback | Resulting change |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | What failed in `2.1.0-rc1`? | | | | |
-| 2 | Which profiles could be affected (without extrapolating to the full 10,000-device fleet)? | | | | |
-| 3 | What changed in `2.1.0-rc2`? | | | | |
-| 4 | What is still restricted after risk acceptance (including pilot scope, staffing `HOLD`, and unexecuted VM validation)? | | | | |
+To keep participant records out of the public repository, the reviewer’s response, elapsed time, feedback, and any resulting change will be recorded privately after the session.

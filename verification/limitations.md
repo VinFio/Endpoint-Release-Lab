@@ -7,6 +7,7 @@
 - **No real authenticated proxy appliance:** HTTP 407 proxy rejection is simulated in the endpoint agent/API path.
 - **No real VM execution (`A8.2`):** Real VM validation is **`DEFERRED — NOT EXECUTED`**. `verification/vm-validation-plan.md` describes future work only.
 - **Context-only fleet size:** The 10,000-endpoint fleet represents fictional enterprise context. A simulated failure on `ENV-02` cannot statistically estimate real fleet failure rate.
+- **Automated accessibility boundary:** Offline Chromium checks verify layout, keyboard order, sampled contrast, no-JavaScript fallback, and A4 print output, but cannot certify full accessibility (such as screen readers, zoom/reflow, or forced colors).
 
 ## 2. Prerequisites by Task
 The original development environment used Windows 11, 64-bit Python `3.13.5`, Windows PowerShell `5.1`, desktop Microsoft Excel `16.0` (COM automation), and Playwright Chromium `149.0.7827.55`. **A clean-environment installation, Linux, and macOS remain unverified.**
@@ -26,7 +27,7 @@ The original development environment used Windows 11, 64-bit Python `3.13.5`, Wi
 - **Intermittent Windows file lock (Sprint 3C history):** The original Sprint 3C full suite recorded 129/130 passes with one `WinError 32` cleanup error. Resource teardown and bounded sharing-violation retries were added to `lab/ui_check.py`, and the targeted retest passed. The external process responsible for the original lock remains unknown.
 
 ## 4. Governance & Evaluation Limitations
-- **Independent comprehension testing (`A6.5`):** **`PENDING REVIEW`**. `verification/comprehension_review.md` contains a blank worksheet awaiting an independent human reviewer (four questions, elapsed time, feedback, and resulting changes).
+- **Independent comprehension testing (`A6.5`):** **`PENDING REVIEW`**. No independent human session has taken place yet. `verification/comprehension_review.md` defines the pending four-question review protocol; any response, elapsed time, feedback, and resulting change will be recorded privately.
 - **No real approvals or deployments:** All roles, risk acceptances (`EXC-BUG004-RC2`), and pilot proposals are fictional local artifacts.
 - **Candidate verifier report path:** `python -B -m lab verify` checks active runs, both browser views, traceability, privacy boundaries, and workbook binding, writing its output to `verification/verification_report.json`. Historical sprint matrices and candidate verification outputs are tracked separately.
 

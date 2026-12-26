@@ -2,14 +2,14 @@
 
 **Document ID:** `DOC-DEC-001`
 
-## ADR-001 — Separate Standalone Lab Workspace
-- **Context:** The original development environment contained an existing unrelated Git repository.
-- **Decision:** Created `Endpoint-Release-Lab` as a separate, standalone workspace so no unrelated repositories, Git histories, or archives are modified.
+## ADR-001 — Standalone Lab Workspace
+- **Context:** The QA case study includes generated run artifacts, SQLite databases, HTML dashboards, and an Excel workbook that need clear boundaries for repeatable inspection and testing.
+- **Decision:** Package `Endpoint-Release-Lab` as a standalone, self-contained workspace with explicit relative paths so runs, dashboards, fixtures, and governance records remain isolated and reproducible without coupling to other repositories.
 
-## ADR-002 — Python stdlib `unittest` Instead of `pytest`
-- **Context:** `pytest` is not installed in the local Python `3.13.5` environment, and global package installs/downloads are prohibited without approval.
-- **Decision:** Use Python's built-in `unittest` module as the local equivalent test runner, while our lab runner (`lab/runner.py`) emits standard `junit.xml` directly for every run.
-- **Trade-off:** Less concise fixture syntax than `pytest`, offset by zero external dependency footprint and instant reproducibility.
+## ADR-002 — Python Standard-Library `unittest` Discovery
+- **Context:** Automated regressions need a consistent, portable test-runner interface without adding an extra test-framework package beyond the lab's documented runtime dependencies.
+- **Decision:** Use Python's built-in `unittest` discovery (`python -B -m unittest discover -s tests -p "test_*.py" -v`), while `lab/runner.py` emits standard `junit.xml` directly for every scenario run.
+- **Trade-off:** `unittest` has more verbose fixture and assertion syntax than third-party runners such as `pytest`, offset by avoiding an additional test-runner dependency. Running the lab and full suite still requires the documented dependencies and platform prerequisites in `requirements.txt` and `verification/limitations.md`.
 
 ## ADR-003 — `openpyxl` + Independent Python Audit (No LibreOffice/Macros)
 - **Context:** An editable formula-driven XLSX workbook is required with no macros and no external links. LibreOffice headless recalculation is not installed locally.

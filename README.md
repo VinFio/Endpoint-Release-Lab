@@ -108,7 +108,8 @@ python -B -m lab verify --workbook path/to/recalculated.xlsx --scenario-mode
 ## Evidence and limits
 
 - **Sprint 3C history.** The original full suite recorded 129/130 passes and one Windows file-lock error during TC-032 cleanup. After a focused fix, the affected test, the standard demo and eight offline browser scenario and viewport combinations passed the targeted retest. The source of the original lock remains unknown.
-- **A6.5 PENDING REVIEW.** The [human walkthrough](verification/comprehension_review.md) awaits an independent reviewer. The [automated UI review](verification/ui_review.md) cannot certify full accessibility.
+- **Pre-publication validation.** In an earlier validation run on the pre-publication candidate using the installed Windows dependencies, doctor, verify, both seed-42 demos and the full suite passed **130/130 tests with zero skips** across 16 modules. Clean installation, Linux and macOS were not covered and remain unverified.
+- **A6.5 PENDING REVIEW.** The [independent comprehension review protocol](verification/comprehension_review.md) awaits an independent human reviewer; no independent session has taken place yet. The [automated UI review](verification/ui_review.md) cannot certify full accessibility.
 - **A8.2 DEFERRED — NOT EXECUTED.** The [VM plan](verification/vm-validation-plan.md) describes future work. Device behavior, installers, network failures, clocks and the organization are simulated. See [known limits](KNOWN_LIMITS.md).
 - **Provenance.** All operational data is synthetic. The specification, implementation, workbook tooling, interface and documentation were developed with AI assistance under human-directed QA design and review.
 
