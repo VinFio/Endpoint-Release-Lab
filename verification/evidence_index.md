@@ -12,11 +12,11 @@ Follow one critical failure from its requirement through raw observations, root 
 1. **Requirement & risk:** `REQ-003` in [`spec/requirements.json`](../spec/requirements.json) → `RSK-002` in [`spec/risks.json`](../spec/risks.json) → test case `TC-003` in [`spec/cases.json`](../spec/cases.json) on profile `ENV-02` ([`spec/environments.json`](../spec/environments.json)).
 2. **RC1 failure (`NO-GO`, 17/29 passed, no check-in by 120 s):**
    - Standard RC1 run [`run-rc1-s42-77991533`](../runs/run-rc1-s42-77991533/): [summary](../runs/run-rc1-s42-77991533/summary.md) · [assessment](../runs/run-rc1-s42-77991533/assessment.json) · [results](../runs/run-rc1-s42-77991533/results.json) · [defects (`BUG-001`)](../runs/run-rc1-s42-77991533/defects.json) · [RCAs (`RCA-001`)](../runs/run-rc1-s42-77991533/rcas.json) · [checksums](../runs/run-rc1-s42-77991533/checksums.sha256).
-3. **RC2 retest (`28/29` passed, 53 s check-in, `TC-024` still failed at 19 min):**
+3. **RC2 retest (`28/29` passed; proxy check-in `TC-003` / `ENV-02` recovered at 53 s, while direct-connection inventory `TC-024` / `ENV-01` remained failed at 19 min vs 15 min objective):**
    - **Standard (`HOLD` → `CONDITIONAL GO`):** [`run-rc2-s42-4fb0c4b6`](../runs/run-rc2-s42-4fb0c4b6/) — [summary](../runs/run-rc2-s42-4fb0c4b6/summary.md) · [before review (`HOLD`)](../runs/run-rc2-s42-4fb0c4b6/assessment_before_review.json) · [after review (`CONDITIONAL GO`)](../runs/run-rc2-s42-4fb0c4b6/assessment_after_review.json) · [results](../runs/run-rc2-s42-4fb0c4b6/results.json).
    - **Expired (`HOLD` → `HOLD`):** [`run-rc2-expired-s42-8967a2ae`](../runs/run-rc2-expired-s42-8967a2ae/) — [summary](../runs/run-rc2-expired-s42-8967a2ae/summary.md) · [before review (`HOLD`)](../runs/run-rc2-expired-s42-8967a2ae/assessment_before_review.json) · [after review (`HOLD`)](../runs/run-rc2-expired-s42-8967a2ae/assessment_after_review.json) · [results](../runs/run-rc2-expired-s42-8967a2ae/results.json).
 4. **Exception & staffing decision:**
-   - Time-limited risk exception (`EXC-BUG004-RC2`): [`spec/exceptions.json`](../spec/exceptions.json).
+   - Time-limited risk exception (`EXC-BUG004-RC2`, covering `BUG-004` / `TC-024` on direct connection `ENV-01`; the 20 min pilot stop bound is separate from the 15 min objective): [`spec/exceptions.json`](../spec/exceptions.json).
    - Independent staffing `HOLD` (`114/184 h` technical QA, `−70 h` shortfall behind `+112 h` aggregate margin): [`governance/staffing_snapshot.json`](../governance/staffing_snapshot.json) · [`governance/capacity_plan.xlsx`](../governance/capacity_plan.xlsx).
 
 ## All Dashboard-Linked Runs

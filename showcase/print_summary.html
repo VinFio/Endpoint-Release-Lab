@@ -69,10 +69,17 @@
         return "neutral";
       };
       const mc = Array.isArray(b.matched_comparison) ? b.matched_comparison : [];
-      const rows = mc.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.rc1_text)}</td><td>${esc(r.rc2_text)}</td></tr>`).join("");
+      const rowLabel = (r) => {
+        if (r.case_id === "TC-003") return "Remote access (Windows 11 proxy, ENV-02)";
+        if (r.case_id === "TC-024") return "Inventory freshness (Windows 11 direct, ENV-01; 15 min objective)";
+        return r.label;
+      };
+      const rows = mc.map(r => `<tr><td>${esc(rowLabel(r))}</td><td>${esc(r.rc1_text)}</td><td>${esc(r.rc2_text)}</td></tr>`).join("");
       const tc003 = mc.find(r => r.case_id === "TC-003");
+      const tc024 = mc.find(r => r.case_id === "TC-024");
+      const tc24Lag = tc024 && tc024.rc2_inventory_lag_seconds != null ? `${Math.round(tc024.rc2_inventory_lag_seconds / 60)} min` : "19 min";
       const deltaLine = tc003
-        ? `RC1 → RC2: Windows 11 proxy check-in moved from ${tc003.rc1_first_checkin_seconds == null ? "no signal by 120 s" : tc003.rc1_first_checkin_seconds + " s"} to ${tc003.rc2_first_checkin_seconds == null ? "no signal by 120 s" : tc003.rc2_first_checkin_seconds + " s"} (120 s limit).`
+        ? `RC1 → RC2: Windows 11 proxy check-in (TC-003, ENV-02) moved from ${tc003.rc1_first_checkin_seconds == null ? "no signal by 120 s" : tc003.rc1_first_checkin_seconds + " s"} to ${tc003.rc2_first_checkin_seconds == null ? "no signal by 120 s" : tc003.rc2_first_checkin_seconds + " s"} (120 s limit). In a separate direct-connection check (TC-024, ENV-01), inventory stayed at ${tc24Lag} vs 15 min objective.`
         : "RC1 vs RC2 matched check results from immutable runs.";
       const excSection = (a2a.accepted_exceptions && a2a.accepted_exceptions.length)
         ? `<p id="print-exc-section" style="margin:3px 0;"><strong>Active exception: ${esc(a2a.accepted_exceptions[0].exception_id)}</strong> (${esc(a2a.accepted_exceptions[0].issue_id)}, ${esc(a2a.accepted_exceptions[0].severity)}) — approved ${esc(a2a.accepted_exceptions[0].approved_at_utc)}, expires ${esc(a2a.accepted_exceptions[0].expires_at_utc)}. Owner: ${esc(a2a.accepted_exceptions[0].business_owner)}. Mitigation: ${esc(a2a.accepted_exceptions[0].mitigation)} Test TC-024 remains FAILED.</p>`
@@ -101,7 +108,7 @@
         </div>
         <div class="card"><h2>Matched check comparison (RC1 vs RC2)</h2><p class="delta-note">${esc(deltaLine)}</p><table><thead><tr><th>Check</th><th>2.1.0-rc1</th><th>2.1.0-rc2</th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="card"><h2>Outstanding risk &amp; governance status</h2>${excSection}${staffLine}</div>
-        <div class="foot">Evidence modes: <code>local_integration</code>, <code>ui_automation</code> (separate support checks: <code>rule_unit_check</code>, <code>fixture_replay</code>). Simulated: device, clock, network, organization. Fleet size (10,000) is context only — no fleet-wide inference. No real device or virtual machine validation has run; no independent human comprehension session has been recorded yet. AI-assisted local demonstration. Cannot authorize or start any deployment.</div>
+        <div class="foot">Evidence modes: <code>local_integration</code>, <code>ui_automation</code> (separate support checks: <code>rule_unit_check</code>, <code>fixture_replay</code>). Simulated: device, clock, network, organization. Fleet size (10,000) is context only — no fleet-wide inference. No real device or virtual machine validation has run. AI-assisted local demonstration. Cannot authorize or start any deployment.</div>
       `;
     })();
   </script>

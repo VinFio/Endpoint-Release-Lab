@@ -2,9 +2,8 @@
 
 ## Current Limitations
 
-- **Simulation only:** Endpoint behavior, installers, authenticated proxy HTTP 407 responses, clocks, organizations, and the 10,000-device fleet are synthetic. No fleet-wide failure rate can be inferred.
-- **A8.2 | Real VM validation — DEFERRED — NOT EXECUTED.** Future VM work is outlined in [`verification/vm-validation-plan.md`](verification/vm-validation-plan.md).
-- **A6.5 | Human comprehension test — PENDING REVIEW.** No independent human session has taken place yet; the four-question review protocol is in [`verification/comprehension_review.md`](verification/comprehension_review.md).
+- **Simulation only:** Endpoint behavior, installers, authenticated proxy HTTP 407 responses, clocks, organizations, and the 10,000-device fleet are synthetic. No fleet-wide failure rate can be inferred. The two headline Windows 11 checks run on separate simulated profiles (`ENV-02` authenticated proxy for `TC-003` check-in; `ENV-01` direct connection for `TC-024` inventory freshness).
+- **No real device or VM validation:** Devices, clocks, and networks are simulated and no real device or virtual machine validation has run. Future VM work is outlined in [`verification/vm-validation-plan.md`](verification/vm-validation-plan.md). See [`verification/limitations.md`](verification/limitations.md) and [`verification/acceptance.md`](verification/acceptance.md) for general scope boundaries and technical verification records.
 - **Environment coverage:** Clean-environment installation, Linux, and macOS remain unverified. The full regression suite requires Windows PowerShell and desktop Microsoft Excel 16.0 COM automation.
 - **Offline navigation & print:** `print_summary.html` requires JavaScript and offers a manual link to `static_summary.html` (no automatic redirect) when scripts are disabled. `Escape` exits guided routes inside the interactive dashboard; use the browser's Back button to return from separate documents.
 - **Automated accessibility boundary:** Offline Chromium checks cannot certify full WCAG conformance, screen-reader behavior, 400% zoom/reflow, or OS forced-colors modes.

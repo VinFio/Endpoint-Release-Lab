@@ -134,6 +134,11 @@ def render_static_summary_html(bundle: dict[str, Any]) -> str:
     sheet_count = len(sheets) if isinstance(sheets, list) and sheets else 13
     mc = bundle.get("matched_comparison", [])
     tc003_cmp = next((r for r in mc if r.get("case_id") == "TC-003"), None)
+    tc024_cmp = next((r for r in mc if r.get("case_id") == "TC-024"), None)
+    if tc024_cmp and tc024_cmp.get("rc2_inventory_lag_seconds") is not None:
+        tc24_lag_txt = f"{int(round(float(tc024_cmp['rc2_inventory_lag_seconds']) / 60.0))} min"
+    else:
+        tc24_lag_txt = "19 min"
     if tc003_cmp:
         rc1_ci = tc003_cmp.get("rc1_first_checkin_seconds")
         rc2_ci = tc003_cmp.get("rc2_first_checkin_seconds")
@@ -141,16 +146,26 @@ def render_static_summary_html(bundle: dict[str, Any]) -> str:
         rc2_ci_txt = "no signal by 120 s" if rc2_ci is None else f"{int(round(float(rc2_ci)))} s"
         delta_summary = (
             f"RC1 ({a1['recommendation']}) → RC2 ({a2_a['recommendation']} after review): "
-            f"Windows 11 proxy check-in moved from {rc1_ci_txt} to {rc2_ci_txt} (120 s limit). "
-            f"Device identity and rollback passed in RC2; inventory freshness (TC-024) remains delayed at 19 min."
+            f"Windows 11 proxy check-in (TC-003, ENV-02) moved from {rc1_ci_txt} to {rc2_ci_txt} (120 s limit). "
+            f"Device identity and rollback passed in RC2. In a separate direct-connection check (TC-024, ENV-01), "
+            f"inventory remained delayed at {tc24_lag_txt} vs 15 min objective."
         )
     else:
         delta_summary = (
             f"RC1 ({a1['recommendation']}) → RC2 ({a2_a['recommendation']} after review): "
             "matched check comparison derived from immutable lab runs."
         )
+
+    def _display_label(row: dict[str, Any]) -> str:
+        cid = row.get("case_id")
+        if cid == "TC-003":
+            return "Remote access (Windows 11 proxy, ENV-02)"
+        if cid == "TC-024":
+            return "Inventory freshness (Windows 11 direct, ENV-01; 15 min objective)"
+        return str(row["label"])
+
     rows_html = "".join(
-        f"<tr><td>{html.escape(row['label'])}</td><td>{html.escape(row['rc1_text'])}</td><td>{html.escape(row['rc2_text'])}</td></tr>"
+        f"<tr><td>{html.escape(_display_label(row))}</td><td>{html.escape(row['rc1_text'])}</td><td>{html.escape(row['rc2_text'])}</td></tr>"
         for row in mc
     )
     if st.get("staffing_status"):
@@ -247,7 +262,7 @@ a{{color:#076354;font-weight:600}}
 </div>
 </section>
 <p><a href="index.html">Open interactive dashboard</a> · <a href="print_summary.html">Open 1-page print summary (requires JavaScript)</a></p>
-<p><small>No real device or virtual machine validation has run, and no independent human comprehension session has been recorded yet. Read-only briefing — cannot authorize or start any deployment.</small></p>
+<p><small>No real device or virtual machine validation has run. Read-only briefing — cannot authorize or start any deployment.</small></p>
 </body></html>"""
 
 

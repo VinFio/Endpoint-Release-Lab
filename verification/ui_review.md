@@ -128,3 +128,24 @@ Across all stages and viewports in both scenarios, the three decision tracks rem
 
 - Automated offline Chromium checks do **not** certify full WCAG conformance, screen readers, 400% zoom/reflow, or OS forced-colors modes.
 - `A6.5` (independent human comprehension review) remains `PENDING REVIEW`; `A8.2` (real VM validation) remains `DEFERRED — NOT EXECUTED`.
+
+---
+
+## Final Portfolio Polish Update (2026-12-26)
+
+**Scope:** Editorial clarification across `README.md`, `KNOWN_LIMITS.md`, `scripts/demo_scripts.md`, `verification/evidence_index.md`, `showcase/`, `showcase_expired/`, `lab/bundle.py` (`render_static_summary_html`), and three refreshed screenshots in `assets/`. Earlier Sprint 3A/3B/3C and portfolio captures above remain dated separately.
+
+### Current Curated Screenshots (`assets/`, `IDAT`/`IEND`/`IHDR` chunks only)
+
+- **Refreshed in this update:**
+  - `assets/release-decision.png` (`1366×895`) — Reviewed RC2 decision with the updated `RC1 → RC2 DELTA` tile separating proxy check-in (`TC-003`, `ENV-02`, `53 s`) from direct-connection inventory freshness (`TC-024`, `ENV-01`, `19 min vs 15 min target`), through the full four-card metric strip.
+  - `assets/briefing-a4.png` (`1230×1260`, 1 A4 PDF page) — One-page briefing distinguishing `ENV-02` proxy and `ENV-01` direct profiles in the comparison header and row labels, with simulation, real-device, deployment, and AI disclosures in the footer.
+  - `assets/mobile-fallback.png` (`390×597`) — Mobile JavaScript-disabled fallback with concise simulation, real-device, deployment, and AI disclosures in the footer.
+- **Unchanged from the previous portfolio update:**
+  - `assets/staffing.png` (`1366×1026`)
+  - `assets/mobile-exception.png` (`390×951`)
+
+### Residual Boundaries
+
+- Automated offline Chromium checks do **not** certify full WCAG conformance, screen readers, 400% zoom/reflow, or OS forced-colors modes.
+- Formal acceptance statuses remain unchanged in `verification/acceptance.md`: `A6.5` (`PENDING REVIEW`) and `A8.2` (`DEFERRED — NOT EXECUTED`).

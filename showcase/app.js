@@ -64,13 +64,13 @@
     if (tc3) {
       const r1 = tc3.rc1_first_checkin_seconds == null ? "no signal by 120 s" : `${tc3.rc1_first_checkin_seconds} s`;
       const r2 = tc3.rc2_first_checkin_seconds == null ? "no signal by 120 s" : `${tc3.rc2_first_checkin_seconds} s`;
-      return `RC1 (${r1}) → RC2 (${r2}) on Windows 11 proxy upgrade (120 s limit).`;
+      return `RC1 (${r1}) → RC2 (${r2}) on Windows 11 proxy check-in (TC-003, ENV-02; 120 s limit).`;
     }
     const r1Res = state.bundle.runs.rc1.results.find((r) => r.case_id === "TC-003");
     const r2Res = state.bundle.runs.rc2.results.find((r) => r.case_id === "TC-003");
     const t1 = r1Res && r1Res.first_checkin_seconds != null ? `${r1Res.first_checkin_seconds} s` : "no signal by 120 s";
     const t2 = r2Res && r2Res.first_checkin_seconds != null ? `${r2Res.first_checkin_seconds} s` : "no signal by 120 s";
-    return `RC1 (${t1}) → RC2 (${t2}) on Windows 11 proxy upgrade (120 s limit).`;
+    return `RC1 (${t1}) → RC2 (${t2}) on Windows 11 proxy check-in (TC-003, ENV-02; 120 s limit).`;
   }
 
   function scenarioDisplayLabel() {
@@ -115,10 +115,16 @@
       : (a.plain_summary || "See release assessment summary below.");
     $("brief-impact-text").textContent = impText;
 
-    // RC1 -> RC2 delta tile (always names RC1, RC2, and 53 s)
+    // RC1 -> RC2 delta tile (always names RC1, RC2, 53 s, and separates proxy vs direct)
     const r2a = b.runs.rc2.assessment_after_review;
+    const mcBrief = Array.isArray(b.matched_comparison) ? b.matched_comparison : [];
+    const tc3Brief = mcBrief.find((r) => r.case_id === "TC-003");
+    const tc3R1 = tc3Brief && tc3Brief.rc1_first_checkin_seconds != null ? `${tc3Brief.rc1_first_checkin_seconds} s` : "no signal by 120 s";
+    const tc3R2 = tc3Brief && tc3Brief.rc2_first_checkin_seconds != null ? `${tc3Brief.rc2_first_checkin_seconds} s` : "no signal by 120 s";
+    const tc24Brief = mcBrief.find((r) => r.case_id === "TC-024");
+    const tc24Lag = tc24Brief && tc24Brief.rc2_inventory_lag_seconds != null ? `${Math.round(tc24Brief.rc2_inventory_lag_seconds / 60)} min` : "19 min";
     $("brief-delta-text").textContent =
-      `${getTc003DeltaText()} RC1 identity & rollback failures passed in RC2; RC2 after review is ${r2a.recommendation}.`;
+      `RC1 (${tc3R1}) → RC2 (${tc3R2}) on proxy (TC-003, ENV-02). Direct inventory (TC-024, ENV-01): ${tc24Lag} vs 15 min target. Identity & rollback passed; after review: ${r2a.recommendation}.`;
 
     // Next action & owner tile
     const nextBox = $("brief-next-text");
@@ -224,7 +230,7 @@
     if (a.accepted_exceptions && a.accepted_exceptions.length) {
       const exc = a.accepted_exceptions[0];
       why.append(el("p", { style: "margin-top:8px;" },
-        `Active exception: ${exc.exception_id} (${exc.issue_id}, ${exc.severity}) approved ${exc.approved_at_utc}, expires ${exc.expires_at_utc}. Owner: ${exc.business_owner}. Stop rule: ${exc.stop_condition} Test TC-024 remains FAILED.`
+        `Active exception: ${exc.exception_id} (${exc.issue_id}, ${exc.severity}) approved ${exc.approved_at_utc}, expires ${exc.expires_at_utc}. Owner: ${exc.business_owner}. Stop rule: ${exc.stop_condition} Test TC-024 (Windows 11 direct, ENV-01) remains FAILED (19 min vs 15 min target; 20 min pilot stop bound is separate).`
       ));
     }
 
@@ -348,7 +354,7 @@
           },
           {
             title: "Compare RC1 → RC2 retest result",
-            detail: `${getTc003DeltaText()} After risk review RC2 stands at ${r2a.recommendation}.`,
+            detail: `${getTc003DeltaText()} Separately, direct-connection inventory (TC-024, ENV-01) stays at 19 min vs 15 min target. After risk review RC2 stands at ${r2a.recommendation}.`,
             actionLabel: "View RC2 after review",
             go: () => { switchView("brief"); setStage(2); revealBriefDestination(); },
           },
@@ -376,7 +382,7 @@
           },
           {
             title: "Inspect the RC2 risk exception (EXC-BUG004-RC2)",
-            detail: "Verify whether the inventory freshness exception is active/accepted or expired, plus residual risk and owner.",
+            detail: "Verify whether the direct-connection inventory exception (TC-024, ENV-01) is active/accepted or expired, plus residual risk and owner.",
             actionLabel: "Open exception detail",
             go: (opts = {}) => {
               switchView("evidence");
@@ -408,7 +414,7 @@
         steps: [
           {
             title: "Compare matched checks (RC1 vs RC2)",
-            detail: "Inspect TC-003 (53 s reconnect), TC-021 (unique ID), TC-005 (verified rollback), TC-024 (19 min lag), and legacy fixtures.",
+            detail: "Inspect TC-003 (ENV-02 proxy, 53 s reconnect), TC-021 (unique ID), TC-005 (verified rollback), TC-024 (ENV-01 direct, 19 min lag), and legacy fixtures.",
             actionLabel: "Open What changed",
             go: (opts = {}) => {
               switchView("changes");
@@ -563,12 +569,17 @@
     strip.append(el("strong", {}, "RC1 → RC2 headline delta: "));
     strip.append(document.createTextNode(
       `${getTc003DeltaText()} Device identity (TC-021) and proxy rollback (TC-005) moved from FAIL to PASS. ` +
-      `Inventory freshness (TC-024) remains FAILED at 19 min (15 min objective).`
+      `Separately, direct-connection inventory freshness (TC-024, ENV-01) remains FAILED at 19 min (15 min objective; 20 min pilot stop bound is separate).`
     ));
 
     const tbody = $("comparison-tbody");
     clear(tbody);
     const mc = Array.isArray(state.bundle.matched_comparison) ? state.bundle.matched_comparison : [];
+    const comparisonLabel = (r) => {
+      if (r.case_id === "TC-003") return "Remote access (Windows 11 proxy, ENV-02)";
+      if (r.case_id === "TC-024") return "Inventory freshness (Windows 11 direct, ENV-01; 15 min target)";
+      return r.label;
+    };
     if (!mc.length) {
       const tr = el("tr");
       tr.append(el("td", { colspan: "5", className: "muted" }, "Matched comparison data unavailable in this bundle."));
@@ -576,7 +587,7 @@
     } else {
       mc.forEach((row) => {
         const tr = el("tr");
-        tr.append(el("td", {}, row.label));
+        tr.append(el("td", {}, comparisonLabel(row)));
         tr.append(el("td", {}, row.case_id));
         tr.append(el("td", { className: row.rc1_status === "passed" ? "text-good" : "text-bad" }, row.rc1_text));
         const rc2Cls = row.key === "inventory" && row.rc2_status === "failed"
@@ -1117,7 +1128,7 @@
     left.append(el("span", { className: badgeClass(isActive ? "ACTIVE" : "EXPIRED") }, isActive ? "ACCEPTED / ACTIVE" : "EXPIRED / NOT ACTIVE"));
     left.append(el("h3", {}, `Risk exception: ${excId} (${exc.issue_id}, ${exc.severity})`));
     head.append(left);
-    head.append(el("span", { className: "muted" }, "Test TC-024 remains FAILED"));
+    head.append(el("span", { className: "muted" }, "Test TC-024 (ENV-01 direct) remains FAILED"));
     box.append(head);
 
     if (!isActive && pending.length) {
